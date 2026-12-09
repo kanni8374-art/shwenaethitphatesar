@@ -1,0 +1,89 @@
+:root {
+  --ivory: #FAF7F2;
+  --ivory-deep: #F2EBE0;
+  --surface: #FFFFFF;
+  --ink: #231915;
+  --muted: #6D5D53;
+  --burgundy: #54101C;
+  --gold: #B68B35;
+  --gold-light: #DFC07D;
+  --hairline: rgba(182, 139, 53, 0.24);
+  --line: #E8DFCE;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Padauk', 'Inter', sans-serif;
+  background-color: var(--ivory);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.font-mm-serif { font-family: 'Noto Serif Myanmar', serif; font-synthesis: none; }
+.font-en-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.mm-crisp { font-family: 'Padauk', sans-serif; font-synthesis: none; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+.mm-name-crisp { font-family: 'Noto Serif Myanmar', 'Padauk', serif; font-weight: 600; font-synthesis: none; text-shadow: 0 2px 12px rgba(0,0,0,0.85); }
+
+@keyframes kenBurns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(0, -1.5%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+.animate-kenburns { animation: kenBurns 18s ease-in-out infinite; }
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: floatSoft 5s ease-in-out infinite; }
+
+@keyframes pulseSeal {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(223,192,125,0.55), 0 10px 24px rgba(0,0,0,0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(223,192,125,0), 0 10px 24px rgba(0,0,0,0.35); }
+}
+.wax-seal-pulse { animation: pulseSeal 2.6s ease-in-out infinite; }
+
+@keyframes heartFlyUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  35% { transform: translateY(-24px) scale(1.25); opacity: 1; }
+  100% { transform: translateY(-190px) scale(0.7); opacity: 0; }
+}
+.heart-flying { animation: heartFlyUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+
+@keyframes miniHeartRise {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  20% { opacity: 0.95; }
+  100% { transform: translate(var(--dx, 0px), -170px) scale(1.1); opacity: 0; }
+}
+.mini-heart-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; animation: miniHeartRise 0.95s ease-out forwards; }
+
+@keyframes particleRise {
+  0% { transform: translate3d(0, 105vh, 0) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: var(--p-op, 0.78); }
+  50% { transform: translate3d(0, 48vh, 0) translateX(var(--sway, 16px)) rotate(12deg); }
+  85% { opacity: var(--p-op, 0.78); }
+  100% { transform: translate3d(0, -12vh, 0) translateX(calc(var(--sway, 16px) * -0.8)) rotate(-10deg); opacity: 0; }
+}
+@keyframes particleFall {
+  0% { transform: translate3d(0, -10vh, 0) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: var(--p-op, 0.75); }
+  50% { transform: translate3d(0, 48vh, 0) translateX(var(--sway, 18px)) rotate(18deg); }
+  85% { opacity: var(--p-op, 0.75); }
+  100% { transform: translate3d(0, 110vh, 0) translateX(calc(var(--sway, 18px) * -0.8)) rotate(-14deg); opacity: 0; }
+}
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.45); }
+}
+.inv-particle { position: fixed; top: 0; pointer-events: none; z-index: 25; will-change: transform, opacity; }
+.inv-butterfly { animation: wingFlutter 0.7s ease-in-out infinite; }
+
+.gold-divider { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--inv-accent, var(--gold)); }
+.gold-divider::before, .gold-divider::after { content: ''; height: 1px; width: 56px; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: 0.65; }
+
+.design-card { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease; }
+.design-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px -18px rgba(42,22,16,0.18); border-color: rgba(182,139,53,0.55); }
+
+.envelope-overlay { transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.envelope-overlay.opened { opacity: 0; transform: scale(1.05); pointer-events: none; }
