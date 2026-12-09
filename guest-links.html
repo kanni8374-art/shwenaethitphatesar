@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ဧည့်သည် Link ထုတ်ပေးသည့်စနစ် · ရွှေနေ့သစ်</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="assets/css/core.css" />
+</head>
+<body class="p-4 sm:p-8 max-w-2xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-xs font-bold text-[#B68B35]">HOST CONCIERGE TOOL</p>
+      <h1 class="font-mm-serif text-2xl font-bold text-[#54101C]">ဧည့်သည်တစ်ဦးချင်း Link ထုတ်ရန်</h1>
+    </div>
+    <a href="index.html" class="text-xs font-bold text-[#54101C] underline">← Homepage</a>
+  </div>
+
+  <div class="bg-white rounded-3xl border border-[#E6DBC8] p-6 space-y-4 shadow-sm">
+    <div>
+      <label class="block text-xs font-bold text-[#6D5D53] mb-1">ဖိတ်စာ Base Link (Domain တင်ပြီးပါက ကိုယ်ပိုင် URL ပြောင်းထည့်ပါ)</label>
+      <input id="baseUrl" type="text" value="https://yourdomain.com/wedding-01-royal-gold.html"
+             class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D6C1] text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-bold text-[#6D5D53] mb-1">ဧည့်သည်အမည်စာရင်း (တစ်ကြောင်းလျှင် တစ်ဦး)</label>
+      <textarea id="guestNames" rows="5" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D6C1] text-sm">ဦးမင်းသန့် နှင့် မိသားစု
+ဒေါ်မြတ်နိုး နှင့် မိသားစု
+ကိုကျော်ဇင် နှင့် မသီတာ</textarea>
+    </div>
+    <button id="genBtn" type="button" class="w-full py-3 rounded-full bg-[#54101C] text-[#FFF9EE] text-sm font-bold">✦ ဧည့်သည် Link များ ထုတ်မယ်</button>
+  </div>
+
+  <div id="outList" class="space-y-3"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold"></div>
+
+  <script>
+    function toast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+    function generate() {
+      const base = document.getElementById('baseUrl').value.trim();
+      const names = document.getElementById('guestNames').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const out = document.getElementById('outList');
+      out.innerHTML = names.map(name => {
+        const link = base + (base.includes('?') ? '&' : '?') + 'to=' + encodeURIComponent(name);
+        const msg = `မင်္ဂလာပါ ${name} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး ပေးပို့အပ်ပါသည် ✦\n${link}`;
+        return `
+          <div class="bg-white rounded-2xl border border-[#E6DBC8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-[#54101C]">${name}</p>
+              <p class="text-[11px] text-[#6D5D53] truncate">${link}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" data-copy="${link.replace(/"/g, '&quot;')}" class="px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#DFD2BC] text-xs font-bold text-[#54101C]">Link Copy</button>
+              <button type="button" data-copy="${msg.replace(/"/g, '&quot;')}" class="px-3.5 py-1.5 rounded-full bg-[#54101C] text-[#FFF9EE] text-xs font-bold">စာသားပါ Copy</button>
+            </div>
+          </div>`;
+      }).join('');
+      out.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+        navigator.clipboard.writeText(b.dataset.copy).then(() => toast('✓ Copy ကူးပြီးပါပြီ'));
+      }));
+    }
+    document.getElementById('genBtn').addEventListener('click', generate);
+    generate();
+  </script>
+</body>
+</html>
