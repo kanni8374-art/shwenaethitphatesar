@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=7" />
+  <link rel="stylesheet" href="assets/css/core.css?v=8" />
   <style>
     :root {
       --inv-bg: #FCF8F3;
@@ -102,8 +102,8 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Plays talking baby video when added, or Ken Burns portrait seamlessly) -->
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" autoplay muted loop playsinline poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6">
-        <source src="assets/videos/b01_birthday_candlelit_video.mp4?v=7" type="video/mp4" />
+      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" autoplay muted loop playsinline preload="auto" poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6">
+        <source src="assets/videos/b01_birthday_candlelit_video.mp4?v=8" type="video/mp4" />
       </video>
       <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(38,10,19,0.34) 0%, rgba(38,10,19,0.12) 38%, rgba(38,10,19,0.82) 82%, rgba(28,8,14,0.96) 100%);"></div>
@@ -335,6 +335,6 @@
       videoHasAudio: true
     };
   </script>
-  <script src="assets/js/invitation.js?v=7"></script>
+  <script src="assets/js/invitation.js?v=8"></script>
 </body>
 </html>
