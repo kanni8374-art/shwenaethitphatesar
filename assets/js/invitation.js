@@ -4,7 +4,7 @@
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
 
   let audioCtx = null, musicTimer = null, musicOn = false;
-  let autoScrollOn = false, autoScrollRaf = null, lastTs = 0;
+  let autoScrollOn = false, autoScrollRaf = null, lastTs = 0, scrollAccumulator = 0;
 
   const THEME_PARTICLES = {
     royal: {
@@ -22,6 +22,15 @@
     ivory: {
       sealStops: ['#FFF8EA', '#DFC08E', '#A88249'],
       items: [{ type: 'butterfly', color: '#C69D59', dir: 'rise', count: 5 }, { type: 'heart', color: '#D6A87C', dir: 'rise', count: 4 }, { type: 'dust', color: '#CFA968', dir: 'fall', count: 6 }]
+    },
+    birthday: {
+      sealStops: ['#FFF6DA', '#E4BE72', '#B58334'],
+      items: [
+        { type: 'balloon', color: '#E2BE74', shade: '#B08030', dir: 'balloon', count: 4 },
+        { type: 'balloon', color: '#E7B5B0', shade: '#BC7772', dir: 'balloon', count: 3 },
+        { type: 'balloon', color: '#FDF6EC', shade: '#DCC7AE', dir: 'balloon', count: 3 },
+        { type: 'dust', color: '#E6C275', dir: 'fall', count: 8 }
+      ]
     }
   };
 
@@ -58,7 +67,15 @@
     document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = guest; });
   }
 
-  function particleSvg(type, color, size) {
+  let balloonUid = 0;
+  function particleSvg(type, color, size, shade) {
+    if (type === 'balloon') {
+      const gid = 'bln_' + (++balloonUid);
+      const bw = Math.round(size * 1.05);
+      const bh = Math.round(size * 1.95);
+      const c2 = shade || '#B68B35';
+      return `<svg class="inv-balloon" width="${bw}" height="${bh}" viewBox="0 0 46 86" fill="none"><defs><radialGradient id="${gid}" cx="34%" cy="28%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="28%" stop-color="${color}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><path d="M23 49 C20 58, 27 66, 22 75 C19 80, 23 84, 24 86" stroke="#D8B36A" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/><path d="M20.5 48 L25.5 48 L23 51.5 Z" fill="${c2}"/><ellipse cx="23" cy="25" rx="18" ry="22.5" fill="url(#${gid})"/><ellipse cx="16.5" cy="16.5" rx="4.2" ry="7.2" transform="rotate(-22 16.5 16.5)" fill="#FFFFFF" opacity="0.48"/></svg>`;
+    }
     if (type === 'heart') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.82"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
     if (type === 'butterfly') return `<svg class="inv-butterfly" width="${size + 4}" height="${size + 4}" viewBox="0 0 32 32" fill="${color}" opacity="0.82"><path d="M16 15C13 9 5 6 4 12c-.7 4.2 3.2 7.5 7 7.5-2.8 1.5-4.5 4.8-2.5 7.2 2.2 2.5 6.2.3 7.5-4.2 1.3 4.5 5.3 6.7 7.5 4.2 2-2.4.3-5.7-2.5-7.2 3.8 0 7.7-3.3 7-7.5-1-6-9-3-12 3z"/></svg>`;
     return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" opacity="0.85"><path d="M10 0L12.2 7.8L20 10L12.2 12.2L10 20L7.8 12.2L0 10L7.8 7.8Z"/></svg>`;
@@ -80,12 +97,14 @@
         seed = (seed * 9301 + 49297) % 233280; const r2 = seed / 233280;
         seed = (seed * 9301 + 49297) % 233280; const r3 = seed / 233280;
         const leftPct = Math.round(4 + r1 * 92);
-        const dur = (9 + r2 * 7).toFixed(1);
-        const delay = (-r3 * 12).toFixed(1);
-        const size = group.type === 'dust' ? Math.round(7 + r2 * 6) : Math.round(13 + r2 * 6);
-        const sway = Math.round((r1 - 0.5) * 40) + 'px';
-        const anim = group.dir === 'rise' ? 'particleRise' : 'particleFall';
-        html += `<div class="inv-particle" style="left:${leftPct}%; --sway:${sway}; --p-op:${group.type === 'dust' ? 0.72 : 0.82}; animation:${anim} ${dur}s linear ${delay}s infinite;">${particleSvg(group.type, group.color, size)}</div>`;
+        const isBalloon = group.type === 'balloon';
+        const dur = isBalloon ? (13.5 + r2 * 6.5).toFixed(1) : (9 + r2 * 7).toFixed(1);
+        const delay = isBalloon ? (-((i * 2.4 + r3 * 3.5) % 16)).toFixed(1) : (-r3 * 12).toFixed(1);
+        const size = isBalloon ? Math.round(34 + r2 * 16) : (group.type === 'dust' ? Math.round(7 + r2 * 6) : Math.round(13 + r2 * 6));
+        const sway = Math.round((r1 - 0.5) * (isBalloon ? 34 : 40)) + 'px';
+        const anim = isBalloon ? 'balloonRise' : (group.dir === 'rise' ? 'particleRise' : 'particleFall');
+        const op = isBalloon ? 0.92 : (group.type === 'dust' ? 0.72 : 0.82);
+        html += `<div class="inv-particle" style="left:${leftPct}%; --sway:${sway}; --p-op:${op}; animation:${anim} ${dur}s linear ${delay}s infinite;">${particleSvg(group.type, group.color, size, group.shade)}</div>`;
       }
     });
     layer.innerHTML = html;
@@ -107,6 +126,14 @@
 
   function startMusic() {
     const lbl = document.getElementById('musicLabel');
+    if (cfg.videoHasAudio) {
+      const vid = document.getElementById('heroVideo');
+      musicOn = true;
+      if (lbl) lbl.textContent = 'အသံ ပိတ်';
+      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
+      if (vid) { vid.muted = false; vid.play().catch(() => {}); }
+      return;
+    }
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -132,7 +159,30 @@
   function stopMusic() {
     musicOn = false; clearInterval(musicTimer); musicTimer = null;
     const lbl = document.getElementById('musicLabel');
+    if (cfg.videoHasAudio) {
+      const vid = document.getElementById('heroVideo');
+      if (vid) vid.muted = true;
+      if (lbl) lbl.textContent = 'အသံ ဖွင့်';
+      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ဖွင့်';
+      return;
+    }
     if (lbl) lbl.textContent = 'တေးဂီတ ဖွင့်';
+  }
+
+  function getScrollTop() {
+    return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function getMaxScrollTop() {
+    const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+    return Math.max(0, docHeight - viewHeight);
+  }
+  function setScrollTopInstant(y) {
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
   }
 
   function updateAutoScrollBtn() {
@@ -141,37 +191,68 @@
   }
   function startAutoScroll() {
     stopAutoScroll();
-    autoScrollOn = true; updateAutoScrollBtn();
+    const maxY = getMaxScrollTop();
+    if (getScrollTop() >= maxY - 4) {
+      setScrollTopInstant(0);
+    }
+    autoScrollOn = true;
+    document.documentElement.classList.add('is-autoscrolling');
+    updateAutoScrollBtn();
+    scrollAccumulator = getScrollTop();
     lastTs = performance.now();
+    const SPEED_PX_PER_SEC = 28;
+
     const tick = (now) => {
       if (!autoScrollOn) return;
-      const dt = Math.min(50, now - lastTs); lastTs = now;
-      window.scrollBy(0, (28 * dt) / 1000);
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) { stopAutoScroll(); return; }
+      const dt = Math.min(80, Math.max(0, now - lastTs));
+      lastTs = now;
+      const currentMax = getMaxScrollTop();
+      scrollAccumulator += (SPEED_PX_PER_SEC * dt) / 1000;
+      const targetY = Math.floor(scrollAccumulator);
+
+      if (targetY >= currentMax - 2) {
+        setScrollTopInstant(currentMax);
+        stopAutoScroll();
+        return;
+      }
+      if (targetY > getScrollTop()) {
+        setScrollTopInstant(targetY);
+      }
       autoScrollRaf = requestAnimationFrame(tick);
     };
     autoScrollRaf = requestAnimationFrame(tick);
   }
   function stopAutoScroll() {
     autoScrollOn = false;
+    document.documentElement.classList.remove('is-autoscrolling');
     if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
     updateAutoScrollBtn();
   }
 
-  // Graceful hero video loader: plays MP4 if present in assets/videos/, falls back to Ken Burns portrait silently
+  // Graceful hero video loader: reliably reveals & plays MP4 even when initially hidden or cached
+  function revealHeroVideo() {
+    const vid = document.getElementById('heroVideo');
+    const fallbackImg = document.getElementById('heroFallbackImg');
+    if (!vid || !fallbackImg) return;
+    vid.classList.remove('hidden');
+    fallbackImg.classList.add('hidden');
+  }
   function initHeroVideo() {
     const vid = document.getElementById('heroVideo');
     const fallbackImg = document.getElementById('heroFallbackImg');
     if (!vid || !fallbackImg) return;
-    vid.addEventListener('canplay', () => {
-      vid.classList.remove('hidden');
-      fallbackImg.classList.add('hidden');
+    const onReady = () => {
+      revealHeroVideo();
       vid.play().catch(() => {});
-    });
+    };
+    vid.addEventListener('loadeddata', onReady);
+    vid.addEventListener('canplay', onReady);
+    vid.addEventListener('playing', revealHeroVideo);
     vid.addEventListener('error', () => {
       vid.classList.add('hidden');
       fallbackImg.classList.remove('hidden');
     });
+    if (vid.readyState >= 2) onReady();
   }
 
   function openEnvelope() {
@@ -180,8 +261,38 @@
     const sealBtn = document.getElementById('openSealBtn');
     const layer = document.getElementById('invParticleLayer');
     const bar = document.getElementById('floatingControls');
+    const vid = document.getElementById('heroVideo');
 
-    if (!musicOn) startMusic();
+    // Unhide content immediately behind z-40 overlay so video playback runs synchronously inside the user tap gesture!
+    content.classList.remove('hidden');
+    setScrollTopInstant(0);
+
+    if (vid) {
+      revealHeroVideo();
+      if (cfg.videoHasAudio) {
+        vid.muted = false;
+        vid.volume = 1.0;
+        try { vid.currentTime = 0; } catch (e) {}
+        musicOn = true;
+        const lbl = document.getElementById('musicLabel');
+        if (lbl) lbl.textContent = 'အသံ ပိတ်';
+      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
+        const p = vid.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            vid.muted = true;
+            vid.play().catch(() => {});
+            if (lbl) lbl.textContent = 'အသံ ဖွင့်';
+      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ဖွင့်';
+            musicOn = false;
+          });
+        }
+      } else {
+        vid.play().catch(() => {});
+      }
+    }
+
+    if (!cfg.videoHasAudio && !musicOn) startMusic();
     sealBtn.classList.add('heart-flying');
     spawnSealHeartBurst();
 
@@ -189,12 +300,9 @@
     setTimeout(() => {
       overlay.classList.add('hidden');
       sealBtn.classList.remove('heart-flying');
-      content.classList.remove('hidden');
       layer.classList.remove('hidden');
       bar.classList.remove('hidden');
-      const vid = document.getElementById('heroVideo');
-      if (vid && !vid.classList.contains('hidden')) vid.play().catch(() => {});
-      window.scrollTo({ top: 0 });
+      setScrollTopInstant(0);
       setTimeout(() => startAutoScroll(), 600);
     }, 820);
   }
@@ -232,7 +340,17 @@
   document.getElementById('openEnvelopeTextBtn').addEventListener('click', openEnvelope);
   document.getElementById('musicToggleBtn').addEventListener('click', () => musicOn ? stopMusic() : startMusic());
   document.getElementById('autoScrollToggleBtn').addEventListener('click', () => autoScrollOn ? stopAutoScroll() : startAutoScroll());
-  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => window.addEventListener(ev, () => { if (autoScrollOn) stopAutoScroll(); }, { passive: true }));
+
+  const pauseOnUserScroll = (e) => {
+    if (!autoScrollOn) return;
+    if (e.target && e.target.closest && e.target.closest('#floatingControls')) return;
+    stopAutoScroll();
+  };
+  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => window.addEventListener(ev, pauseOnUserScroll, { passive: true }));
+
+  document.querySelectorAll('header nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => { if (autoScrollOn) stopAutoScroll(); });
+  });
 
   document.getElementById('toggleGiftBtn').addEventListener('click', () => document.getElementById('giftPanel').classList.toggle('hidden'));
   document.querySelectorAll('[data-copy-text]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyText)));
