@@ -7,77 +7,95 @@
   <meta name="description" content="အခိုက်အတန့်တိုင်း ခမ်းနားစေမည့် ရွှေနေ့သစ် ဒစ်ဂျစ်တယ်ဖိတ်ကြားလွှာ စတူဒီယို — မင်္ဂလာဆောင်၊ အလှူ/ရှင်ပြု၊ မွေးနေ့၊ မင်္ဂလာဆွမ်းကျွေး နှင့် အခမ်းအနားဖိတ်စာများ။" />
   <meta property="og:title" content="ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို · Digital Invitation Studio" />
   <meta property="og:image" content="assets/img/og/w01_royal_gold_og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=13" />
+  <link rel="stylesheet" href="assets/css/core.css?v=16" />
+  <style>
+    body.studio-navy {
+      background-color: #0B162C;
+      color: #F6F0E4;
+    }
+    .bokeh-hero {
+      background-image:
+        linear-gradient(180deg, rgba(11, 22, 44, 0.25) 0%, rgba(11, 22, 44, 0.58) 55%, #0B162C 100%),
+        url('assets/img/brand/golden_bokeh_bg.webp');
+      background-size: cover;
+      background-position: top center;
+    }
+    .gold-shimmer-text {
+      background: linear-gradient(180deg, #FFF5D4 0%, #F5D27A 52%, #D49E35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
 </head>
-<body>
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#FAF7F2]/90 border-b border-[#E8DFCE]">
+<body class="studio-navy min-h-screen">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#081122]/88 border-b border-[#E5B85B]/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-full flex items-center justify-center border border-[#DFC07D] shadow-sm" style="background: radial-gradient(circle at 35% 30%, #8A1E30, #4A0D17);">
-          <span class="font-en-serif text-[#F6DF9C] text-base font-bold">S</span>
-        </div>
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ် လိုဂို"
+             class="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(246,211,121,0.5)] group-hover:scale-105 transition-transform" />
         <div class="leading-tight">
-          <span class="block font-mm-serif text-[15px] font-bold text-[#54101C]">ရွှေနေ့သစ်</span>
-          <span class="block font-en-serif text-[10px] tracking-[0.22em] uppercase text-[#B68B35] font-semibold">Digital Stationery</span>
+          <span class="block font-mm-serif text-[16px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
+          <span class="block font-en-serif text-[10px] tracking-[0.22em] uppercase text-[#D6AE5A] font-semibold">Digital Stationery</span>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-6">
-        <a href="#designs" class="text-[13.5px] font-bold text-[#6D5D53] hover:text-[#54101C]">ဖိတ်စာဝန်ဆောင်မှုများ</a>
-        <a href="weddings.html" class="text-[13.5px] font-bold text-[#6D5D53] hover:text-[#54101C]">မင်္ဂလာဆောင် (၈) မျိုး</a>
-        <a href="#experience" class="text-[13.5px] font-bold text-[#6D5D53] hover:text-[#54101C]">Live Photo Wall</a>
-        <a href="#packages" class="text-[13.5px] font-bold text-[#6D5D53] hover:text-[#54101C]">ဈေးနှုန်း</a>
-        <a href="guest-links.html" class="text-[13.5px] font-bold text-[#B68B35] hover:text-[#54101C]">ဧည့်သည် Link ထုတ်ရန်</a>
+        <a href="#designs" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0] transition-colors">ဖိတ်စာဝန်ဆောင်မှုများ</a>
+        <a href="weddings.html" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0] transition-colors">မင်္ဂလာဆောင် (၈)</a>
+        <a href="ahlu.html" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0] transition-colors">အလှူ / ရှင်ပြု (၆)</a>
+        <a href="#packages" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0] transition-colors">ဈေးနှုန်း</a>
+        <a href="guest-links.html" class="text-[13.5px] font-bold text-[#F2CE74] hover:text-white transition-colors">ဧည့်သည် Link ထုတ်ရန်</a>
       </nav>
-      <button id="topOrderBtn" type="button" class="px-4 py-2 rounded-full bg-[#54101C] hover:bg-[#6E1827] text-[#FFF9EE] text-[13px] font-bold shadow-sm">
+      <button id="topOrderBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-[13px] font-bold shadow-[0_4px_18px_rgba(235,186,84,0.3)] transition-all">
         ဖိတ်စာ မှာမယ်
       </button>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="relative overflow-hidden border-b border-[#E8DFCE]" style="background: radial-gradient(circle at 80% 20%, rgba(223,192,125,0.22), transparent 50%), linear-gradient(180deg, #FCF9F4 0%, #F4ECE0 100%);">
+    <!-- HERO WITH GOLDEN BOKEH & MIDNIGHT NAVY -->
+    <section class="bokeh-hero relative overflow-hidden border-b border-[#E5B85B]/20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 border border-[#E5D8C1] text-[12px] font-bold text-[#9A7225]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#B68B35]"></span>
-            <span class="font-en-serif tracking-[0.18em] uppercase text-[11px]">Yangon · Luxury Digital Invitations</span>
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0D1B36]/80 backdrop-blur-md border border-[#E5B85B]/45 text-[12px] font-bold text-[#F8DFA0] shadow-lg">
+            <img src="assets/img/brand/shwenaethit_logo.png" alt="" class="w-5 h-5 object-contain" />
+            <span class="font-en-serif tracking-[0.18em] uppercase text-[11px]">Shwe Nae Thit · Luxury Digital Invitations</span>
           </div>
 
-          <h1 class="font-mm-serif text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-[#54101C] leading-[1.48]">
+          <h1 class="font-mm-serif text-[27px] sm:text-[34px] lg:text-[38px] font-bold text-[#FFF9EC] leading-[1.48]" style="text-shadow: 0 4px 24px rgba(6,14,30,0.75);">
             အခိုက်အတန့်တိုင်း ခမ်းနားစေမည့်<br />
-            ရွှေနေ့သစ် ဖိတ်ကြားလွှာ
+            <span class="gold-shimmer-text">ရွှေနေ့သစ် ဖိတ်ကြားလွှာ</span>
           </h1>
 
-          <p class="text-[15.5px] sm:text-base text-[#5E4F45] max-w-lg leading-relaxed">
+          <p class="text-[15px] sm:text-base text-[#DCE5F5] max-w-lg leading-relaxed" style="text-shadow: 0 2px 10px rgba(6,14,30,0.7);">
             မင်္ဂလာဆောင်၊ အလှူ/ရှင်ပြု၊ မွေးနေ့ နှင့် အခမ်းအနားမျိုးစုံအတွက် နောက်ခံတေးဂီတနဲ့အတူ ဖိတ်စာအရှင် ပွင့်ထွက်လာမယ့် ဒစ်ဂျစ်တယ်ဖိတ်ကြားလွှာများ။ ဧည့်သည်တိုင်းဆီ သူ့နာမည်သီးသန့်ပါတဲ့ Link တစ်ခုတည်းနဲ့ ဂုဏ်သိက္ခာရှိရှိ ဖိတ်ကြားနိုင်ပါတယ်။
           </p>
 
-          <div class="bg-white/90 border border-[#E5D8C1] rounded-2xl p-4 shadow-sm max-w-md space-y-2.5">
-            <label for="heroGuestInput" class="flex items-center justify-between text-xs font-bold text-[#6D5D53]">
+          <div class="bg-[#0F1E3B]/85 backdrop-blur-md border border-[#E5B85B]/40 rounded-2xl p-4 shadow-xl max-w-md space-y-2.5">
+            <label for="heroGuestInput" class="flex items-center justify-between text-xs font-bold text-[#E5ECF9]">
               <span>✦ ဧည့်သည်နာမည် ထည့်စမ်းကြည့်ရန်</span>
-              <span class="text-[#B68B35]">ညာဘက်မှာ ချက်ချင်းပြောင်းမယ်</span>
+              <span class="text-[#F5D27A]">ညာဘက်မှာ ချက်ချင်းပြောင်းမယ်</span>
             </label>
             <div class="flex gap-2">
               <input id="heroGuestInput" type="text" value="ဦးမင်းသန့် နှင့် မိသားစု"
-                     class="flex-1 px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D6C1] text-sm text-[#231915] focus:outline-none focus:border-[#B68B35]" />
+                     class="flex-1 px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] placeholder-[#8E9EBA] focus:outline-none focus:border-[#F5D27A]" />
               <a id="heroOpenFullLink" href="wedding-01-royal-gold.html"
-                 class="px-4 py-2 rounded-xl bg-[#54101C] hover:bg-[#6E1827] text-[#FFF9EE] text-xs font-bold whitespace-nowrap flex items-center">
+                 class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C89632] to-[#EFC96E] hover:brightness-110 text-[#1B1105] text-xs font-bold whitespace-nowrap flex items-center shadow-md">
                 ဖိတ်စာဖွင့် →
               </a>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="heroOrderBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#54101C] to-[#7D1D2D] text-[#FFF9EE] text-sm font-bold shadow-md">
+            <button id="heroOrderBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-[0_8px_28px_rgba(235,186,84,0.35)]">
               ✦ ဖိတ်စာ မှာယူမယ်
             </button>
-            <a href="#designs" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#FFFBF4] text-[#54101C] border border-[#DAC6A4] text-sm font-bold">
+            <a href="#designs" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10203F]/85 hover:bg-[#172C54] text-[#F8DFA0] border border-[#E5B85B]/45 text-sm font-bold backdrop-blur-md transition-colors">
               ဖိတ်စာဝန်ဆောင်မှုများ ကြည့်မယ် ↓
             </a>
           </div>
@@ -85,8 +103,8 @@
 
         <div class="lg:col-span-6 flex flex-col items-center">
           <div class="relative w-full max-w-[340px]">
-            <div class="rounded-[38px] p-2.5 bg-[#1E1714] shadow-2xl border border-[#DFC07D]/30 animate-float">
-              <div class="relative rounded-[30px] overflow-hidden bg-[#2D0910] aspect-[9/16]">
+            <div class="rounded-[38px] p-2.5 bg-[#0A1324] shadow-[0_24px_65px_rgba(240,192,90,0.22)] border border-[#F2D17B]/45 animate-float">
+              <div class="relative rounded-[30px] overflow-hidden bg-[#1D080D] aspect-[9/16]">
                 <video id="homeHeroVideo" class="w-full h-full object-cover opacity-95" autoplay muted loop playsinline poster="assets/img/hero/w01_royal_gold_hero.webp">
                   <source src="assets/videos/w01_royal_gold_video.mp4" type="video/mp4" />
                 </video>
@@ -112,8 +130,8 @@
               </div>
             </div>
             <div class="mt-3.5 flex items-center justify-center gap-2">
-              <button type="button" id="reelWeddingBtn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#54101C] text-[#FFF9EE] shadow-sm">✦ မင်္ဂလာဖိတ်စာ Video</button>
-              <button type="button" id="reelEnvelopeBtn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white border border-[#DFD2BC] text-[#54101C] hover:border-[#B68B35]">💌 ရွှေဖယောင်းစာအိတ် Reel</button>
+              <button type="button" id="reelWeddingBtn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] shadow-sm">✦ မင်္ဂလာဖိတ်စာ Video</button>
+              <button type="button" id="reelEnvelopeBtn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#122241] border border-[#E5B85B]/40 text-[#F8DFA0] hover:border-[#F5D27A]">💌 ရွှေဖယောင်းစာအိတ် Reel</button>
             </div>
           </div>
         </div>
@@ -123,45 +141,45 @@
     <!-- INVITATION SERVICES SHOWCASE (3 LIVE + 6 COMING SOON) -->
     <section id="designs" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-12">
-        <p class="font-en-serif text-xs tracking-[0.24em] uppercase text-[#B68B35] font-bold">Our Invitation Services</p>
-        <h2 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#54101C]">ဝန်ဆောင်မှု ဖိတ်စာအမျိုးအစားများ</h2>
-        <p class="text-sm text-[#6D5D53] leading-relaxed">
+        <p class="font-en-serif text-xs tracking-[0.26em] uppercase text-[#E5B85B] font-bold">Our Invitation Services</p>
+        <h2 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">ဝန်ဆောင်မှု ဖိတ်စာအမျိုးအစားများ</h2>
+        <p class="text-sm text-[#B8C6DF] leading-relaxed">
           လက်ရှိ နမူနာဖွင့်ကြည့်နိုင်သော ဖိတ်စာများ နှင့် မကြာမီ ထပ်မံတင်ဆက်မည့် ဝန်ဆောင်မှုအမျိုးအစားများကို တစ်နေရာတည်းတွင် ကြည့်ရှုနိုင်ပါတယ်။
         </p>
       </div>
 
       <!-- LIVE SAMPLE SERVICES (3) -->
-      <div class="flex items-center gap-3 mb-5">
-        <span class="px-3 py-1 rounded-full bg-[#54101C] text-[#FFF9EE] text-[11px] font-bold">✦ နမူနာ ဖွင့်ကြည့်နိုင်ပြီ</span>
-        <div class="h-px flex-1 bg-[#E6DBC8]"></div>
+      <div class="flex items-center gap-3 mb-6">
+        <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] text-[11.5px] font-bold shadow-sm">✦ နမူနာ ဖွင့်ကြည့်နိုင်ပြီ</span>
+        <div class="h-px flex-1 bg-[#E5B85B]/25"></div>
       </div>
       <div id="liveServiceGrid" class="grid md:grid-cols-3 gap-6"></div>
 
       <!-- COMING SOON SERVICES (6) -->
-      <div class="flex items-center gap-3 mt-14 mb-5">
-        <span class="px-3 py-1 rounded-full bg-[#F4ECE0] border border-[#DFC07D] text-[#7D5A1C] text-[11px] font-bold">✦ မကြာမီ တင်ဆက်မည့် ဝန်ဆောင်မှုများ</span>
-        <div class="h-px flex-1 bg-[#E6DBC8]"></div>
+      <div class="flex items-center gap-3 mt-14 mb-6">
+        <span class="px-3.5 py-1 rounded-full bg-[#132547] border border-[#E5B85B]/45 text-[#F8DFA0] text-[11.5px] font-bold">✦ မကြာမီ တင်ဆက်မည့် ဝန်ဆောင်မှုများ</span>
+        <div class="h-px flex-1 bg-[#E5B85B]/25"></div>
       </div>
       <div id="comingSoonGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- LIVE PHOTO WALL -->
-    <section id="experience" class="bg-[#231215] text-[#FAF5EC] py-16 border-y border-[#3F2026]">
+    <section id="experience" class="bg-[#071021] text-[#FAF5EC] py-16 border-y border-[#E5B85B]/20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white/[0.04] border border-[#DFC07D]/20 space-y-2.5">
-          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#DFC07D]">Step 01 · On The Day</p>
+        <div class="p-6 rounded-2xl bg-[#10203F]/75 border border-[#E5B85B]/25 space-y-2.5">
+          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#F2D17B]">Step 01 · On The Day</p>
           <h3 class="font-mm-serif text-lg font-bold text-white">ခန်းမစားပွဲတင် QR ဓာတ်ပုံတင်စနစ်</h3>
-          <p class="text-sm text-[#D5C6B5]">ဧည့်သည်များက စားပွဲတင် QR ကို Scan ဖတ်ပြီး ပုံနဲ့ ဆုတောင်းစာတွေကို App မလိုဘဲ ချက်ချင်းတင်နိုင်ပါတယ်။</p>
+          <p class="text-sm text-[#C1CEE6]">ဧည့်သည်များက စားပွဲတင် QR ကို Scan ဖတ်ပြီး ပုံနဲ့ ဆုတောင်းစာတွေကို App မလိုဘဲ ချက်ချင်းတင်နိုင်ပါတယ်။</p>
         </div>
-        <div class="p-6 rounded-2xl bg-white/[0.04] border border-[#DFC07D]/20 space-y-2.5">
-          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#DFC07D]">Step 02 · Same Night</p>
+        <div class="p-6 rounded-2xl bg-[#10203F]/75 border border-[#E5B85B]/25 space-y-2.5">
+          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#F2D17B]">Step 02 · Same Night</p>
           <h3 class="font-mm-serif text-lg font-bold text-white">ပွဲနေ့ညချင်း Instant Slideshow</h3>
-          <p class="text-sm text-[#D5C6B5]">ပွဲပြီးလို့ အိမ်ပြန်ရောက်တာနဲ့ ဧည့်သည်တင်ထားသမျှ ဓာတ်ပုံနဲ့ ဆုတောင်းစာအားလုံးကို တေးဂီတနဲ့ ချက်ချင်းပြန်ကြည့်နိုင်ပါတယ်။</p>
+          <p class="text-sm text-[#C1CEE6]">ပွဲပြီးလို့ အိမ်ပြန်ရောက်တာနဲ့ ဧည့်သည်တင်ထားသမျှ ဓာတ်ပုံနဲ့ ဆုတောင်းစာအားလုံးကို တေးဂီတနဲ့ ချက်ချင်းပြန်ကြည့်နိုင်ပါတယ်။</p>
         </div>
-        <div class="p-6 rounded-2xl bg-white/[0.04] border border-[#DFC07D]/20 space-y-2.5">
-          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#DFC07D]">Step 03 · 7 Days Later</p>
+        <div class="p-6 rounded-2xl bg-[#10203F]/75 border border-[#E5B85B]/25 space-y-2.5">
+          <p class="font-en-serif text-xs uppercase tracking-[0.18em] text-[#F2D17B]">Step 03 · 7 Days Later</p>
           <h3 class="font-mm-serif text-lg font-bold text-white">Forever Keepsake Video</h3>
-          <p class="text-sm text-[#D5C6B5]">ဖိတ်စာအဖွင့် + Pre-wedding + ပွဲနေ့ဧည့်သည်ပုံအားလုံးကို ပေါင်းစည်းပြီး တစ်သက်တာသိမ်းနိုင်မယ့် Video ထုတ်ပေးပါတယ်။</p>
+          <p class="text-sm text-[#C1CEE6]">ဖိတ်စာအဖွင့် + Pre-wedding + ပွဲနေ့ဧည့်သည်ပုံအားလုံးကို ပေါင်းစည်းပြီး တစ်သက်တာသိမ်းနိုင်မယ့် Video ထုတ်ပေးပါတယ်။</p>
         </div>
       </div>
     </section>
@@ -169,75 +187,79 @@
     <!-- PACKAGES -->
     <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div class="text-center max-w-xl mx-auto space-y-2 mb-12">
-        <p class="font-en-serif text-xs tracking-[0.24em] uppercase text-[#B68B35] font-bold">Packages</p>
-        <h2 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#54101C]">ဝန်ဆောင်မှု Package များ</h2>
+        <p class="font-en-serif text-xs tracking-[0.26em] uppercase text-[#E5B85B] font-bold">Packages</p>
+        <h2 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">ဝန်ဆောင်မှု Package များ</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-3xl border border-[#E6DBC8] p-7 flex flex-col justify-between">
+        <div class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/25 p-7 flex flex-col justify-between shadow-lg">
           <div class="space-y-3">
-            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#B68B35] font-bold">Classic</p>
-            <h3 class="font-mm-serif text-xl font-bold text-[#54101C]">ရိုးရှင်းသပ်ရပ် ဖိတ်စာ</h3>
-            <ul class="space-y-2 text-sm text-[#3E322C] pt-2">
-              <li>✓ Signature ဒီဇိုင်း (၁၀) မျိုးထဲမှ (၁) မျိုး</li>
+            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Classic</p>
+            <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">ရိုးရှင်းသပ်ရပ် ဖိတ်စာ</h3>
+            <ul class="space-y-2 text-sm text-[#C8D4EB] pt-2">
+              <li>✓ Signature ဒီဇိုင်းများထဲမှ (၁) မျိုး</li>
               <li>✓ ဖိတ်စာအဖွင့် Animation နှင့် တေးဂီတ</li>
               <li>✓ ဧည့်သည်နာမည် သီးသန့် Link + Maps + Calendar</li>
             </ul>
           </div>
-          <button type="button" data-order-pkg="Classic Package" class="mt-6 w-full py-3 rounded-full border border-[#54101C] text-[#54101C] hover:bg-[#54101C] hover:text-white text-sm font-bold">Classic မှာမယ်</button>
+          <button type="button" data-order-pkg="Classic Package" class="mt-6 w-full py-3 rounded-full border border-[#E5B85B]/60 text-[#F8DFA0] hover:bg-[#E5B85B] hover:text-[#1B1105] text-sm font-bold transition-colors">Classic မှာမယ်</button>
         </div>
 
-        <div class="relative bg-[#54101C] text-[#FFF9EE] rounded-3xl border border-[#DFC07D]/60 p-7 flex flex-col justify-between shadow-xl">
-          <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-[#DFC07D] text-[#2A140B] text-[11px] font-bold">✦ အရွေးအများဆုံး</span>
+        <div class="relative rounded-3xl border border-[#F5D27A]/70 p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(235,186,84,0.2)]" style="background: linear-gradient(160deg, #1B315B 0%, #0F1D3A 55%, #1E1324 100%);">
+          <span class="absolute -top-3 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#C89632] to-[#F5D27A] text-[#1B1105] text-[11px] font-bold shadow-md">✦ အရွေးအများဆုံး</span>
           <div class="space-y-3">
-            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#DFC07D] font-bold">Premium</p>
+            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#F5D27A] font-bold">Premium</p>
             <h3 class="font-mm-serif text-xl font-bold text-white">ခမ်းနားပြည့်စုံ မင်္ဂလာ</h3>
-            <ul class="space-y-2 text-sm text-[#F8EFE2] pt-2">
+            <ul class="space-y-2 text-sm text-[#EAF0FA] pt-2">
               <li>✓ Classic အားလုံး + Motion Video &amp; Gallery</li>
               <li>✓ တေးဂီတ + Auto-Scroll + Countdown + RSVP</li>
               <li>✓ KBZPay / WavePay QR + ဧည့်သည် ၃၀၀ Link</li>
             </ul>
           </div>
-          <button type="button" data-order-pkg="Premium Package" class="mt-6 w-full py-3 rounded-full bg-gradient-to-r from-[#C89E44] to-[#E5C682] text-[#28130A] text-sm font-bold">Premium မှာမယ်</button>
+          <button type="button" data-order-pkg="Premium Package" class="mt-6 w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-lg">Premium မှာမယ်</button>
         </div>
 
-        <div class="bg-white rounded-3xl border border-[#E6DBC8] p-7 flex flex-col justify-between">
+        <div class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/25 p-7 flex flex-col justify-between shadow-lg">
           <div class="space-y-3">
-            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#B68B35] font-bold">Bespoke Custom</p>
-            <h3 class="font-mm-serif text-xl font-bold text-[#54101C]">သီးသန့် ဖန်တီးမှု</h3>
-            <ul class="space-y-2 text-sm text-[#3E322C] pt-2">
+            <p class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Bespoke Custom</p>
+            <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">သီးသန့် ဖန်တီးမှု</h3>
+            <ul class="space-y-2 text-sm text-[#C8D4EB] pt-2">
               <li>✓ Premium အားလုံး + AI Cinematic Video</li>
               <li>✓ Live Photo Wall + ၇ ရက်အကြာ Keepsake Video</li>
               <li>✓ MM + EN ဘာသာစကား ၂ မျိုး</li>
             </ul>
           </div>
-          <button type="button" data-order-pkg="Bespoke Custom Package" class="mt-6 w-full py-3 rounded-full border border-[#54101C] text-[#54101C] hover:bg-[#54101C] hover:text-white text-sm font-bold">မေးမြန်းမယ်</button>
+          <button type="button" data-order-pkg="Bespoke Custom Package" class="mt-6 w-full py-3 rounded-full border border-[#E5B85B]/60 text-[#F8DFA0] hover:bg-[#E5B85B] hover:text-[#1B1105] text-sm font-bold transition-colors">မေးမြန်းမယ်</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[#E6DBC8] bg-[#F4ECE0] py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#6D5D53]">
-      <div><span class="font-mm-serif font-bold text-[#54101C]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</span> · Shwe Nae Thit Digital Stationery</div>
+  <footer class="border-t border-[#E5B85B]/20 bg-[#071021] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#B8C6DF]">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ်" class="w-9 h-9 object-contain" />
+        <div><span class="font-mm-serif font-bold text-[#F8DFA0]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</span> · Shwe Nae Thit Digital Stationery</div>
+      </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <a href="weddings.html" class="px-4 py-2 rounded-full bg-white border border-[#DFD2BC] text-xs font-bold text-[#54101C]">မင်္ဂလာဆောင် နမူနာ (၈) မျိုး →</a>
-        <a href="guest-links.html" class="px-4 py-2 rounded-full bg-white border border-[#DFD2BC] text-xs font-bold text-[#54101C]">✦ Guest Link Generator →</a>
+        <a href="weddings.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">မင်္ဂလာဆောင် (၈) မျိုး →</a>
+        <a href="ahlu.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">အလှူ / ရှင်ပြု (၆) မျိုး →</a>
+        <a href="guest-links.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">✦ Guest Link Generator →</a>
       </div>
     </div>
   </footer>
 
   <!-- Order Modal -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
-    <div class="bg-[#FAF7F2] border border-[#DFD2BC] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-[#10203F] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC]">
       <div class="flex items-center justify-between">
-        <h3 class="font-mm-serif text-lg font-bold text-[#54101C]">ဖိတ်စာ အော်ဒါမှာယူရန်</h3>
-        <button id="closeOrderBtn" type="button" class="w-8 h-8 rounded-full bg-white border border-[#E5D8C1] text-[#54101C]">✕</button>
+        <h3 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">ဖိတ်စာ အော်ဒါမှာယူရန်</h3>
+        <button id="closeOrderBtn" type="button" class="w-8 h-8 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
       </div>
-      <textarea id="orderMsgBox" rows="6" class="w-full p-3.5 rounded-2xl bg-white border border-[#DFD2BC] text-xs leading-relaxed"></textarea>
-      <button id="copyOrderBtn" type="button" class="w-full py-2.5 rounded-full bg-[#54101C] text-[#FFF9EE] text-xs font-bold">📋 စာသား Copy ကူးမယ်</button>
+      <textarea id="orderMsgBox" rows="6" class="w-full p-3.5 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 text-[#FFF9EC] text-xs leading-relaxed focus:outline-none focus:border-[#F5D27A]"></textarea>
+      <button id="copyOrderBtn" type="button" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">📋 စာသား Copy ကူးမယ်</button>
     </div>
   </div>
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
 
   <script>
     const LIVE_SERVICES = [
@@ -257,11 +279,11 @@
         subtitleEn: "Ahlu & Shinbyu",
         title: "အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ",
         desc: "ရွှေတိဂုံ ရှင်လောင်းလှည့်၊ မန္တလေးတောင်ခြေ၊ နတ်သားနှစ်ပါး ပရိက္ခရာစုံ အပါအဝင် ရိုးရာအလှူဖိတ်စာ ဒီဇိုင်း (၆) မျိုး။",
-        img: "assets/img/thumbs/a02_ahlu_shwedagon_thumb.webp",
+        img: "assets/img/thumbs/a02_ahlu_shwedagon_thumb.webp?v=15",
         link: "ahlu.html",
         cta: "နမူနာများ ကြည့်ရန် (၆ မျိုး) →",
         orderLabel: "အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ",
-        swatches: ["#5A141D", "#C59735", "#FAF6EE"]
+        swatches: ["#8C151B", "#D49B1A", "#6CCBF5"]
       },
       {
         badge: "မွေးနေ့ပွဲ · Luxury Edition",
@@ -338,23 +360,23 @@
     function renderServices() {
       const liveGrid = document.getElementById('liveServiceGrid');
       liveGrid.innerHTML = LIVE_SERVICES.map(s => `
-        <article class="design-card bg-white rounded-3xl border border-[#E6DBC8] overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-shadow duration-300">
-          <a href="${s.link}" class="block relative aspect-[4/3] overflow-hidden bg-[#241417]">
+        <article class="design-card bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 hover:border-[#F5D27A]/70 overflow-hidden flex flex-col shadow-xl transition-all duration-300">
+          <a href="${s.link}" class="block relative aspect-[4/3] overflow-hidden bg-[#091326]">
             <img src="${s.img}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-bold text-[#F7E5BE] border border-[#DFC07D]/35">${s.badge}</span>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#091326]/80 backdrop-blur-md text-[11px] font-bold text-[#F8DFA0] border border-[#E5B85B]/45">${s.badge}</span>
           </a>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-en-serif text-[11px] tracking-[0.2em] uppercase text-[#B68B35] font-bold">${s.subtitleEn}</span>
-                <div class="flex gap-1 shrink-0">${s.swatches.map(c => `<span class="w-3 h-3 rounded-full border border-black/15" style="background:${c}"></span>`).join('')}</div>
+                <span class="font-en-serif text-[11px] tracking-[0.2em] uppercase text-[#E5B85B] font-bold">${s.subtitleEn}</span>
+                <div class="flex gap-1 shrink-0">${s.swatches.map(c => `<span class="w-3 h-3 rounded-full border border-white/25" style="background:${c}"></span>`).join('')}</div>
               </div>
-              <h3 class="font-mm-serif text-[18px] font-bold text-[#54101C]">${s.title}</h3>
-              <p class="text-[13px] text-[#6D5D53] leading-relaxed">${s.desc}</p>
+              <h3 class="font-mm-serif text-[18px] font-bold text-[#FFF9EC]">${s.title}</h3>
+              <p class="text-[13px] text-[#B8C6DF] leading-relaxed">${s.desc}</p>
             </div>
-            <div class="flex items-center gap-2 pt-3 border-t border-[#F2EAE0]">
-              <a href="${s.link}" class="flex-1 py-2.5 px-3.5 rounded-full bg-[#FAF7F2] hover:bg-[#54101C] hover:text-white text-[#54101C] border border-[#DFD2BC] text-xs font-bold text-center transition-colors">${s.cta}</a>
-              <button type="button" data-order-service="${s.orderLabel}" class="py-2.5 px-4 rounded-full bg-[#54101C] hover:bg-[#6E1827] text-[#FFF9EE] text-xs font-bold transition-colors">မှာမယ်</button>
+            <div class="flex items-center gap-2 pt-3 border-t border-[#E5B85B]/20">
+              <a href="${s.link}" class="flex-1 py-2.5 px-3.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] hover:brightness-110 text-[#1B1105] text-xs font-bold text-center transition-all shadow-sm">${s.cta}</a>
+              <button type="button" data-order-service="${s.orderLabel}" class="py-2.5 px-4 rounded-full bg-[#0B162C] hover:bg-[#192F59] text-[#F8DFA0] border border-[#E5B85B]/45 text-xs font-bold transition-colors">မှာမယ်</button>
             </div>
           </div>
         </article>
@@ -362,25 +384,25 @@
 
       const soonGrid = document.getElementById('comingSoonGrid');
       soonGrid.innerHTML = COMING_SOON_SERVICES.map(s => `
-        <article class="bg-white/85 rounded-3xl border border-dashed border-[#DFC9A6] overflow-hidden flex flex-col">
-          <div class="relative aspect-[4/3] flex flex-col items-center justify-center p-6 text-center" style="background: radial-gradient(circle at 50% 35%, rgba(223,192,125,0.18), transparent 65%), linear-gradient(180deg, #FCF9F4 0%, #F4ECE0 100%);">
-            <div class="absolute inset-3.5 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#FAF7F2]/95 text-[11px] font-bold text-[#8E6924] border border-[#DFC07D]/60">မကြာမီ · Coming Soon</span>
-            <div class="w-12 h-12 rounded-full bg-white/90 border border-[#E5D3B3] flex items-center justify-center text-[#9A7225] shadow-xs mb-3">
+        <article class="bg-[#0F1E3B]/80 rounded-3xl border border-dashed border-[#E5B85B]/35 overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] flex flex-col items-center justify-center p-6 text-center" style="background: radial-gradient(circle at 50% 25%, rgba(242, 209, 123, 0.22), transparent 65%), linear-gradient(180deg, #132547 0%, #0B162C 100%);">
+            <div class="absolute inset-3.5 rounded-2xl border border-[#E5B85B]/25 pointer-events-none"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#091326]/85 text-[11px] font-bold text-[#F5D27A] border border-[#E5B85B]/40">မကြာမီ · Coming Soon</span>
+            <div class="w-12 h-12 rounded-full bg-[#0B162C]/90 border border-[#E5B85B]/50 flex items-center justify-center text-[#F5D27A] shadow-[0_0_20px_rgba(242,209,123,0.2)] mb-3">
               <i data-lucide="${s.icon}" class="w-5 h-5"></i>
             </div>
-            <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase text-[#B68B35] font-semibold">Sample Coming Soon</p>
-            <p class="font-mm-serif text-[13px] text-[#7D6A5D] mt-1">နမူနာဒီဇိုင်း မကြာမီ တင်ပေးပါမည်</p>
+            <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase text-[#E5B85B] font-semibold">Sample Coming Soon</p>
+            <p class="font-mm-serif text-[13px] text-[#C8D4EB] mt-1">နမူနာဒီဇိုင်း မကြာမီ တင်ပေးပါမည်</p>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-1.5">
-              <span class="font-en-serif text-[11px] tracking-[0.18em] uppercase text-[#B68B35] font-bold">${s.subtitleEn}</span>
-              <h3 class="font-mm-serif text-[16.5px] font-bold text-[#54101C]">${s.title}</h3>
-              <p class="text-[12.5px] text-[#6D5D53] leading-relaxed">${s.desc}</p>
+              <span class="font-en-serif text-[11px] tracking-[0.18em] uppercase text-[#E5B85B] font-bold">${s.subtitleEn}</span>
+              <h3 class="font-mm-serif text-[16.5px] font-bold text-[#FFF9EC]">${s.title}</h3>
+              <p class="text-[12.5px] text-[#B8C6DF] leading-relaxed">${s.desc}</p>
             </div>
-            <div class="flex items-center gap-2 pt-3 border-t border-[#F2EAE0]">
-              <span class="flex-1 py-2 px-3 rounded-full bg-[#FAF7F2] text-[#9A887B] border border-[#EAE0D0] text-[11.5px] font-bold text-center cursor-default">မကြာမီ ရရှိမည်</span>
-              <button type="button" data-order-service="${s.title} (ကြိုတင်မေးမြန်း)" class="py-2 px-3.5 rounded-full border border-[#54101C] text-[#54101C] hover:bg-[#54101C] hover:text-white text-[11.5px] font-bold transition-colors">ကြိုတင်မေးမယ်</button>
+            <div class="flex items-center gap-2 pt-3 border-t border-[#E5B85B]/15">
+              <span class="flex-1 py-2 px-3 rounded-full bg-[#091326] text-[#8E9EBA] border border-[#E5B85B]/20 text-[11.5px] font-bold text-center cursor-default">မကြာမီ ရရှိမည်</span>
+              <button type="button" data-order-service="${s.title} (ကြိုတင်မေးမြန်း)" class="py-2 px-3.5 rounded-full border border-[#E5B85B]/50 text-[#F8DFA0] hover:bg-[#E5B85B] hover:text-[#1B1105] text-[11.5px] font-bold transition-colors">ကြိုတင်မေးမယ်</button>
             </div>
           </div>
         </article>
@@ -405,12 +427,12 @@
       const be = document.getElementById('reelEnvelopeBtn');
       if (mode === 'envelope') {
         v.src = 'assets/videos/studio_hero_reel.mp4';
-        be.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#54101C] text-[#FFF9EE] shadow-sm';
-        bw.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white border border-[#DFD2BC] text-[#54101C] hover:border-[#B68B35]';
+        be.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] shadow-sm';
+        bw.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#122241] border border-[#E5B85B]/40 text-[#F8DFA0] hover:border-[#F5D27A]';
       } else {
         v.src = 'assets/videos/w01_royal_gold_video.mp4';
-        bw.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#54101C] text-[#FFF9EE] shadow-sm';
-        be.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white border border-[#DFD2BC] text-[#54101C] hover:border-[#B68B35]';
+        bw.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] shadow-sm';
+        be.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#122241] border border-[#E5B85B]/40 text-[#F8DFA0] hover:border-[#F5D27A]';
       }
       v.load(); v.play().catch(() => {});
     }
