@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css" />
+  <link rel="stylesheet" href="assets/css/core.css?v=3" />
   <style>
     :root {
       --inv-bg: #F4F7F4;
@@ -135,12 +135,12 @@
         <div class="gold-divider text-xs">✦</div>
       </div>
       <!-- 2. Formal Invitation Card -->
-      <section id="sec-invite" class="kanote-card rounded-2xl px-6 py-8 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
-        <div class="kanote-inner-frame"></div>
-        <span class="kanote-corner tl" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner tr" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner bl" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner br" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
+      <section id="sec-invite" class="kanote-card relative overflow-hidden rounded-2xl px-6 py-8 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
+        <div class="kanote-inner-frame pointer-events-none absolute inset-2.5 rounded-xl border" style="border-color: var(--hairline);"></div>
+        <span class="kanote-corner tl pointer-events-none absolute top-3 left-3 w-6 h-6 opacity-70" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
+        <span class="kanote-corner tr pointer-events-none absolute top-3 right-3 w-6 h-6 opacity-70 -scale-x-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
+        <span class="kanote-corner bl pointer-events-none absolute bottom-3 left-3 w-6 h-6 opacity-70 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
+        <span class="kanote-corner br pointer-events-none absolute bottom-3 right-3 w-6 h-6 opacity-70 -scale-x-100 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
 
         <div class="relative z-10 space-y-2">
           <p class="font-en-serif text-[11px] tracking-[0.26em] uppercase" style="color: var(--inv-accent);">Wedding Invitation</p>
@@ -309,6 +309,6 @@
   <script>
     window.INV_CONFIG = { code: "w02_emerald_twilight", particles: "emerald", dateIso: "2027-02-22T17:30:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js"></script>
+  <script src="assets/js/invitation.js?v=3"></script>
 </body>
 </html>
