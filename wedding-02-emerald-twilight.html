@@ -99,25 +99,39 @@
 
   <!-- Main Invitation Content -->
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
-    <!-- 1. Hero Portrait / Auto-Video -->
-    <div class="relative h-[560px] overflow-hidden bg-black">
-      <video id="heroVideo" class="hidden w-full h-full object-cover" autoplay muted loop playsinline poster="assets/img/hero/w02_emerald_twilight_hero.webp">
+    <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
+    <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
+      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" autoplay muted loop playsinline poster="assets/img/hero/w02_emerald_twilight_hero.webp">
         <source src="assets/videos/w02_emerald_twilight_video.mp4" type="video/mp4" />
       </video>
-      <img id="heroFallbackImg" src="assets/img/hero/w02_emerald_twilight_hero.webp" alt="မြစိမ်းညနေခင်း" class="w-full h-full object-cover animate-kenburns" />
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.16) 0%, rgba(16,4,7,0.15) 45%, rgba(16,4,7,0.86) 78%, rgba(16,4,7,0.96) 100%);"></div>
-      <div class="absolute inset-3.5 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
+      <img id="heroFallbackImg" src="assets/img/hero/w02_emerald_twilight_hero.webp" alt="မြစိမ်းညနေခင်း" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
 
-      <div class="absolute inset-x-0 bottom-0 p-6 text-center text-white space-y-2">
-        <p class="font-en-serif text-[11px] tracking-[0.28em] uppercase text-[#F0D38F]">Save The Date</p>
-        <h1 class="mm-name-crisp text-[21px] leading-[1.6] text-white">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
-        <p class="mm-crisp text-xs text-[#F2E5CF]">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
+      <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
+      <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
+        <h1 class="mm-name-crisp text-[18px] sm:text-[19px] leading-[1.45] text-white">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
+        <p class="mm-crisp text-[11px] text-[#F4E6CE]">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
+        <nav class="flex items-center justify-center gap-1.5 pt-1 flex-wrap">
+          <a href="#sec-invite" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">ဖိတ်ကြားလွှာ</a>
+          <a href="#sec-schedule" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">အစီအစဉ်</a>
+          <a href="#sec-gallery" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">ဓာတ်ပုံ</a>
+          <a href="#sec-gift" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">လက်ဖွဲ့</a>
+          <a href="#sec-rsvp" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">RSVP</a>
+        </nav>
       </div>
-    </div>
+    </header>
 
-    <div class="px-5 py-8 space-y-7">
+    <!-- SCROLLING INVITATION SHEET (Glides gently upward underneath the pinned video) -->
+    <div class="relative z-10 px-5 py-7 space-y-7" style="background-color: var(--inv-bg);">
+      <!-- Circular Editorial Medallion Intro -->
+      <div class="text-center space-y-3 pt-1">
+        <div class="mx-auto w-36 h-36 rounded-full p-1.5 border-2 shadow-lg" style="border-color: var(--inv-accent);">
+          <img src="assets/img/hero/w02_emerald_twilight_hero.webp" alt="မြစိမ်းညနေခင်း" class="w-full h-full object-cover object-top rounded-full" />
+        </div>
+        <div class="gold-divider text-xs">✦</div>
+      </div>
       <!-- 2. Formal Invitation Card -->
-      <section class="rounded-2xl p-6 text-center space-y-4 border shadow-sm" style="background-color: var(--inv-card); border-color: var(--hairline);">
+      <section id="sec-invite" class="rounded-2xl p-6 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
         <p class="font-en-serif text-[11px] tracking-[0.24em] uppercase" style="color: var(--inv-accent);">Wedding Invitation</p>
         <h2 class="font-mm-serif text-lg font-bold" style="color: var(--inv-primary);">ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</h2>
         <div class="gold-divider text-xs">✦</div>
@@ -126,7 +140,7 @@
       </section>
 
       <!-- 3. When & Where + Countdown -->
-      <section class="rounded-2xl p-6 space-y-4 border shadow-sm" style="background-color: var(--inv-card); border-color: var(--hairline);">
+      <section id="sec-schedule" class="rounded-2xl p-6 space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
         <div class="text-center space-y-1">
           <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">When &amp; Where</p>
           <h3 class="font-mm-serif text-base font-bold" style="color: var(--inv-primary);">အခမ်းအနား ကျင်းပမည့် အစီအစဉ်</h3>
@@ -168,7 +182,7 @@
       </section>
 
       <!-- 4. Editorial Photo Gallery -->
-      <section class="space-y-3">
+      <section id="sec-gallery" style="scroll-margin-top: 38vh;" class="space-y-3">
         <div class="text-center space-y-1">
           <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">Gallery</p>
           <h3 class="font-mm-serif text-base font-bold" style="color: var(--inv-primary);">အမှတ်တရ ဓာတ်ပုံများ</h3>
@@ -184,7 +198,7 @@
       </section>
 
       <!-- 5. Digital Gift -->
-      <section class="rounded-2xl p-5 border text-center space-y-3" style="background-color: var(--inv-card); border-color: var(--hairline);">
+      <section id="sec-gift" class="rounded-2xl p-5 border text-center space-y-3" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
         <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">Digital Gift</p>
         <h3 class="font-mm-serif text-base font-bold" style="color: var(--inv-primary);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်</h3>
         <button id="toggleGiftBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold border" style="border-color: var(--inv-accent); color: var(--inv-primary);">
@@ -199,7 +213,7 @@
       </section>
 
       <!-- 6. RSVP & Wishes -->
-      <section class="rounded-2xl p-5 border space-y-4" style="background-color: var(--inv-card); border-color: var(--hairline);">
+      <section id="sec-rsvp" class="rounded-2xl p-5 border space-y-4" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
         <div class="text-center space-y-1">
           <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">RSVP &amp; Wishes</p>
           <h3 class="font-mm-serif text-base font-bold" style="color: var(--inv-primary);">တက်ရောက်မှု အတည်ပြုရန်နှင့် ဆုမွန်ကောင်းစာ</h3>
