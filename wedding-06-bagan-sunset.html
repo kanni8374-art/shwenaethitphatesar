@@ -36,27 +36,29 @@
   <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
 
   <!-- Envelope Cover Overlay (Full-Bleed Editorial Couple Photo + Heart Wax Seal) -->
-  <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex flex-col justify-between p-5 sm:p-6 text-center text-[#FFF9EE] overflow-hidden bg-black">
-    <!-- Full-Bleed Couple / Event Portrait Background -->
-    <img src="assets/img/hero/w06_bagan_sunset_hero.webp" alt="ပုဂံနေဝင်ချိန်" class="absolute inset-0 w-full h-full object-cover object-[50%_20%] animate-kenburns" />
-    <!-- Velvety Scrim: Keeps couple faces bright on top, rich dark contrast on bottom -->
-    <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,5,9,0.52) 0%, rgba(20,5,9,0.12) 26%, rgba(20,5,9,0.18) 46%, rgba(20,5,9,0.84) 70%, rgba(16,4,7,0.96) 100%);"></div>
-    <!-- Fine Gold Hairline Frame -->
-    <div class="absolute inset-3.5 sm:inset-5 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
+  <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex items-center justify-center sm:p-4 bg-[#120608] overflow-hidden">
+    <!-- Soft blurred ambient backdrop on desktop/laptop screens -->
+    <img src="assets/img/hero/w06_bagan_sunset_hero.webp" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" />
+    <!-- Centered Portrait Invitation Card: Full-screen on mobile, refined 420px card on desktop so faces are NEVER cropped or covered! -->
+    <div class="relative w-full h-full sm:max-w-[420px] sm:h-[94vh] sm:max-h-[800px] sm:rounded-[28px] flex flex-col justify-between p-4 sm:p-5 text-center text-[#FFF9EE] overflow-hidden bg-black shadow-2xl sm:border sm:border-[#DFC07D]/40">
+      <img src="assets/img/hero/w06_bagan_sunset_hero.webp" alt="ပုဂံနေဝင်ချိန်" class="absolute inset-0 w-full h-full object-cover object-[50%_18%] animate-kenburns" />
+      <!-- Tight bottom-only gradient scrim: keeps faces 100% bright and unobstructed in upper 62% -->
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.42) 0%, rgba(16,4,7,0.0) 18%, rgba(16,4,7,0.0) 54%, rgba(16,4,7,0.78) 75%, rgba(12,3,6,0.96) 100%);"></div>
+      <div class="absolute inset-3 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
 
-    <!-- Top Kicker -->
-    <div class="relative z-10 pt-3 space-y-1">
+      <!-- Top Kicker -->
+      <div class="relative z-10 pt-1.5 space-y-0.5">
       <p class="font-en-serif text-[11px] tracking-[0.28em] uppercase text-[#F3D792]" style="text-shadow: 0 2px 8px rgba(0,0,0,0.85);">Bagan Sunset Wedding</p>
       <p class="mm-crisp text-xs text-[#FFF8EA]">ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</p>
     </div>
 
-    <!-- Lower Stage: Heart Seal + Couple Name + Guest Box + CTA (Leaves upper couple faces completely unobstructed!) -->
-    <div class="relative z-10 mt-auto pb-3 space-y-3.5 max-w-sm mx-auto w-full">
+      <!-- Compact Lower Stage: Strictly anchored at bottom so faces remain completely clear -->
+      <div class="relative z-10 mt-auto pb-1 space-y-2 max-w-[300px] mx-auto w-full">
       <div id="sealStage" class="relative inline-flex items-center justify-center">
         <button id="openSealBtn" type="button" aria-label="ဖိတ်စာဖွင့်ရန်"
-                class="wax-seal-pulse relative mx-auto w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 cursor-pointer transition-transform hover:scale-105"
+                class="wax-seal-pulse relative mx-auto w-16 h-16 rounded-full flex flex-col items-center justify-center border-2 cursor-pointer transition-transform hover:scale-105"
                 style="border-color: var(--inv-accent-soft); background: radial-gradient(circle at 32% 28%, var(--inv-env-from), var(--inv-env-to));">
-          <svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow-md" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-7 h-7 drop-shadow-md" aria-hidden="true">
             <defs>
               <linearGradient id="sealHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#FFF2C6" />
@@ -68,24 +70,25 @@
                   fill="url(#sealHeartGrad)" stroke="#FFF8E2" stroke-width="1.5" />
             <path d="M22.5 15.5C18.5 15.8 15.5 18.8 15 22.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
           </svg>
-          <span class="text-[8.5px] mt-0.5 tracking-wider text-[#F7E5BE]">နှိပ်၍ ဖွင့်ပါ</span>
+          <span class="text-[7.5px] mt-0 tracking-wider text-[#F7E5BE]">နှိပ်၍ ဖွင့်ပါ</span>
         </button>
       </div>
 
       <div class="space-y-1">
-        <h1 class="mm-name-crisp text-[21px] text-white leading-[1.55]">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
+        <h1 class="mm-name-crisp text-[19px] text-white leading-[1.55]">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
         <p class="mm-crisp text-xs text-[#F5E8D2]">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
       </div>
 
-      <div class="mx-auto max-w-[300px] py-2.5 px-4 rounded-xl bg-[#160508]/75 backdrop-blur-md border border-[#E6C77E]/45">
+      <div class="mx-auto max-w-[300px] py-2 px-3.5 rounded-xl bg-[#160508]/75 backdrop-blur-md border border-[#E6C77E]/45">
         <p class="text-[11px] text-[#EED08E]">ချစ်ခင်လေးစားရပါသော</p>
         <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white mt-0.5 leading-relaxed">ဧည့်သည်တော် နှင့် မိသားစုထံသို့</p>
       </div>
 
       <button id="openEnvelopeTextBtn" type="button"
-              class="w-full max-w-[300px] mx-auto py-3 px-6 rounded-full bg-gradient-to-r from-[#C89E44] to-[#E6C884] text-[#261209] text-xs font-bold shadow-lg hover:brightness-105 transition-all">
+              class="w-full max-w-[300px] mx-auto py-2.5 px-5 rounded-full bg-gradient-to-r from-[#C89E44] to-[#E6C884] text-[#261209] text-xs font-bold shadow-lg hover:brightness-105 transition-all">
         ✦ ဖိတ်စာ ဖွင့်ဖတ်ရန်
       </button>
+    </div>
     </div>
   </section>
 

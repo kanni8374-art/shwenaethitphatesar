@@ -45,24 +45,29 @@
   <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-[35] overflow-hidden"></div>
 
   <!-- Envelope Cover Overlay (Full-Bleed Adorable Myanmar Baby Portrait + Heart Wax Seal) -->
-  <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex flex-col justify-between p-5 sm:p-6 text-center text-[#FFF9EE] overflow-hidden bg-black">
-    <img src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="absolute inset-0 w-full h-full object-cover object-[50%_22%] animate-kenburns" />
-    <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(42,12,22,0.48) 0%, rgba(42,12,22,0.08) 26%, rgba(42,12,22,0.14) 48%, rgba(42,12,22,0.82) 72%, rgba(28,8,14,0.96) 100%);"></div>
-    <div class="absolute inset-3.5 sm:inset-5 rounded-2xl border border-[#E9CE96]/50 pointer-events-none"></div>
+  <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex items-center justify-center sm:p-4 bg-[#120608] overflow-hidden">
+    <!-- Soft blurred ambient backdrop on desktop/laptop screens -->
+    <img src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" />
+    <!-- Centered Portrait Invitation Card: Full-screen on mobile, refined 420px card on desktop so faces are NEVER cropped or covered! -->
+    <div class="relative w-full h-full sm:max-w-[420px] sm:h-[94vh] sm:max-h-[800px] sm:rounded-[28px] flex flex-col justify-between p-4 sm:p-5 text-center text-[#FFF9EE] overflow-hidden bg-black shadow-2xl sm:border sm:border-[#DFC07D]/40">
+      <img src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="absolute inset-0 w-full h-full object-cover object-[50%_40%] animate-kenburns" />
+      <!-- Tight bottom-only gradient scrim: keeps faces 100% bright and unobstructed in upper 62% -->
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.42) 0%, rgba(16,4,7,0.0) 18%, rgba(16,4,7,0.0) 54%, rgba(16,4,7,0.78) 75%, rgba(12,3,6,0.96) 100%);"></div>
+      <div class="absolute inset-3 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
 
-    <!-- Top Kicker -->
-    <div class="relative z-10 pt-3 space-y-1">
+      <!-- Top Kicker -->
+      <div class="relative z-10 pt-1.5 space-y-0.5">
       <p class="font-en-serif text-[11px] tracking-[0.28em] uppercase text-[#F5DFA4]" style="text-shadow: 0 2px 8px rgba(0,0,0,0.85);">First Birthday Celebration</p>
       <p class="mm-crisp text-xs text-[#FFF8EA]">(၁) နှစ်ပြည့် မွေးနေ့မင်္ဂလာ ဖိတ်ကြားလွှာ</p>
     </div>
 
-    <!-- Lower Stage: Heart Seal + Baby Name + Guest Box + CTA -->
-    <div class="relative z-10 mt-auto pb-3 space-y-3.5 max-w-sm mx-auto w-full">
+      <!-- Compact Lower Stage: Strictly anchored at bottom so faces remain completely clear -->
+      <div class="relative z-10 mt-auto pb-1 space-y-2 max-w-[300px] mx-auto w-full">
       <div id="sealStage" class="relative inline-flex items-center justify-center">
         <button id="openSealBtn" type="button" aria-label="ဖိတ်စာဖွင့်ရန်"
-                class="wax-seal-pulse relative mx-auto w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 cursor-pointer transition-transform hover:scale-105"
+                class="wax-seal-pulse relative mx-auto w-16 h-16 rounded-full flex flex-col items-center justify-center border-2 cursor-pointer transition-transform hover:scale-105"
                 style="border-color: var(--inv-accent-soft); background: radial-gradient(circle at 32% 28%, var(--inv-env-from), var(--inv-env-to));">
-          <svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow-md" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-7 h-7 drop-shadow-md" aria-hidden="true">
             <defs>
               <linearGradient id="sealHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#FFF6DA" />
@@ -74,24 +79,25 @@
                   fill="url(#sealHeartGrad)" stroke="#FFF8E2" stroke-width="1.5" />
             <path d="M22.5 15.5C18.5 15.8 15.5 18.8 15 22.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
           </svg>
-          <span class="text-[8.5px] mt-0.5 tracking-wider text-[#F7E5BE]">နှိပ်၍ ဖွင့်ပါ</span>
+          <span class="text-[7.5px] mt-0 tracking-wider text-[#F7E5BE]">နှိပ်၍ ဖွင့်ပါ</span>
         </button>
       </div>
 
       <div class="space-y-1">
-        <h1 class="mm-name-crisp text-[22px] text-white leading-[1.55]">မရွှေရည်ဖူး ၏ (၁) နှစ်ပြည့် မွေးနေ့</h1>
+        <h1 class="mm-name-crisp text-[19px] text-white leading-[1.55]">မရွှေရည်ဖူး ၏ (၁) နှစ်ပြည့် မွေးနေ့</h1>
         <p class="mm-crisp text-xs text-[#F5E8D2]">၂၀၂၇ ခုနှစ် ၊ ဇန်နဝါရီလ ၂၂ ရက် (သောကြာနေ့)</p>
       </div>
 
-      <div class="mx-auto max-w-[300px] py-2.5 px-4 rounded-xl bg-[#240912]/75 backdrop-blur-md border border-[#E9CE96]/45">
+      <div class="mx-auto max-w-[300px] py-2 px-3.5 rounded-xl bg-[#240912]/75 backdrop-blur-md border border-[#E9CE96]/45">
         <p class="text-[11px] text-[#F1D596]">ချစ်ခင်လေးစားရပါသော</p>
         <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white mt-0.5 leading-relaxed">ဧည့်သည်တော် နှင့် မိသားစုထံသို့</p>
       </div>
 
       <button id="openEnvelopeTextBtn" type="button"
-              class="w-full max-w-[300px] mx-auto py-3 px-6 rounded-full bg-gradient-to-r from-[#C79A4B] via-[#E9CE96] to-[#C79A4B] text-[#2A1018] text-xs font-bold shadow-lg hover:brightness-105 transition-all">
+              class="w-full max-w-[300px] mx-auto py-2.5 px-5 rounded-full bg-gradient-to-r from-[#C79A4B] via-[#E9CE96] to-[#C79A4B] text-[#2A1018] text-xs font-bold shadow-lg hover:brightness-105 transition-all">
         ✦ မွေးနေ့ဖိတ်စာ ဖွင့်ဖတ်ရန်
       </button>
+    </div>
     </div>
   </section>
 
@@ -110,11 +116,11 @@
   <!-- Main Invitation Content -->
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Plays talking baby video when added, or Ken Burns portrait seamlessly) -->
-    <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" src="assets/videos/b01_birthday_candlelit_video.mp4?v=9" class="w-full h-full object-cover object-[50%_25%]" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9"></video>
-      <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="hidden w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+    <header class="sticky top-0 z-30 h-[40vh] min-h-[280px] max-h-[370px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
+      <video id="heroVideo" src="assets/videos/b01_birthday_candlelit_video.mp4?v=9" class="w-full h-full object-cover object-[50%_48%]" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9"></video>
+      <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="hidden w-full h-full object-cover object-[50%_48%] animate-kenburns" />
       <button id="videoSoundPill" type="button" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#E9CE96]/55 text-[#FFF9EE] text-[11px] font-bold shadow-md flex items-center gap-1">🔊 <span id="videoSoundPillText">အသံ ပိတ်</span></button>
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(38,10,19,0.34) 0%, rgba(38,10,19,0.12) 38%, rgba(38,10,19,0.82) 82%, rgba(28,8,14,0.96) 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(38,10,19,0.22) 0%, rgba(38,10,19,0.0) 48%, rgba(38,10,19,0.72) 80%, rgba(28,8,14,0.94) 100%);"></div>
 
       <!-- Pinned Name + Date + Quick-Jump Pills -->
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
@@ -135,7 +141,7 @@
       <!-- Circular Editorial Medallion Intro -->
       <div class="text-center space-y-3 pt-1">
         <div class="mx-auto w-36 h-36 rounded-full p-1.5 border-2 shadow-lg" style="border-color: var(--inv-accent);">
-          <img src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး" class="w-full h-full object-cover object-[50%_24%] rounded-full" />
+          <img src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး" class="w-full h-full object-cover object-[50%_44%] rounded-full" />
         </div>
         <div class="gold-divider text-xs">✦</div>
       </div>
