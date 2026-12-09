@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=3" />
+  <link rel="stylesheet" href="assets/css/core.css?v=4" />
   <style>
     :root {
       --inv-bg: #FDF7F7;
@@ -135,32 +135,82 @@
         <div class="gold-divider text-xs">✦</div>
       </div>
       <!-- 2. Formal Invitation Card -->
-      <section id="sec-invite" class="kanote-card relative overflow-hidden rounded-2xl px-6 py-8 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
-        <div class="kanote-inner-frame pointer-events-none absolute inset-2.5 rounded-xl border" style="border-color: var(--hairline);"></div>
-        <span class="kanote-corner tl pointer-events-none absolute top-3 left-3 w-6 h-6 opacity-70" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner tr pointer-events-none absolute top-3 right-3 w-6 h-6 opacity-70 -scale-x-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner bl pointer-events-none absolute bottom-3 left-3 w-6 h-6 opacity-70 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
-        <span class="kanote-corner br pointer-events-none absolute bottom-3 right-3 w-6 h-6 opacity-70 -scale-x-100 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2 28V8C2 4.7 4.7 2 8 2h20"/><path d="M6 22V10.5C6 8 8 6 10.5 6H22"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/><path d="M14 6c2 2.5 5 2.5 7 0M6 14c2.5 2 2.5 5 0 7"/></svg></span>
+      <section id="sec-invite" class="kanote-card relative overflow-hidden rounded-2xl px-7 py-9 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
+        <div class="kanote-inner-frame pointer-events-none absolute inset-2 rounded-[14px] border" style="border-color: var(--hairline);"></div>
+        <div class="kanote-inner-frame-2 pointer-events-none absolute inset-[13px] rounded-[10px] border border-dashed" style="border-color: var(--hairline);"></div>
+        <div class="kanote-side-vine left" aria-hidden="true"></div>
+        <div class="kanote-side-vine right" aria-hidden="true"></div>
+        <span class="kanote-corner tl pointer-events-none absolute top-2.5 left-2.5 w-[52px] h-[52px]" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
+  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
+  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
+  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
+  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
+  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
+</svg></span>
+        <span class="kanote-corner tr pointer-events-none absolute top-2.5 right-2.5 w-[52px] h-[52px] -scale-x-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
+  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
+  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
+  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
+  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
+  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
+</svg></span>
+        <span class="kanote-corner bl pointer-events-none absolute bottom-2.5 left-2.5 w-[52px] h-[52px] -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
+  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
+  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
+  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
+  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
+  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
+</svg></span>
+        <span class="kanote-corner br pointer-events-none absolute bottom-2.5 right-2.5 w-[52px] h-[52px] -scale-x-100 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
+  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
+  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
+  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
+  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
+  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
+  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
+  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
+</svg></span>
 
-        <div class="relative z-10 space-y-2">
-          <p class="font-en-serif text-[11px] tracking-[0.26em] uppercase" style="color: var(--inv-accent);">Romantic Wedding Invitation</p>
-          <h2 class="font-mm-kanote text-[22px] sm:text-[24px]" style="color: var(--inv-primary);">ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</h2>
-          <div class="flex items-center justify-center py-0.5" style="color: var(--inv-accent);" aria-hidden="true">
-          <svg viewBox="0 0 220 26" class="w-48 h-6" fill="none">
-            <path d="M10 13C35 13 52 5 74 13C84 16.5 94 13 102 13" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
-            <path d="M210 13C185 13 168 5 146 13C136 16.5 126 13 118 13" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
-            <path d="M36 13C44 8 54 8 62 13C54 18 44 18 36 13Z" stroke="currentColor" stroke-width="1" opacity="0.55"/>
-            <path d="M184 13C176 8 166 8 158 13C166 18 176 18 184 13Z" stroke="currentColor" stroke-width="1" opacity="0.55"/>
-            <path d="M110 3L114.5 9.5L121 13L114.5 16.5L110 23L105.5 16.5L99 13L105.5 9.5L110 3Z" fill="currentColor" opacity="0.9"/>
-            <circle cx="88" cy="13" r="1.8" fill="currentColor" opacity="0.75"/>
-            <circle cx="132" cy="13" r="1.8" fill="currentColor" opacity="0.75"/>
+        <div class="relative z-10 space-y-2 pt-2">
+          <p class="font-en-serif text-[11px] tracking-[0.28em] uppercase" style="color: var(--inv-accent);">Romantic Wedding Invitation</p>
+          <h2 class="font-mm-kanote text-[23px] sm:text-[25px]" style="color: var(--inv-primary);">ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</h2>
+          <div class="flex items-center justify-center py-1" style="color: var(--inv-accent);" aria-hidden="true">
+          <svg width="240" height="32" viewBox="0 0 260 34" class="w-56 h-8" fill="none">
+            <path d="M12 17C38 17 52 7 76 17C88 22 100 17 112 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M248 17C222 17 208 7 184 17C172 22 160 17 148 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M36 17C46 10 58 10 68 17C58 24 46 24 36 17Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.16"/>
+            <path d="M224 17C214 10 202 10 192 17C202 24 214 24 224 17Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.16"/>
+            <path d="M78 17C86 12 94 12 100 17C94 22 86 22 78 17Z" stroke="currentColor" stroke-width="1" opacity="0.75"/>
+            <path d="M182 17C174 12 166 12 160 17C166 22 174 22 182 17Z" stroke="currentColor" stroke-width="1" opacity="0.75"/>
+            <path d="M130 3C134 10 139 13 146 17C139 21 134 24 130 31C126 24 121 21 114 17C121 13 126 10 130 3Z" fill="currentColor" fill-opacity="0.9"/>
+            <circle cx="130" cy="17" r="3" fill="var(--inv-card, #FFFFFF)"/>
+            <circle cx="106" cy="17" r="2" fill="currentColor"/>
+            <circle cx="154" cy="17" r="2" fill="currentColor"/>
           </svg>
         </div>
         </div>
 
-        <!-- Groom Lineage Block -->
-        <div class="relative z-10 pt-1 space-y-1">
-          <p class="kanote-address">မန္တလေးတိုင်းဒေသကြီး၊ မတ္တရာမြို့နယ်၊ ကူးတို့ဆိပ်ရပ်ကွက်<br/>အမှတ် (၄) နေ</p>
+        <!-- Groom Lineage Block (Centered Balanced 2-Line Address) -->
+        <div class="relative z-10 pt-1 space-y-1.5 text-center">
+          <p class="kanote-address">မန္တလေးတိုင်းဒေသကြီး ၊ မတ္တရာမြို့နယ်<br/>ကူးတို့ဆိပ်ရပ်ကွက် ၊ အမှတ် (၄) နေ</p>
           <p class="kanote-lineage"><span class="kanote-parent-name">ဦးဘမြင့်</span> <span class="kanote-plus">+</span> <span class="kanote-parent-name">ဒေါ်ကြည်မေ</span> <span class="kanote-rel">တို့၏ မြေး</span></p>
           <p class="kanote-lineage"><span class="kanote-parent-name">ဦးစိုးသိန်း</span> <span class="kanote-plus">+</span> <span class="kanote-parent-name">ဒေါ်ခင်မြင့်</span> <span class="kanote-rel">တို့၏ သား</span></p>
           <div class="pt-1.5">
@@ -172,9 +222,9 @@
         <!-- Connector: နှင့် -->
         <div class="relative z-10 kanote-connector"><span>နှင့်</span></div>
 
-        <!-- Bride Lineage Block -->
-        <div class="relative z-10 space-y-1">
-          <p class="kanote-address">ရန်ကုန်တိုင်းဒေသကြီး၊ ဗဟန်းမြို့နယ်၊ ရွှေတောင်ကြားရပ်ကွက်<br/>အမှတ် (၁၂) နေ</p>
+        <!-- Bride Lineage Block (Centered Balanced 2-Line Address) -->
+        <div class="relative z-10 space-y-1.5 text-center">
+          <p class="kanote-address">ရန်ကုန်တိုင်းဒေသကြီး ၊ ဗဟန်းမြို့နယ်<br/>ရွှေတောင်ကြားရပ်ကွက် ၊ အမှတ် (၁၂) နေ</p>
           <p class="kanote-lineage"><span class="kanote-parent-name">(ဦးတင်အောင်ကို)</span> <span class="kanote-plus">+</span> <span class="kanote-parent-name">ဒေါ်မော်</span> <span class="kanote-rel">တို့၏ သမီး</span></p>
           <p class="kanote-lineage"><span class="kanote-parent-name">ကိုမင်းခန့်</span> <span class="kanote-plus">+</span> <span class="kanote-parent-name">မသီရိ</span> <span class="kanote-rel">တို့၏ ညီမ</span></p>
           <div class="pt-1.5">
@@ -186,30 +236,52 @@
         <!-- Connector: တို့ကို -->
         <div class="relative z-10 kanote-connector"><span>တို့ကို</span></div>
 
-        <!-- Traditional Myanmar Formal Invitation Prose -->
-        <p class="relative z-10 kanote-body-prose pt-1">
-          မိဘတို့မှ မွန်မြတ်သော ကျင့်ဝတ်ငါးအင်နှင့်အညီ <span class="kanote-highlight">“ထိမ်းမြားမင်္ဂလာ”</span> ဆောင်နှင်းပေးမည်ဖြစ်ပါ၍ မင်္ဂလာရှိသော ဂုဏ်သရေရှိ လူကြီးမင်းများနှင့် ဆွေမျိုးမိတ်သင်္ဂဟ အပေါင်းတို့အား <span class="kanote-highlight">“မင်္ဂလာပွဲ”</span> သို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် နှစ်ဖက်သော မိဘများနှင့်အတူ ကျွန်တော်ကျွန်မတို့ မင်္ဂလာမောင်နှံနှစ်ဦးက <strong class="guest-inline kanote-highlight">ဧည့်သည်တော် နှင့် မိသားစု</strong> ထံသို့ လှိုက်လှဲပျူငှာ ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။
+        <!-- Traditional Myanmar Formal Invitation Prose (Centered & Balanced) -->
+        <p class="relative z-10 kanote-body-prose pt-1 px-1">
+          မိဘတို့မှ မွန်မြတ်သော ကျင့်ဝတ်ငါးအင်နှင့်အညီ<br/>
+          <span class="kanote-highlight">“ထိမ်းမြားမင်္ဂလာ”</span> ဆောင်နှင်းပေးမည်ဖြစ်ပါ၍<br/>
+          မင်္ဂလာရှိသော ဂုဏ်သရေရှိ လူကြီးမင်းများနှင့်<br/>
+          ဆွေမျိုးမိတ်သင်္ဂဟ အပေါင်းတို့အား<br/>
+          <span class="kanote-highlight">“မင်္ဂလာပွဲ”</span> သို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br/>
+          နှစ်ဖက်သော မိဘများနှင့်အတူ ကျွန်တော်ကျွန်မတို့<br/>
+          မင်္ဂလာမောင်နှံနှစ်ဦးက <strong class="guest-inline kanote-highlight">ဧည့်သည်တော် နှင့် မိသားစု</strong> ထံသို့<br/>
+          လှိုက်လှဲပျူငှာ ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။
         </p>
+
+        <div class="relative z-10 flex items-center justify-center pt-2" style="color: var(--inv-accent);" aria-hidden="true">
+          <svg width="150" height="18" viewBox="0 0 160 20" class="w-36 h-4 opacity-80" fill="none">
+            <path d="M8 10H64M96 10H152" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+            <path d="M80 2L85 10L80 18L75 10L80 2Z" fill="currentColor"/>
+            <circle cx="68" cy="10" r="1.8" fill="currentColor"/>
+            <circle cx="92" cy="10" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
       </section>
 
       <!-- 3. When & Where + Countdown -->
-      <section id="sec-schedule" class="rounded-2xl p-6 space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
+      <section id="sec-schedule" class="kanote-card relative overflow-hidden rounded-2xl px-6 py-7 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
         <div class="text-center space-y-1">
           <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">When &amp; Where</p>
           <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အခမ်းအနား ကျင်းပမည့် အစီအစဉ်</h3>
         </div>
-        <div class="space-y-3 text-sm pt-1">
-          <div class="flex items-start gap-3">
-            <i data-lucide="calendar" class="w-4 h-4 mt-1 shrink-0" style="color: var(--inv-accent);"></i>
-            <div><p class="text-[11px]" style="color: var(--inv-muted);">နေ့ရက်</p><p class="font-bold">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p></div>
+        <div class="space-y-4 text-sm pt-2 text-center">
+          <div class="flex flex-col items-center space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> နေ့ရက်
+            </span>
+            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">၂၀၂၇ ခုနှစ် ၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
           </div>
-          <div class="flex items-start gap-3">
-            <i data-lucide="clock" class="w-4 h-4 mt-1 shrink-0" style="color: var(--inv-accent);"></i>
-            <div><p class="text-[11px]" style="color: var(--inv-muted);">အချိန်</p><p class="font-bold">နံနက် ၉:၀၀ နာရီမှ ၁၁:၀၀ နာရီအထိ</p></div>
+          <div class="flex flex-col items-center space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> အချိန်
+            </span>
+            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">နံနက် ၉:၀၀ နာရီမှ ၁၁:၀၀ နာရီအထိ</p>
           </div>
-          <div class="flex items-start gap-3">
-            <i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0" style="color: var(--inv-accent);"></i>
-            <div><p class="text-[11px]" style="color: var(--inv-muted);">နေရာ</p><p class="font-bold">Rose Garden Conservatory၊ ရန်ကုန်မြို့။</p></div>
+          <div class="flex flex-col items-center space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ကျင်းပမည့်နေရာ
+            </span>
+            <p class="font-mm-calligraphy text-[14px] font-semibold leading-relaxed" style="color: var(--inv-primary);">နေအိမ်မင်္ဂလာမဏ္ဍပ် ၊ အမှတ် (၄)<br/>ကူးတို့ဆိပ်ရပ်ကွက် ၊ မတ္တရာမြို့။</p>
           </div>
         </div>
 
@@ -309,6 +381,6 @@
   <script>
     window.INV_CONFIG = { code: "w07_dusty_rose", particles: "ivory", dateIso: "2027-02-22T09:00:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js?v=3"></script>
+  <script src="assets/js/invitation.js?v=4"></script>
 </body>
 </html>
