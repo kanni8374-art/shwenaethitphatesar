@@ -23,6 +23,10 @@
       sealStops: ['#FFF8EA', '#DFC08E', '#A88249'],
       items: [{ type: 'butterfly', color: '#C69D59', dir: 'rise', count: 5 }, { type: 'heart', color: '#D6A87C', dir: 'rise', count: 4 }, { type: 'dust', color: '#CFA968', dir: 'fall', count: 6 }]
     },
+    ahlu: {
+      sealStops: ['#FFF4CC', '#E2BF72', '#B2842C'],
+      items: [{ type: 'dust', color: '#E8C56E', dir: 'fall', count: 14 }]
+    },
     birthday: {
       sealStops: ['#FFF6DA', '#E4BE72', '#B58334'],
       items: [
@@ -112,6 +116,7 @@
 
   function spawnSealHeartBurst() {
     const stage = document.getElementById('sealStage');
+    if (!stage) return;
     const pCfg = THEME_PARTICLES[cfg.particles] || THEME_PARTICLES.royal;
     [-52, -26, 0, 26, 52].forEach((dx, idx) => {
       const el = document.createElement('span');
@@ -293,13 +298,13 @@
     }
 
     if (!cfg.videoHasAudio && !musicOn) startMusic();
-    sealBtn.classList.add('heart-flying');
+    if (sealBtn) sealBtn.classList.add('heart-flying');
     spawnSealHeartBurst();
 
     setTimeout(() => overlay.classList.add('opened'), 380);
     setTimeout(() => {
       overlay.classList.add('hidden');
-      sealBtn.classList.remove('heart-flying');
+      if (sealBtn) sealBtn.classList.remove('heart-flying');
       layer.classList.remove('hidden');
       bar.classList.remove('hidden');
       setScrollTopInstant(0);
@@ -336,7 +341,8 @@
   }
 
   // Wire listeners
-  document.getElementById('openSealBtn').addEventListener('click', openEnvelope);
+  const sealOpenEl = document.getElementById('openSealBtn');
+  if (sealOpenEl) sealOpenEl.addEventListener('click', openEnvelope);
   document.getElementById('openEnvelopeTextBtn').addEventListener('click', openEnvelope);
   document.getElementById('musicToggleBtn').addEventListener('click', () => musicOn ? stopMusic() : startMusic());
   document.getElementById('autoScrollToggleBtn').addEventListener('click', () => autoScrollOn ? stopAutoScroll() : startAutoScroll());

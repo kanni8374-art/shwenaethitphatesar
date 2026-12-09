@@ -284,3 +284,47 @@ body {
   100% { transform: translate3d(0, -24vh, 0) translateX(calc(var(--sway, 18px) * 0.4)) rotate(2deg); opacity: 0; }
 }
 .inv-balloon { filter: drop-shadow(0 8px 14px rgba(45, 16, 24, 0.18)); }
+
+/* Traditional Burmese Bold Calligraphic Ahlu Headline (Crimson + Crisp White Outline Halo) */
+.ahlu-headline-red {
+  font-family: 'MyanmarKanoteDisplay', 'MyanmarPauklay', 'Noto Serif Myanmar', serif;
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: 0;
+  word-spacing: 0.08em;
+  line-height: 1.5;
+  color: #C81018;
+  text-shadow:
+    -2px -2px 0 #FFFFFF,
+     0px -2px 0 #FFFFFF,
+     2px -2px 0 #FFFFFF,
+    -2px  0px 0 #FFFFFF,
+     2px  0px 0 #FFFFFF,
+    -2px  2px 0 #FFFFFF,
+     0px  2px 0 #FFFFFF,
+     2px  2px 0 #FFFFFF,
+    -1px -2px 0 #FFFFFF,
+     1px -2px 0 #FFFFFF,
+    -1px  2px 0 #FFFFFF,
+     1px  2px 0 #FFFFFF,
+     0px  5px 12px rgba(40, 8, 6, 0.35);
+}
+.ahlu-subhead-dark {
+  font-family: 'MyanmarPauklay', 'MyanmarKanoteDisplay', 'Noto Serif Myanmar', serif;
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: 0;
+  word-spacing: 0.08em;
+  line-height: 1.55;
+  color: #4A101A;
+  text-shadow:
+    -1.5px -1.5px 0 #FFFFFF,
+     0px -1.5px 0 #FFFFFF,
+     1.5px -1.5px 0 #FFFFFF,
+    -1.5px  0px 0 #FFFFFF,
+     1.5px  0px 0 #FFFFFF,
+    -1.5px  1.5px 0 #FFFFFF,
+     0px  1.5px 0 #FFFFFF,
+     1.5px  1.5px 0 #FFFFFF,
+     0px  3px 8px rgba(40, 8, 6, 0.28);
+}
