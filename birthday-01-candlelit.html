@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=8" />
+  <link rel="stylesheet" href="assets/css/core.css?v=9" />
   <style>
     :root {
       --inv-bg: #FCF8F3;
@@ -28,12 +28,21 @@
       --inv-env-to: #3B101C;
     }
     body { background-color: var(--inv-bg); color: var(--inv-ink); }
+    @keyframes balloonRise {
+      0% { transform: translate3d(0, 108vh, 0) translateX(0) rotate(-3deg); opacity: 0; }
+      8% { opacity: var(--p-op, 0.94); }
+      35% { transform: translate3d(0, 68vh, 0) translateX(var(--sway, 18px)) rotate(3deg); }
+      70% { transform: translate3d(0, 22vh, 0) translateX(calc(var(--sway, 18px) * -0.7)) rotate(-2.5deg); }
+      90% { opacity: var(--p-op, 0.92); }
+      100% { transform: translate3d(0, -24vh, 0) translateX(calc(var(--sway, 18px) * 0.4)) rotate(2deg); opacity: 0; }
+    }
+    .inv-balloon { filter: drop-shadow(0 8px 14px rgba(45, 16, 24, 0.22)); }
   </style>
 </head>
 <body class="min-h-screen">
 
   <!-- Ambient Luxury Floating Helium Balloons & Gold Sparkles -->
-  <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
+  <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-[35] overflow-hidden"></div>
 
   <!-- Envelope Cover Overlay (Full-Bleed Adorable Myanmar Baby Portrait + Heart Wax Seal) -->
   <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex flex-col justify-between p-5 sm:p-6 text-center text-[#FFF9EE] overflow-hidden bg-black">
@@ -102,10 +111,9 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Plays talking baby video when added, or Ken Burns portrait seamlessly) -->
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" autoplay muted loop playsinline preload="auto" poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6">
-        <source src="assets/videos/b01_birthday_candlelit_video.mp4?v=8" type="video/mp4" />
-      </video>
-      <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=6" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+      <video id="heroVideo" src="assets/videos/b01_birthday_candlelit_video.mp4?v=9" class="w-full h-full object-cover object-[50%_25%]" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9"></video>
+      <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="hidden w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+      <button id="videoSoundPill" type="button" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#E9CE96]/55 text-[#FFF9EE] text-[11px] font-bold shadow-md flex items-center gap-1">🔊 <span id="videoSoundPillText">အသံ ပိတ်</span></button>
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(38,10,19,0.34) 0%, rgba(38,10,19,0.12) 38%, rgba(38,10,19,0.82) 82%, rgba(28,8,14,0.96) 100%);"></div>
 
       <!-- Pinned Name + Date + Quick-Jump Pills -->
@@ -335,6 +343,6 @@
       videoHasAudio: true
     };
   </script>
-  <script src="assets/js/invitation.js?v=8"></script>
+  <script src="assets/js/invitation.js?v=9"></script>
 </body>
 </html>
