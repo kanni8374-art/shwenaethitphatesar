@@ -132,7 +132,8 @@
 
   function getWeddingAudioUrl() {
     if (cfg.audio) return cfg.audio;
-    if (String(cfg.id || '').startsWith('w')) {
+    const themeKey = String(cfg.code || cfg.id || '');
+    if (themeKey.startsWith('w') || /wedding-/i.test(window.location.pathname)) {
       return (SCRIPT_BASE || '') + 'assets/audio/wedding_theme.mp3';
     }
     return '';
