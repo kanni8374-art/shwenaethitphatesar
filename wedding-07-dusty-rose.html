@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=18" />
+  <link rel="stylesheet" href="assets/css/core.css?v=19" />
   <style>
     :root {
       --inv-bg: #572631;
@@ -92,7 +92,7 @@
 
       <div class="mx-auto max-w-[300px] py-2 px-3.5 rounded-xl bg-[#160508]/75 backdrop-blur-md border border-[#E6C77E]/45">
         <p class="text-[11px] text-[#EED08E]">ချစ်ခင်လေးစားရပါသော</p>
-        <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white mt-0.5 leading-relaxed">ဧည့်သည်တော် နှင့် မိသားစုထံသို့</p>
+        <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white mt-0.5 leading-relaxed">ဧည့်သည်တော်နှင့် မိသားစုထံသို့</p>
       </div>
 
       <button id="openEnvelopeTextBtn" type="button"
@@ -107,11 +107,11 @@
   <div id="floatingControls" class="hidden fixed bottom-4 right-4 z-30 flex items-center gap-2">
     <button id="autoScrollToggleBtn" type="button"
             class="px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/40 shadow-lg">
-      <span id="autoScrollLabel">Auto-Scroll: ဖွင့်</span>
+      <span id="autoScrollLabel">အလိုအလျောက် ရွှေ့ဖတ်ရန်</span>
     </button>
     <button id="musicToggleBtn" type="button"
             class="px-3.5 py-2 rounded-full bg-[#54101C]/90 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/45 shadow-lg">
-      ♫ <span id="musicLabel">တေးဂီတ ပိတ်</span>
+      ♫ <span id="musicLabel">တေးဂီတ ဖွင့်</span>
     </button>
   </div>
 
@@ -119,7 +119,7 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" autoplay muted loop playsinline poster="assets/img/hero/w07_dusty_rose_hero.webp">
+      <video id="heroVideo" class="hidden w-full h-full object-cover object-[50%_22%]" preload="none" muted loop playsinline poster="assets/img/hero/w07_dusty_rose_hero.webp">
         <source src="assets/videos/w07_dusty_rose_video.mp4" type="video/mp4" />
       </video>
       <img id="heroFallbackImg" src="assets/img/hero/w07_dusty_rose_hero.webp" alt="နှင်းဆီဖျော့ ရိုမန်တစ်" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
@@ -134,7 +134,7 @@
           <a href="#sec-schedule" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">အစီအစဉ်</a>
           <a href="#sec-gallery" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">ဓာတ်ပုံ</a>
           <a href="#sec-gift" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">လက်ဖွဲ့</a>
-          <a href="#sec-rsvp" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">RSVP</a>
+          <a href="#sec-rsvp" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">အကြောင်းပြန်ရန်</a>
         </nav>
       </div>
     </header>
@@ -258,7 +258,7 @@
           ဆွေမျိုးမိတ်သင်္ဂဟ အပေါင်းတို့အား<br/>
           <span class="kanote-highlight">“မင်္ဂလာပွဲ”</span> သို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br/>
           နှစ်ဖက်သော မိဘများနှင့်အတူ ကျွန်တော်ကျွန်မတို့<br/>
-          မင်္ဂလာမောင်နှံနှစ်ဦးက <strong class="guest-inline kanote-highlight">ဧည့်သည်တော် နှင့် မိသားစု</strong> ထံသို့<br/>
+          မင်္ဂလာမောင်နှံနှစ်ဦးက <strong class="guest-inline kanote-highlight">ဧည့်သည်တော်နှင့် မိသားစု</strong> ထံသို့<br/>
           လှိုက်လှဲပျူငှာ ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။
         </p>
 
@@ -283,7 +283,7 @@
             <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
               <i data-lucide="calendar" class="w-3.5 h-3.5"></i> နေ့ရက်
             </span>
-            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">၂၀၂၇ ခုနှစ် ၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
+            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
           </div>
           <div class="flex flex-col items-center space-y-1">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
@@ -307,11 +307,6 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <a href="https://maps.google.com/?q=Yangon,Myanmar" target="_blank" rel="noopener"
-             class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border"
-             style="background-color: var(--inv-primary); color: #FFF9EE; border-color: var(--inv-primary);">
-            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps
-          </a>
           <button id="saveCalendarBtn" type="button"
                   class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border"
                   style="border-color: var(--inv-accent); color: var(--inv-primary);">
@@ -390,11 +385,11 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold shadow-xl border border-[#DFC07D]/40"></div>
+  <div id="toast" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold shadow-xl border border-[#DFC07D]/40"></div>
 
   <script>
-    window.INV_CONFIG = { code: "w07_dusty_rose", particles: "ivory", dateIso: "2027-02-22T09:00:00+06:30" };
+    window.INV_CONFIG = { code: "w07_dusty_rose", particles: "ivory", dateIso: "2027-02-22T09:00:00+06:30", demo: true, endIso: "2027-02-22T11:00:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js?v=18"></script>
+  <script src="assets/js/invitation.js?v=19"></script>
 </body>
 </html>

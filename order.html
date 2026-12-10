@@ -199,7 +199,7 @@
           <div id="slipPlaceholder" class="space-y-1 py-2">
             <p class="text-xl">🧾</p>
             <p class="text-xs font-bold text-[#F8DFA0]">စရန်ငွေလွှဲပြီးကြောင်း Slip ပုံ (Screenshot) ထည့်ရန် နှိပ်ပါ</p>
-            <p class="text-[11px] text-[#9FB0CE]">ငွေလွှဲ Slip တင်ပြီးတာနဲ့ အော်ဒါကို ချက်ချင်း အတည်ပြုမှတ်တမ်းတင်ပေးပါမယ်</p>
+            <p class="text-[11px] text-[#9FB0CE]">ငွေလွှဲ Slip ထည့်ပြီး အော်ဒါပို့ရန် ခလုတ်ကို နှိပ်ပေးပါမယ်</p>
           </div>
           <input id="slipFileInput" type="file" accept="image/*" class="hidden" required />
         </label>
@@ -372,19 +372,21 @@
       btn.disabled = true;
       btn.textContent = '⏳ အော်ဒါနှင့် ငွေလွှဲ Slip မှတ်တမ်းတင်နေပါသည်...';
 
-      let orderId = 'SNT-' + String(Date.now()).slice(-4);
-      if (ORDER_API_URL) {
-        try {
-          const res = await fetch(ORDER_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data && data.ok && data.orderId) orderId = data.orderId;
-        } catch (err) {
-          showToast('Cloud ချိတ်ဆက်မှု ခဏမရပါ — Viber မှတစ်ဆင့် တိုက်ရိုက်ပို့နိုင်ပါသည်');
-        }
+      let orderId;
+      try {
+        const res = await fetch(ORDER_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data.orderId) throw new Error('Order not acknowledged');
+        orderId = data.orderId;
+      } catch {
+        showToast('အော်ဒါ လက်ခံရရှိကြောင်း အတည်မပြုနိုင်သေးပါ။ ရွှေနေ့သစ် စတူဒီယိုထံ ဆက်သွယ်စစ်ဆေးပေးပါ။');
+        btn.disabled = false;
+        btn.textContent = 'အော်ဒါ ပြန်ပို့ရန်';
+        return;
       }
 
       document.getElementById('confirmedOrderId').textContent = orderId;

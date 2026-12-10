@@ -170,7 +170,9 @@
         </div>
         <div>
           <label class="field-label" for="mapsUrlInput">Google Maps လင့်ခ်</label>
-          <input id="mapsUrlInput" type="url" value="https://maps.google.com/?q=Lotte+Hotel+Yangon" class="field-input" />
+          <input id="mapsUrlInput" type="url" placeholder="https://maps.google.com/…" class="field-input" />
+          <label for="rsvpEmailInput">ပွဲရှင်ထံ အကြောင်းပြန်ရန် အီးမေးလ်</label>
+          <input id="rsvpEmailInput" type="email" class="field-input" />
         </div>
       </section>
 
@@ -984,7 +986,9 @@
       const dateIso = isoVal + ':00+06:30';
       const timeTxt = document.getElementById('timeTextInput').value.trim();
       const venueTxt = document.getElementById('venueTextInput').value.trim();
-      const mapsUrl = document.getElementById('mapsUrlInput').value.trim() || 'https://maps.google.com/?q=Yangon';
+      const mapInput = document.getElementById('mapsUrlInput').value.trim();
+      const mapsUrl = /^https:\/\//i.test(mapInput) ? mapInput : '';
+      const rsvpEmail = document.getElementById('rsvpEmailInput').value.trim();
       const showGift = document.getElementById('enableGiftCheck').checked;
       const giftName = document.getElementById('giftNameInput').value.trim();
       const giftPhone = document.getElementById('giftPhoneInput').value.trim();
@@ -1007,10 +1011,29 @@
       const useCustomOg = document.getElementById('useCustomOgCheck') && document.getElementById('useCustomOgCheck').checked;
       const slugClean = getCleanSlug();
       const ogSrc = useCustomOg ? `${base}${slugClean}-og.jpg?v=1` : `${base}${t.og}`;
-      const shortTitle = (!isAhlu && !isBday && n2) ? `✦ ${n1} & ${n2} · မင်္ဂလာဖိတ်စာ` : `✦ ${n1} · ${isAhlu ? 'အလှူဖိတ်စာ' : 'ဖိတ်ကြားလွှာ'}`;
+      const eventHeaders = {
+        s01: ['Wedding Alms Offering', 'မင်္ဂလာဆွမ်းကျွေး ဖိတ်ကြားလွှာ'],
+        h01: ['Housewarming Invitation', 'အိမ်သစ်တက် မင်္ဂလာဖိတ်ကြားလွှာ'],
+        e01: ['Engagement Invitation', 'စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ'],
+        gr01: ['Graduation Dinner Invitation', 'ဘွဲ့ရဂုဏ်ပြု ညစာစားပွဲ ဖိတ်ကြားလွှာ'],
+        c01: ['Annual Gala Invitation', 'နှစ်ပတ်လည် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်ကြားလွှာ']
+      };
+      const [enLabel, mmHeader] = eventHeaders[tKey] || (isAhlu
+        ? ['Ahlu &amp; Shinbyu Invitation', 'အလှူတော်မင်္ဂလာ ဖိတ်ကြားလွှာ']
+        : isBday ? ['Birthday Celebration', 'မွေးနေ့ပွဲ ဖိတ်ကြားလွှာ']
+          : ['Wedding Invitation', 'ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ']);
+      const eventConfig = JSON.stringify({
+        id: tKey, particles: t.particles, dateIso, venue: venueTxt, rsvpEmail, demo: forPreview
+      }).replace(/</g, '\\u003c');
+      const shortTitle = fullTitle + ' · ' + mmHeader;
 
-      const enLabel = isAhlu ? 'Ahlu &amp; Shinbyu Invitation' : (isBday ? 'Birthday Celebration' : 'Wedding Invitation');
-      const mmHeader = isAhlu ? 'အလှူတော်မင်္ဂလာ ဖိတ်ကြားလွှာ' : (isBday ? 'မွေးနေ့မင်္ဂလာ ဖိတ်ကြားလွှာ' : 'ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ');
+      if (tKey === 'g01') {
+        const recipient = n1 ? 'ချစ်ရသော ' + n1 + 'သို့' : 'ချစ်ရသောသူသို့';
+        return `<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>မွေးနေ့ဆုမွန်ကောင်း</title>
+          <body style="background:#fff4e9;color:#542538;font:18px/1.8 sans-serif;text-align:center">
+          <main style="max-width:440px;margin:auto;padding:20px"><img src="${esc(heroSrc)}" alt="" style="width:100%;border-radius:18px"><h1>မွေးနေ့ဆုမွန်ကောင်း</h1>
+          <p>${esc(recipient)}</p><p>${nl2br(bodyTxt || 'ကျန်းမာပျော်ရွှင်ပြီး လိုရာဆန္ဒ ပြည့်ဝပါစေ။')}</p><p>${esc(n2)}</p></main></body></html>`;
+      }
 
       const sealHtml = isAhlu ? '' : `
         <div id="sealStage" class="relative mx-auto w-20 h-20 flex items-center justify-center">
@@ -1024,12 +1047,12 @@
         <h1 class="mm-name-crisp text-[21px] sm:text-[23px] leading-[1.55] text-white">${esc(fullTitle)}</h1>
         <p class="mm-crisp text-[12px] text-[#F4E6CE]">${esc(dateTxt)}</p>`;
 
-      const lineageHtml = (!isAhlu && groomP && brideP) ? `
+      const lineageHtml = (t.cat === 'wedding' && !eventHeaders[tKey] && groomP && brideP) ? `
         <div class="space-y-2.5 text-[13.5px] leading-[2.1]">
           <p>${nl2br(groomP)}<br/><strong class="text-[16px]" style="color:var(--inv-primary);">${esc(n1)}</strong></p>
           <p class="text-xs font-bold" style="color:var(--inv-accent);">နှင့်</p>
           <p>${nl2br(brideP)}<br/><strong class="text-[16px]" style="color:var(--inv-primary);">${esc(n2)}</strong></p>
-        </div>` : (groomP ? `<p class="text-[13.5px] leading-[2.1]">${nl2br(groomP)}</p>` : '');
+        </div>` : (groomP && !eventHeaders[tKey] ? `<p class="text-[13.5px] leading-[2.1]">${nl2br(groomP)}</p>` : '');
 
       const giftSection = showGift ? `
       <section id="sec-gift" class="rounded-2xl p-5 border text-center space-y-3" style="scroll-margin-top:38vh;background-color:var(--inv-card);border-color:var(--hairline);">
@@ -1090,7 +1113,7 @@
         ${coverHeadlineHtml}
         <p class="font-mm-calligraphy text-[12px] text-[#F6E2B3]" style="text-shadow:0 2px 8px rgba(0,0,0,0.9);">ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်။</p>
         <div class="relative mx-auto py-3 px-4 rounded-xl bg-[#1E0908]/80 backdrop-blur-md border-[1.5px] border-[#E3C57E]/80 shadow-xl">
-          <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white leading-relaxed">ဧည့်သည်တော် နှင့် မိသားစုထံသို့</p>
+          <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white leading-relaxed">ဧည့်သည်တော်နှင့် မိသားစုထံသို့</p>
         </div>
         <button id="openEnvelopeTextBtn" type="button" class="w-full py-2.5 px-6 rounded-full bg-gradient-to-r from-[#C59735] via-[#E8CC82] to-[#C59735] text-[#261209] text-xs font-bold shadow-lg cursor-pointer">✦ ဖိတ်စာ ဖွင့်ဖတ်ရန်</button>
       </div>
@@ -1098,8 +1121,8 @@
   </section>
 
   <div id="floatingControls" class="hidden fixed bottom-4 right-4 z-30 flex items-center gap-2">
-    <button id="autoScrollToggleBtn" type="button" class="px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/40 shadow-lg"><span id="autoScrollLabel">Auto-Scroll: ဖွင့်</span></button>
-    <button id="musicToggleBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#5A141D]/90 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/45 shadow-lg">♫ <span id="musicLabel">တေးဂီတ ပိတ်</span></button>
+    <button id="autoScrollToggleBtn" type="button" class="px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/40 shadow-lg"><span id="autoScrollLabel">အလိုအလျောက် ရွှေ့ဖတ်ရန်</span></button>
+    <button id="musicToggleBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#5A141D]/90 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/45 shadow-lg">♫ <span id="musicLabel">တေးဂီတ ဖွင့်</span></button>
   </div>
 
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color:var(--inv-bg);">
@@ -1129,7 +1152,7 @@
         <div class="relative z-10 kanote-body-prose space-y-4 pt-2">
           ${lineageHtml}
           <p class="text-[13.5px] leading-[2.1]">${nl2br(bodyTxt)}</p>
-          <p class="text-xs font-bold pt-1" style="color:var(--inv-accent);">ချစ်ခင်လေးစားရပါသော <strong class="guest-inline" style="color:var(--inv-primary);">ဧည့်သည်တော် နှင့် မိသားစု</strong> ထံသို့</p>
+          <p class="text-xs font-bold pt-1" style="color:var(--inv-accent);">ချစ်ခင်လေးစားရပါသော <strong class="guest-inline" style="color:var(--inv-primary);">ဧည့်သည်တော်နှင့် မိသားစု</strong> ထံသို့</p>
         </div>
       </section>
 
@@ -1148,7 +1171,7 @@
           <div class="rounded-xl p-2.5 text-center" style="background-color:var(--inv-bg);"><p id="cdSecs" class="font-mm-serif text-lg font-bold" style="color:var(--inv-primary);">၀</p><p class="text-[10px]" style="color:var(--inv-muted);">စက္ကန့်</p></div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <a href="${esc(mapsUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border" style="background-color:var(--inv-primary);color:#FFF9EE;border-color:var(--inv-primary);">📍 Google Maps</a>
+          ${mapsUrl ? `<a href="${esc(mapsUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border" style="background-color:var(--inv-primary);color:#FFF9EE;border-color:var(--inv-primary);">📍 Google Maps</a>` : ''}
           <button id="saveCalendarBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border" style="border-color:var(--inv-accent);color:var(--inv-primary);">📅 ပြက္ခဒိန်သိမ်းမယ်</button>
         </div>
       </section>
@@ -1197,9 +1220,9 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold shadow-xl border border-[#DFC07D]/40"></div>
 
   <script>
-    window.INV_CONFIG = { id: "${tKey}", particles: "${t.particles}", dateIso: "${dateIso}" };
+    window.INV_CONFIG = ${eventConfig};
   <\/script>
-  <script src="${assetPrefix}assets/js/invitation.js?v=17"><\/script>
+  <script src="${assetPrefix}assets/js/invitation.js?v=19"><\/script>
   <script>
     (function(){
       var p = new URLSearchParams(window.location.search);
@@ -1220,7 +1243,7 @@
         + '<div style="display:flex;gap:8px;"><button id="hostShareBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:#1A3363;border:1px solid rgba(229,184,91,0.4);color:#FFF9EC;font-size:12px;font-weight:700;cursor:pointer;">📤 Viber / Messenger ပို့မယ်</button><button id="hostPreviewBtn" type="button" style="padding:10px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.22);color:#DCE4F4;font-size:12px;font-weight:700;cursor:pointer;">👁 ကြည့်မယ်</button></div></div>';
       document.body.appendChild(pill); document.body.appendChild(modal);
       var inp = modal.querySelector('#hostGuestInput');
-      var getG = function(){ return inp.value.trim() || 'ဧည့်သည်တော် နှင့် မိသားစု'; };
+      var getG = function(){ return inp.value.trim() || 'ဧည့်သည်တော်နှင့် မိသားစု'; };
       var getUrl = function(){ return base + '?to=' + encodeURIComponent(getG()); };
       var getMsg = function(){ return 'မင်္ဂလာပါ ' + getG() + ' ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦' + String.fromCharCode(10) + getUrl(); };
       var sync = function(){
@@ -1317,7 +1340,7 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => updateOgPreviewCanvas());
     }
-  
+
 
     // Hub Tab Switcher
     const HUB_PANELS = {
@@ -1665,7 +1688,7 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(drawVoucher);
     }
-  
+
   </script>
 
   <!-- Wedding Table QR Standee Script -->

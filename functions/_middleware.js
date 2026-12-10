@@ -1,12 +1,12 @@
-// Cloudflare Pages Middleware: Dynamically injects ?to=<GuestName> into og:title & <title>
-// so Viber/Messenger link previews display ONLY the guest name + couple names + invitation image.
+// Guest names appear in social previews only when the host requests it.
 export async function onRequest(context) {
   const response = await context.next();
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
 
   const url = new URL(context.request.url);
-  const guest = (url.searchParams.get('to') || url.searchParams.get('guest') || '').trim();
+  if (url.searchParams.get('previewName') !== '1') return response;
+  const guest = (url.searchParams.get('to') || url.searchParams.get('guest') || '').trim().slice(0, 100);
   if (!guest) return response;
 
   const safeGuest = guest.replace(/[<>"]/g, '');
