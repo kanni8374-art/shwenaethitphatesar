@@ -328,3 +328,44 @@ body {
      1.5px  1.5px 0 #FFFFFF,
      0px  3px 8px rgba(40, 8, 6, 0.28);
 }
+
+/* === LUXURY THEMED SILK & VELVET CARD SYSTEM (No Plain White!) === */
+#invContent > div {
+  background-color: var(--inv-bg) !important;
+  background-image:
+    radial-gradient(circle at 50% 8%, color-mix(in srgb, var(--inv-accent) 26%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 85% 42%, color-mix(in srgb, var(--inv-accent) 14%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 15% 78%, color-mix(in srgb, var(--inv-accent) 16%, transparent) 0%, transparent 52%);
+}
+.kanote-card,
+#sec-gift,
+#sec-rsvp {
+  background: linear-gradient(168deg, var(--inv-card) 0%, var(--inv-card-2, var(--inv-card)) 100%) !important;
+  border-color: color-mix(in srgb, var(--inv-accent) 52%, transparent) !important;
+  box-shadow:
+    0 18px 42px -16px rgba(10, 4, 8, 0.42),
+    inset 0 0 36px color-mix(in srgb, var(--inv-accent) 12%, transparent) !important;
+}
+.kanote-inner-frame {
+  border-color: color-mix(in srgb, var(--inv-accent) 46%, transparent) !important;
+}
+.kanote-inner-frame-2 {
+  border-color: color-mix(in srgb, var(--inv-accent) 32%, transparent) !important;
+}
+#sec-gallery h2,
+#sec-gallery p,
+#invContent footer,
+#invContent footer p,
+#invContent footer a {
+  color: var(--inv-bg-ink, var(--inv-primary)) !important;
+}
+#sec-schedule .grid > div {
+  background: color-mix(in srgb, var(--inv-accent) 10%, var(--inv-card)) !important;
+  border-color: color-mix(in srgb, var(--inv-accent) 42%, transparent) !important;
+}
+#sec-rsvp input,
+#sec-rsvp select,
+#sec-rsvp textarea {
+  background-color: color-mix(in srgb, var(--inv-card) 88%, #FFFFFF) !important;
+  border-color: color-mix(in srgb, var(--inv-accent) 48%, transparent) !important;
+}
