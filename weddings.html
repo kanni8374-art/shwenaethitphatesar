@@ -152,7 +152,7 @@
         </div>
       </article>
     `).join('');
-    grid.querySelectorAll('[data-order-design]').forEach(b => b.addEventListener('click', () => openOrder(b.dataset.orderDesign)));
+    grid.querySelectorAll('[data-order-design]').forEach(b => b.addEventListener('click', () => { window.location.href = 'order.html?theme=' + encodeURIComponent(b.dataset.orderDesign); }));
 
     document.getElementById('topOrderBtn').addEventListener('click', () => openOrder('မင်္ဂလာဆောင် ဖိတ်စာ (Premium Package)'));
     document.getElementById('closeOrderBtn').addEventListener('click', () => { document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex'); });

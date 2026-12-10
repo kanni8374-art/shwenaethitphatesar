@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မင်္ဂလာဖိတ်စာ မှာယူရန် · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
+  <meta name="description" content="ရွှေနေ့သစ် မင်္ဂလာဖိတ်စာ Package (၂) မျိုး — ဓာတ်ပုံ QR မပါ (၁ သိန်း / စရန် ၃ သောင်း) နှင့် Live ဓာတ်ပုံ QR ပါ (၁ သိန်းခွဲ / စရန် ၅ သောင်း)။ Customer စိတ်ကြိုက် အကြိမ်အရေအတွက်မရှိ ပြင်ဆင်ပေးပါသည်။" />
+  <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+Myanmar:wght@500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="assets/css/core.css?v=17" />
+  <style>
+    body.studio-navy {
+      background: radial-gradient(circle at 50% 0%, rgba(235, 186, 84, 0.16), transparent 45%), #0B162C;
+      color: #F6F0E4;
+    }
+    .pkg-card { transition: all 0.25s ease; cursor: pointer; }
+    .pkg-card.active {
+      border-color: #F5D27A !important;
+      box-shadow: 0 14px 40px rgba(235, 186, 84, 0.22);
+      background: linear-gradient(160deg, #1B315B 0%, #10203F 65%, #1E1324 100%) !important;
+    }
+    .field-input {
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      background: #091326; border: 1px solid rgba(229, 184, 91, 0.35);
+      color: #FFF9EC; font-size: 14px; outline: none;
+    }
+    .field-input:focus { border-color: #F5D27A; }
+  </style>
+</head>
+<body class="studio-navy min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081122]/90 border-b border-[#E5B85B]/25">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
+        <div class="leading-tight">
+          <span class="block font-mm-serif text-[15px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
+          <span class="block font-en-serif text-[10px] tracking-[0.2em] uppercase text-[#D6AE5A] font-semibold">Order &amp; Booking</span>
+        </div>
+      </a>
+      <a href="index.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">
+        ← ပင်မစာမျက်နှာ
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="text-center space-y-2">
+      <p class="font-en-serif text-xs tracking-[0.26em] uppercase text-[#F5D27A] font-bold">Wedding Invitation Packages</p>
+      <h1 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ ကြိုတင်မှာယူရန်</h1>
+      <p class="text-xs sm:text-sm text-[#C8D4EB]">
+        ✦ Package (၂) မျိုးလုံးတွင် <strong class="text-[#F8DFA0]">အကြိမ်အရေအတွက် ကန့်သတ်ချက်မရှိ Customer စိတ်ကြိုက် ပြင်ဆင်ပေးပါသည်</strong> ✦
+      </p>
+    </div>
+
+    <!-- Step 1: Select Wedding Package -->
+    <section class="space-y-3">
+      <h2 class="font-mm-serif text-base font-bold text-[#F8DFA0]">၁။ Package ရွေးချယ်ပါ</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- Package 1: Standard (100,000 / Deposit 30,000) -->
+        <div id="pkgCardStandard" class="pkg-card bg-[#122241]/90 rounded-3xl border-2 border-[#E5B85B]/25 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Standard Wedding</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[11px] font-bold text-[#DCE4F4]">ဓာတ်ပုံ QR မပါ</span>
+            </div>
+            <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ သီးသန့်</h3>
+            <div class="pt-1">
+              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၀၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#B8C6DF]">(၁ သိန်း)</span></p>
+              <p class="text-xs text-[#34D399] font-bold mt-0.5">စရန်ငွေ — ၃၀,၀၀၀ ကျပ် (လက်ကျန် ၇၀,၀၀၀ ကျပ်)</p>
+            </div>
+            <ul class="space-y-1.5 text-xs text-[#D7E1F4] pt-2 border-t border-[#E5B85B]/20">
+              <li>✓ Signature မင်္ဂလာဒီဇိုင်း (၈) မျိုးမှ စိတ်ကြိုက်ရွေး</li>
+              <li>✓ ပွဲရှင်ကိုယ်တိုင် ဧည့်သည်အမည် အကန့်အသတ်မရှိ ပြောင်းဖိတ်နိုင်</li>
+              <li>✓ ဓာတ်ပုံ Gallery (၁၀ ပုံအထိ) + တေးဂီတ + Maps + RSVP + KBZPay</li>
+              <li class="text-[#F8DFA0] font-bold">✦ အကြိမ်အရေအတွက်မရှိ Customer စိတ်ကြိုက် ပြင်ဆင်ပေးသည်</li>
+            </ul>
+          </div>
+          <div class="text-center py-2 rounded-full border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]" id="pkgStandardBtnText">ဒီ Package ရွေးမယ်</div>
+        </div>
+
+        <!-- Package 2: Royal Complete (+ Photo QR) (150,000 / Deposit 50,000) -->
+        <div id="pkgCardRoyal" class="pkg-card active relative bg-[#122241]/90 rounded-3xl border-2 border-[#F5D27A] p-6 flex flex-col justify-between space-y-4">
+          <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F5D27A] text-[#1B1105] text-[11px] font-bold shadow">✦ အရွေးအများဆုံး</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#F5D27A] font-bold">Royal Complete</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#34D399]/20 border border-[#34D399]/50 text-[11px] font-bold text-[#34D399]">📸 ဓာတ်ပုံ QR ပါ</span>
+            </div>
+            <h3 class="font-mm-serif text-xl font-bold text-white">မင်္ဂလာဖိတ်စာ + Live ဓာတ်ပုံ QR</h3>
+            <div class="pt-1">
+              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၅၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#B8C6DF]">(၁ သိန်းခွဲ)</span></p>
+              <p class="text-xs text-[#34D399] font-bold mt-0.5">စရန်ငွေ — ၅၀,၀၀၀ ကျပ် (လက်ကျန် ၁၀၀,၀၀၀ ကျပ်)</p>
+            </div>
+            <ul class="space-y-1.5 text-xs text-[#EAF0FA] pt-2 border-t border-[#E5B85B]/25">
+              <li>✓ Standard Wedding ပါဝင်မှုအားလုံး</li>
+              <li>✓ ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ Live ဓာတ်ပုံတင်နိုင်</li>
+              <li>✓ ခန်းမ TV/Projector Instant Slideshow + ပွဲပြီး Google Drive ပုံအားလုံးပြန်ပေး</li>
+              <li class="text-[#F8DFA0] font-bold">✦ အကြိမ်အရေအတွက်မရှိ Customer စိတ်ကြိုက် ပြင်ဆင်ပေးသည်</li>
+            </ul>
+          </div>
+          <div class="text-center py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-xs font-bold text-[#1B1105]" id="pkgRoyalBtnText">✓ ရွေးချယ်ထားသည်</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 & 3: Order Form + Deposit Transfer -->
+    <form id="orderForm" class="space-y-6">
+      <section class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 p-5 sm:p-6 space-y-4 shadow-xl">
+        <h2 class="font-mm-serif text-base font-bold text-[#F8DFA0]">၂။ ပွဲရှင်အချက်အလက် ဖြည့်သွင်းရန်</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="customerNameInput">သတို့သား နှင့် သတို့သမီး အမည် (သို့) ဆက်သွယ်ရမည့်သူ</label>
+            <input id="customerNameInput" type="text" required placeholder="ဥပမာ — မောင်ကျော်ဇင်ထက် & မဆုမြတ်နိုး" class="field-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="phoneInput">ဖုန်းနံပါတ် / Viber</label>
+            <input id="phoneInput" type="tel" required placeholder="ဥပမာ — 09-790-000-123" class="field-input" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="themeSelect">ရွေးချယ်လိုသော ဖိတ်စာဒီဇိုင်း</label>
+            <select id="themeSelect" class="field-input"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="eventDateInput">မင်္ဂလာပွဲနေ့ရက်</label>
+            <input id="eventDateInput" type="date" required class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="notesInput">ခန်းမနေရာ နှင့် အခြားမှာကြားလိုသည်များ (Optional)</label>
+          <textarea id="notesInput" rows="2" placeholder="ဥပမာ — Lotte Hotel Yangon၊ ဓာတ်ပုံ ၆ ပုံ ထည့်ချင်ပါသည်..." class="field-input"></textarea>
+        </div>
+      </section>
+
+      <!-- Step 3: Deposit Payment Box -->
+      <section class="bg-[#10203F] rounded-3xl border-2 border-[#F5D27A]/55 p-5 sm:p-6 space-y-4 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-mm-serif text-base font-bold text-[#F5D27A]">၃။ ကြိုတင်အတည်ပြု စရန်ငွေလွှဲရန်</h2>
+          <span class="px-3 py-1 rounded-full bg-[#34D399]/15 border border-[#34D399]/45 text-xs font-bold text-[#34D399]">
+            လွှဲရမည့် စရန်ငွေ — <strong id="depositSummaryText">၅၀,၀၀၀ ကျပ်</strong>
+          </span>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-[#091326] border border-[#E5B85B]/25">
+            <p class="text-[11px] text-[#9FB0CE]">စုစုပေါင်းဈေး</p>
+            <p id="totalPriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#FFF9EC] mt-0.5">၁၅၀,၀၀၀ ကျပ်</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-[#091326] border border-[#34D399]/45">
+            <p class="text-[11px] text-[#34D399]">ယခုလွှဲရမည့် စရန်</p>
+            <p id="depositPriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#34D399] mt-0.5">၅၀,၀၀၀ ကျပ်</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-[#091326] border border-[#E5B85B]/25">
+            <p class="text-[11px] text-[#9FB0CE]">ဖိတ်စာပြီးမှ လက်ကျန်</p>
+            <p id="balancePriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#F8DFA0] mt-0.5">၁၀၀,၀၀၀ ကျပ်</p>
+          </div>
+        </div>
+
+        <!-- KBZPay Account Cards (2 Accounts) -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold text-[#F8DFA0]">💳 KBZPay စရန်ငွေလွှဲ အကောင့်များ (ကြိုက်နှစ်သက်ရာ အကောင့်သို့ လွှဲနိုင်ပါသည်)</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <p class="text-[11px] font-bold text-[#34D399]">KBZPay (၁)</p>
+                <p class="text-sm font-bold text-white">ဦးထက်ထက်ကို</p>
+                <p class="text-sm font-bold text-[#F5D27A] tracking-wide">၀၉-၂၅၉၉၀၆၉၀၂</p>
+              </div>
+              <button type="button" data-copy-kpay="09259906902" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold whitespace-nowrap">
+                📋 Copy
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <p class="text-[11px] font-bold text-[#34D399]">KBZPay (၂)</p>
+                <p class="text-sm font-bold text-white">မလဲ့မွန်ရည်</p>
+                <p class="text-sm font-bold text-[#F5D27A] tracking-wide">၀၉-၄၂၀၁၀၈၃၈၂</p>
+              </div>
+              <button type="button" data-copy-kpay="09420108382" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold whitespace-nowrap">
+                📋 Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slip Upload -->
+        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#091326] p-4 text-center hover:border-[#F5D27A] transition-colors">
+          <div id="slipPreviewWrap" class="hidden mb-2.5">
+            <img id="slipPreviewImg" src="" alt="Deposit Slip" class="max-h-52 mx-auto rounded-xl border border-[#34D399]/50" />
+          </div>
+          <div id="slipPlaceholder" class="space-y-1 py-2">
+            <p class="text-xl">🧾</p>
+            <p class="text-xs font-bold text-[#F8DFA0]">စရန်ငွေလွှဲပြီးကြောင်း Slip ပုံ (Screenshot) ထည့်ရန် နှိပ်ပါ</p>
+            <p class="text-[11px] text-[#9FB0CE]">ငွေလွှဲ Slip တင်ပြီးတာနဲ့ အော်ဒါကို ချက်ချင်း အတည်ပြုမှတ်တမ်းတင်ပေးပါမယ်</p>
+          </div>
+          <input id="slipFileInput" type="file" accept="image/*" class="hidden" required />
+        </label>
+
+        <button id="submitOrderBtn" type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-[0_8px_28px_rgba(235,186,84,0.35)] disabled:opacity-60">
+          ✦ စရန်ငွေလွှဲ Slip တင်ပြီး အော်ဒါအတည်ပြုမယ်
+        </button>
+      </section>
+    </form>
+
+    <!-- Success Confirmation Box -->
+    <section id="orderSuccessBox" class="hidden bg-[#10203F] rounded-3xl border-2 border-[#34D399]/60 p-6 sm:p-8 text-center space-y-4 shadow-2xl">
+      <p class="text-4xl">🎉</p>
+      <h2 class="font-mm-serif text-xl sm:text-2xl font-bold text-[#34D399]">အော်ဒါအတည်ပြု မှတ်တမ်းတင်ပြီးပါပြီ!</h2>
+      <p class="text-sm text-[#DCE4F4] leading-relaxed max-w-lg mx-auto">
+        အော်ဒါနံပါတ် <strong id="confirmedOrderId" class="text-[#F5D27A]">SNT-001</strong> ကို လက်ခံရရှိပါပြီ။ ရွှေနေ့သစ် စတူဒီယိုမှ မကြာမီ Viber ဖြင့် ဆက်သွယ်ပြီး ဖိတ်စာစတင်ပြင်ဆင်ပေးပါမည်။
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <a id="viberConfirmBtn" href="#" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">
+          💬 Viber မှတစ်ဆင့် အတည်ပြုစာ ပို့မယ်
+        </a>
+        <a href="index.html" class="px-6 py-3 rounded-full bg-[#122241] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold">
+          ပင်မစာမျက်နှာ ပြန်သွားမယ်
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // စတူဒီယို Settings (KBZPay/WavePay နံပါတ် နှင့် Google Apps Script Order URL)
+    // =========================================================================
+    const STUDIO_VIBER_PHONE = '+959259906902';
+    const ORDER_API_URL = 'https://script.google.com/macros/s/AKfycbzRxQ4LMqNMqgeLp08b_fyFjclLLXKSTY1YQzOCN0f0OS9eBFhIAUC4LoeSbt6QP0nK/exec'; // ShweNaeThit_Orders_AppsScript.txt ကို Deploy ပြီးရလာတဲ့ URL ထည့်ပါ
+
+    const PACKAGES = {
+      standard: {
+        key: 'standard',
+        name: 'Standard Wedding (ဓာတ်ပုံ QR မပါ)',
+        total: 100000, totalText: '၁၀၀,၀၀၀ ကျပ်',
+        deposit: 30000, depositText: '၃၀,၀၀၀ ကျပ်',
+        balance: 70000, balanceText: '၇၀,၀၀၀ ကျပ်'
+      },
+      royal: {
+        key: 'royal',
+        name: 'Royal Complete (+ Live ဓာတ်ပုံ QR)',
+        total: 150000, totalText: '၁၅၀,၀၀၀ ကျပ်',
+        deposit: 50000, depositText: '၅၀,၀၀၀ ကျပ်',
+        balance: 100000, balanceText: '၁၀၀,၀၀၀ ကျပ်'
+      }
+    };
+
+    const FALLBACK_WEDDING_THEMES = [
+      'w01 — နန်းတွင်းရွှေတံခါး (Royal Gold)',
+      'w02 — မြစိမ်းညနေခင်း (Emerald Twilight)',
+      'w03 — ညသန်းခေါင် ငွေရောင် (Midnight Silver)',
+      'w04 — ဆင်စွယ်နှင့် ရှန်ပိန် (Classic Ivory)',
+      'w05 — နန်းတွင်း ကြက်သွေးရွှေ (Crimson Lacquer)',
+      'w06 — ပုဂံနေဝင်ချိန် (Bagan Sunset)',
+      'w07 — နှင်းဆီဖျော့ ရိုမန်တစ် (Dusty Rose)',
+      'w08 — ခရမ်းနု ဥယျာဉ် (Pastel Lavender)'
+    ];
+
+    let selectedPkg = 'royal';
+    let slipDataUrl = '';
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.remove('hidden');
+      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function selectPackage(key) {
+      selectedPkg = PACKAGES[key] ? key : 'royal';
+      const p = PACKAGES[selectedPkg];
+      const stdCard = document.getElementById('pkgCardStandard');
+      const royCard = document.getElementById('pkgCardRoyal');
+      const stdBtn = document.getElementById('pkgStandardBtnText');
+      const royBtn = document.getElementById('pkgRoyalBtnText');
+
+      if (selectedPkg === 'standard') {
+        stdCard.classList.add('active'); royCard.classList.remove('active');
+        stdBtn.textContent = '✓ ရွေးချယ်ထားသည်';
+        stdBtn.className = 'text-center py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-xs font-bold text-[#1B1105]';
+        royBtn.textContent = 'ဒီ Package ရွေးမယ်';
+        royBtn.className = 'text-center py-2 rounded-full border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]';
+      } else {
+        royCard.classList.add('active'); stdCard.classList.remove('active');
+        royBtn.textContent = '✓ ရွေးချယ်ထားသည်';
+        royBtn.className = 'text-center py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-xs font-bold text-[#1B1105]';
+        stdBtn.textContent = 'ဒီ Package ရွေးမယ်';
+        stdBtn.className = 'text-center py-2 rounded-full border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]';
+      }
+
+      document.getElementById('totalPriceBox').textContent = p.totalText;
+      document.getElementById('depositPriceBox').textContent = p.depositText;
+      document.getElementById('balancePriceBox').textContent = p.balanceText;
+      document.getElementById('depositSummaryText').textContent = p.depositText;
+    }
+
+    document.getElementById('pkgCardStandard').addEventListener('click', () => selectPackage('standard'));
+    document.getElementById('pkgCardRoyal').addEventListener('click', () => selectPackage('royal'));
+
+    document.querySelectorAll('[data-copy-kpay]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const digits = btn.dataset.copyKpay;
+        navigator.clipboard.writeText(digits).then(() => showToast('✓ KBZPay နံပါတ် (' + digits + ') Copy ကူးပြီးပါပြီ'));
+      });
+    });
+
+    // Load themes from themes.json (with fallback)
+    async function loadThemes() {
+      const sel = document.getElementById('themeSelect');
+      try {
+        const res = await fetch('themes.json?t=' + Date.now());
+        const data = await res.json();
+        if (data && Array.isArray(data.themes) && data.themes.length) {
+          sel.innerHTML = data.themes.map(t => `<option value="${t.label}">${t.label}</option>`).join('');
+          return;
+        }
+      } catch (e) {}
+      sel.innerHTML = FALLBACK_WEDDING_THEMES.map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    // Compress Slip image
+    document.getElementById('slipFileInput').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          slipDataUrl = c.toDataURL('image/jpeg', 0.84);
+          document.getElementById('slipPreviewImg').src = slipDataUrl;
+          document.getElementById('slipPreviewWrap').classList.remove('hidden');
+          document.getElementById('slipPlaceholder').classList.add('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!slipDataUrl) { showToast('စရန်ငွေလွှဲ Slip ပုံ ထည့်ပေးပါ'); return; }
+      const p = PACKAGES[selectedPkg];
+      const payload = {
+        customerName: document.getElementById('customerNameInput').value.trim(),
+        phone: document.getElementById('phoneInput').value.trim(),
+        packageName: p.name,
+        themeLabel: document.getElementById('themeSelect').value,
+        eventDate: document.getElementById('eventDateInput').value,
+        totalPrice: p.total,
+        depositAmount: p.deposit,
+        notes: document.getElementById('notesInput').value.trim(),
+        slipImage: slipDataUrl
+      };
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ အော်ဒါနှင့် ငွေလွှဲ Slip မှတ်တမ်းတင်နေပါသည်...';
+
+      let orderId = 'SNT-' + String(Date.now()).slice(-4);
+      if (ORDER_API_URL) {
+        try {
+          const res = await fetch(ORDER_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data && data.ok && data.orderId) orderId = data.orderId;
+        } catch (err) {
+          showToast('Cloud ချိတ်ဆက်မှု ခဏမရပါ — Viber မှတစ်ဆင့် တိုက်ရိုက်ပို့နိုင်ပါသည်');
+        }
+      }
+
+      document.getElementById('confirmedOrderId').textContent = orderId;
+      const viberText = `မင်္ဂလာပါ ရွှေနေ့သစ် ✦\nအော်ဒါနံပါတ်: ${orderId}\nအမည်: ${payload.customerName}\nPackage: ${payload.packageName}\nဒီဇိုင်း: ${payload.themeLabel}\nပွဲရက်: ${payload.eventDate}\nစရန်လွှဲပြီး: ${p.depositText}`;
+      document.getElementById('viberConfirmBtn').href = 'viber://forward?text=' + encodeURIComponent(viberText);
+
+      document.getElementById('orderForm').classList.add('hidden');
+      document.getElementById('orderSuccessBox').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Init from URL (?pkg=standard or ?pkg=royal)
+    const urlPkg = new URLSearchParams(window.location.search).get('pkg');
+    selectPackage(urlPkg === 'standard' ? 'standard' : 'royal');
+    loadThemes().then(() => { const urlTheme = new URLSearchParams(window.location.search).get('theme'); if (urlTheme) { const sel = document.getElementById('themeSelect'); for (const opt of sel.options) { if (opt.value.includes(urlTheme) || opt.text.includes(urlTheme)) { sel.value = opt.value; break; } } } });
+  </script>
+</body>
+</html>
