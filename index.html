@@ -431,8 +431,8 @@
     }
 
     document.getElementById('heroGuestInput').addEventListener('input', syncGuest);
-    document.getElementById('topOrderBtn').addEventListener('click', () => openOrder('Premium Package'));
-    document.getElementById('heroOrderBtn').addEventListener('click', () => openOrder('Premium Package'));
+    document.getElementById('topOrderBtn').addEventListener('click', () => { window.location.href = 'order.html'; });
+    document.getElementById('heroOrderBtn').addEventListener('click', () => { window.location.href = 'order.html'; });
     document.querySelectorAll('[data-order-pkg]').forEach(b => b.addEventListener('click', () => openOrder(b.dataset.orderPkg)));
     document.getElementById('closeOrderBtn').addEventListener('click', () => { document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex'); });
     document.getElementById('copyOrderBtn').addEventListener('click', () => {

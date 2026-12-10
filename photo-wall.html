@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Wedding Photo Wall · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
   <meta name="description" content="ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ App မလိုဘဲ ဓာတ်ပုံနှင့် ဆုတောင်းစာ ချက်ချင်းတင်နိုင်သော Live Wedding Photo Wall နှင့် Instant Slideshow စနစ်။" />
-  <meta property="og:title" content="Live Wedding Photo Wall · မောင်အေးချမ်းမင်း & မအိသန္တာကို" />
+  <meta property="og:title" content="Live Wedding Photo Wall · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို" />
   <meta property="og:image" content="assets/img/og/w01_royal_gold_og.jpg" />
   <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,26 +45,52 @@
         <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#122241] hover:bg-[#1B315B] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
           📱 စားပွဲတင် QR
         </button>
-        <a href="index.html" class="px-3.5 py-2 rounded-full bg-[#091326] border border-[#E5B85B]/30 text-[#DCE4F4] hover:text-[#F8DFA0] text-xs font-bold">
-          ← ပင်မစာမျက်နှာ
-        </a>
+        <button id="refreshWallBtn" type="button" class="px-3 py-2 rounded-full bg-[#091326] border border-[#E5B85B]/30 text-[#DCE4F4] hover:text-[#F8DFA0] text-xs font-bold" title="Refresh">
+          🔄
+        </button>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- Optional Admin Bar (?admin=1) for creating per-wedding QR links & testing Cloud URL -->
+    <section id="adminSetupBar" class="hidden bg-[#10203F] border-b border-[#F5D27A]/45">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-mm-serif text-sm font-bold text-[#F5D27A]">🛠️ Admin · ပွဲအသစ် Photo Wall လင့်ခ် နှင့် Cloud ချိတ်ဆက်ရန်</p>
+          <span id="adminCloudStatus" class="text-[11px] text-[#9FB0CE]"></span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-2.5">
+          <input id="adminApiUrlInput" type="url" placeholder="Google Apps Script Web App URL (https://script.google.com/.../exec)"
+                 class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/40 text-xs text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+          <input id="adminEventSlugInput" type="text" placeholder="Event Code (ဥပမာ — mg-kyaw-ma-su)"
+                 class="px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+          <input id="adminCoupleNameInput" type="text" placeholder="ပွဲရှင်အမည် (ဥပမာ — မောင်ကျော် & မဆု)"
+                 class="px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+          <button id="adminGenerateLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">
+            ✦ ပွဲလင့်ခ် နှင့် QR ထုတ်မယ်
+          </button>
+        </div>
+        <div id="adminResultRow" class="hidden flex gap-2 items-center">
+          <input id="adminGeneratedUrl" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#091326] border border-[#34D399]/50 text-xs text-[#34D399]" />
+          <button id="adminCopyUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#1A3363] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]">📋 Copy</button>
+          <a id="adminOpenUrlBtn" href="#" class="px-3.5 py-2 rounded-xl bg-[#34D399] text-[#091326] text-xs font-bold">ဖွင့်မယ်</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Stage -->
     <section class="bokeh-banner border-b border-[#E5B85B]/20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B36]/80 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
-          <span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
-          <span>LIVE WEDDING PHOTO WALL · DEMO</span>
+        <div id="liveModeBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B36]/80 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
+          <span id="liveModeDot" class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+          <span id="liveModeText">LIVE WEDDING PHOTO WALL · DEMO</span>
         </div>
-        <h1 class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(6,14,30,0.85);">
+        <h1 id="coupleHeadline" class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(6,14,30,0.85);">
           မောင်အေးချမ်းမင်း <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> မအိသန္တာကို
         </h1>
         <p class="text-sm text-[#D7E1F4] max-w-xl mx-auto leading-relaxed">
-          မင်္ဂလာပွဲအမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများကို App မလိုဘဲ ဖုန်းမှ ချက်ချင်းတင်နိုင်ပြီး ညချင်း Instant Slideshow ဖွင့်ကြည့်နိုင်ပါတယ်။
+          မင်္ဂလာပွဲအမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများကို App မလိုဘဲ ဖုန်းမှ ချက်ချင်းတင်နိုင်ပြီး ခန်းမ TV / Projector ပေါ် Instant Slideshow တိုက်ရိုက်ဖွင့်ပြနိုင်ပါတယ်။
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -77,7 +103,8 @@
         </div>
 
         <p class="text-[11.5px] text-[#9FB0CE] pt-1">
-          စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#F5D27A]">၄</strong> ပုံ
+          စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#F5D27A]">၀</strong> ပုံ
+          <span id="syncTimeLabel" class="ml-2 text-[#7F94B8]"></span>
         </p>
       </div>
     </section>
@@ -121,7 +148,7 @@
                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
         </div>
 
-        <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg">
+        <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg disabled:opacity-60">
           ✦ Photo Wall ပေါ် တင်မယ်
         </button>
       </form>
@@ -137,7 +164,7 @@
       </div>
       <div class="space-y-1">
         <h3 class="font-mm-serif text-lg font-bold text-[#54101C]">မင်္ဂလာအမှတ်တရ ဓာတ်ပုံတင်ရန်</h3>
-        <p class="text-xs text-[#6D5D53]">မောင်အေးချမ်းမင်း &amp; မအိသန္တာကို</p>
+        <p id="qrCoupleLabel" class="text-xs text-[#6D5D53]">မောင်အေးချမ်းမင်း &amp; မအိသန္တာကို</p>
       </div>
       <div class="bg-white p-3.5 rounded-2xl border border-[#DFC07D] inline-block shadow-sm">
         <img id="qrCodeImg" src="" alt="Wedding Photo Wall QR Code" class="w-52 h-52 mx-auto" />
@@ -194,9 +221,26 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
 
   <script>
-    const STORAGE_KEY = 'shwenaethit_photowall_demo_v1';
+    // =========================================================================
+    // Google Apps Script Web App URL (Deploy ပြီးရလာတဲ့ URL ကို ဒီမှာ တစ်ခါထည့်သိမ်းပါ)
+    // ဥပမာ: const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+    // ဗလာထားရင် Demo Mode (localStorage) နဲ့ အလိုအလျောက် အလုပ်လုပ်ပါမယ်။
+    // =========================================================================
+    const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbyoU6MiPQJlfTYmHl-RT8heumVuvW2cHOkHiVQ6yJWZSenPNen8bfTtNvWifzOQO8MB2A/exec';
+
+    const params = new URLSearchParams(window.location.search);
+    const EVENT_ID = (params.get('event') || 'demo-wedding').replace(/[^a-zA-Z0-9_-]/g, '') || 'demo-wedding';
+    const COUPLE_NAME = (params.get('couple') || 'မောင်အေးချမ်းမင်း & မအိသန္တာကို').trim();
+    const IS_ADMIN = params.get('admin') === '1';
+
+    const API_STORAGE_KEY = 'shwenaethit_photowall_api_v1';
+    const DEMO_STORAGE_KEY = 'shwenaethit_photowall_demo_' + EVENT_ID;
+
+    let CLOUD_API_URL = (params.get('api') || DEFAULT_CLOUD_API_URL || localStorage.getItem(API_STORAGE_KEY) || '').trim();
+
     const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
     const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
+    const escHtml = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     const SAMPLE_PHOTOS = [
       { id: 's1', src: 'assets/img/gallery/w01_royal_gold_gal1.webp', name: 'ကိုသန့်ဇင် နှင့် မမြတ်သူ', wish: 'မင်္ဂလာအပေါင်းနဲ့ ပြည့်စုံပြီး ထာဝရ ပျော်ရွှင်ချမ်းမြေ့ကြပါစေ ✦', time: 'နမူနာပုံ', isSample: true },
@@ -205,47 +249,98 @@
       { id: 's4', src: 'assets/img/gallery/w04_classic_ivory_gal1.webp', name: 'မေသဇင်', wish: 'နှစ်ဦးသား ဘဝခရီးလမ်းတစ်လျှောက် ပျော်ရွှင်မှုတွေ ပြည့်နှက်ပါစေ 💛', time: 'နမူနာပုံ', isSample: true }
     ];
 
+    let livePhotos = [];
+
     function showToast(m) {
       const t = document.getElementById('toast');
       t.textContent = m; t.classList.remove('hidden');
-      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.add('hidden'), 2600);
+      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
-    function loadUserPhotos() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    function applyEventHeader() {
+      const parts = COUPLE_NAME.split('&');
+      const h1 = document.getElementById('coupleHeadline');
+      if (parts.length === 2) {
+        h1.innerHTML = `${escHtml(parts[0].trim())} <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> ${escHtml(parts[1].trim())}`;
+      } else {
+        h1.textContent = COUPLE_NAME;
+      }
+      document.getElementById('qrCoupleLabel').textContent = COUPLE_NAME;
+      document.title = `${COUPLE_NAME} · Live Photo Wall`;
+
+      const modeText = document.getElementById('liveModeText');
+      const modeDot = document.getElementById('liveModeDot');
+      if (CLOUD_API_URL) {
+        modeText.textContent = `LIVE CLOUD SYNC · ${EVENT_ID.toUpperCase()}`;
+        modeDot.style.backgroundColor = '#34D399';
+      } else {
+        modeText.textContent = 'LIVE WEDDING PHOTO WALL · DEMO';
+        modeDot.style.backgroundColor = '#F5D27A';
+      }
     }
-    function saveUserPhotos(arr) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {
+
+    function loadDemoPhotos() {
+      try { return JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveDemoPhotos(arr) {
+      try { localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {
         showToast('Storage ပြည့်နေပါပြီ — ပုံအဟောင်းအချို့ ဖျက်ပေးပါ');
       }
     }
+
     function getAllPhotos() {
-      return [...loadUserPhotos(), ...SAMPLE_PHOTOS];
+      if (CLOUD_API_URL) {
+        return livePhotos.length > 0 ? livePhotos : SAMPLE_PHOTOS;
+      }
+      return [...loadDemoPhotos(), ...SAMPLE_PHOTOS];
+    }
+
+    async function fetchCloudPhotos(silent) {
+      if (!CLOUD_API_URL) {
+        renderWall();
+        return;
+      }
+      try {
+        const res = await fetch(`${CLOUD_API_URL}?event=${encodeURIComponent(EVENT_ID)}&t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.photos)) {
+          livePhotos = data.photos;
+          const now = new Date();
+          document.getElementById('syncTimeLabel').textContent = `· Live Synced ${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2,'0'))}`;
+          renderWall();
+          if (!silent) showToast('✓ နောက်ဆုံးပုံများ Update ဆွဲပြီးပါပြီ');
+        }
+      } catch (err) {
+        if (!silent) showToast('Cloud ချိတ်ဆက်မှု မအောင်မြင်ပါ — URL ပြန်စစ်ပေးပါ');
+      }
     }
 
     function renderWall() {
       const all = getAllPhotos();
       document.getElementById('photoCountLabel').textContent = toMM(all.length);
       const grid = document.getElementById('photoWallGrid');
-      grid.innerHTML = all.map((p, idx) => `
+      grid.innerHTML = all.map((p, idx) => {
+        const canDelete = !p.isSample && (!CLOUD_API_URL || IS_ADMIN);
+        return `
         <article class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
           <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#091326] text-left">
-            <img src="${p.src}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#091326]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${p.time}</span>
+            <img src="${escHtml(p.src)}" alt="${escHtml(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#091326]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${escHtml(p.time || 'ယခု')}</span>
           </button>
           <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
             <div>
-              <h3 class="font-mm-serif text-[14.5px] font-bold text-[#F8DFA0]">${p.name}</h3>
-              <p class="text-xs text-[#CBD6EB] leading-relaxed mt-1">${p.wish}</p>
+              <h3 class="font-mm-serif text-[14.5px] font-bold text-[#F8DFA0]">${escHtml(p.name)}</h3>
+              <p class="text-xs text-[#CBD6EB] leading-relaxed mt-1">${escHtml(p.wish)}</p>
             </div>
-            ${p.isSample ? '' : `<div class="pt-2 border-t border-[#E5B85B]/15 text-right"><button type="button" data-del-id="${p.id}" class="text-[11px] text-[#FCA5A5] hover:underline">🗑️ ဖျက်မယ်</button></div>`}
+            ${canDelete ? `<div class="pt-2 border-t border-[#E5B85B]/15 text-right"><button type="button" data-del-id="${escHtml(p.id)}" class="text-[11px] text-[#FCA5A5] hover:underline">🗑️ ဖျက်မယ်</button></div>` : ''}
           </div>
-        </article>
-      `).join('');
+        </article>`;
+      }).join('');
 
       grid.querySelectorAll('[data-open-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = all[Number(btn.dataset.openIdx)];
+          if (!item) return;
           document.getElementById('lightboxImg').src = item.src;
           document.getElementById('lightboxName').textContent = item.name;
           document.getElementById('lightboxWish').textContent = item.wish;
@@ -255,16 +350,37 @@
       });
 
       grid.querySelectorAll('[data-del-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const updated = loadUserPhotos().filter(x => x.id !== btn.dataset.delId);
-          saveUserPhotos(updated);
-          renderWall();
-          showToast('✓ ဓာတ်ပုံ ဖျက်ပြီးပါပြီ');
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delId;
+          if (!CLOUD_API_URL) {
+            saveDemoPhotos(loadDemoPhotos().filter(x => x.id !== id));
+            renderWall();
+            showToast('✓ ဓာတ်ပုံ ဖျက်ပြီးပါပြီ');
+            return;
+          }
+          const pin = prompt('ဓာတ်ပုံဖျက်ရန် Admin PIN ရိုက်ထည့်ပါ (မူလ PIN: 2026):');
+          if (!pin) return;
+          try {
+            const res = await fetch(CLOUD_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'delete', event: EVENT_ID, id, pin })
+            });
+            const data = await res.json();
+            if (data && data.ok) {
+              showToast('✓ ဓာတ်ပုံ ဖျက်ပြီးပါပြီ');
+              fetchCloudPhotos(true);
+            } else {
+              showToast(data.error || 'ဖျက်မရပါ');
+            }
+          } catch (e) {
+            showToast('ဖျက်ရာတွင် အမှားဖြစ်နေပါသည်');
+          }
         });
       });
     }
 
-    // Compress uploaded image via Canvas so it stores smoothly
+    // Compress uploaded image via Canvas (1080px JPEG) so mobile upload is fast & crisp
     let pendingDataUrl = '';
     document.getElementById('photoFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -273,7 +389,7 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 960;
+          const maxDim = 1080;
           let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -292,16 +408,43 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!pendingDataUrl) { showToast('ဓာတ်ပုံတစ်ပုံ ရွေးပေးပါ'); return; }
       const name = document.getElementById('guestNameInput').value.trim();
       const wish = document.getElementById('guestWishInput').value.trim();
       const now = new Date();
-      const timeStr = `${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2, '0'))} · ယခု`;
-      const userPhotos = loadUserPhotos();
-      userPhotos.unshift({ id: 'u_' + Date.now(), src: pendingDataUrl, name, wish, time: timeStr, isSample: false });
-      saveUserPhotos(userPhotos);
+      const timeStr = `${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2, '0'))}`;
+      const btn = document.getElementById('submitPhotoBtn');
+
+      if (CLOUD_API_URL) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Google Drive ပေါ် တင်နေပါသည်...';
+        try {
+          const res = await fetch(CLOUD_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'upload', event: EVENT_ID, image: pendingDataUrl, name, wish, time: timeStr })
+          });
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || 'Upload failed');
+          livePhotos.unshift(data.item);
+          showToast('✦ ဓာတ်ပုံနှင့် ဆုတောင်းစာ Live တင်ပြီးပါပြီ!');
+        } catch (err) {
+          showToast('တင်မရသေးပါ — အင်တာနက် (သို့) Cloud URL ပြန်စစ်ပေးပါ');
+          btn.disabled = false;
+          btn.textContent = '✦ Photo Wall ပေါ် တင်မယ်';
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = '✦ Photo Wall ပေါ် တင်မယ်';
+      } else {
+        const userPhotos = loadDemoPhotos();
+        userPhotos.unshift({ id: 'u_' + Date.now(), src: pendingDataUrl, name, wish, time: timeStr + ' · ယခု', isSample: false });
+        saveDemoPhotos(userPhotos);
+        showToast('✦ Demo Photo Wall ပေါ် တင်ပြီးပါပြီ');
+      }
+
       pendingDataUrl = '';
       e.target.reset();
       document.getElementById('uploadPreviewWrap').classList.add('hidden');
@@ -309,7 +452,6 @@
       document.getElementById('uploadModal').classList.add('hidden');
       document.getElementById('uploadModal').classList.remove('flex');
       renderWall();
-      showToast('✦ ဓာတ်ပုံနှင့် ဆုတောင်းစာ တင်ပြီးပါပြီ');
     });
 
     // Modals
@@ -322,10 +464,18 @@
     document.getElementById('closeLightboxBtn').addEventListener('click', () => {
       const m = document.getElementById('lightboxModal'); m.classList.add('hidden'); m.classList.remove('flex');
     });
+    document.getElementById('refreshWallBtn').addEventListener('click', () => fetchCloudPhotos(false));
+
+    // Clean Guest URL (strips ?admin=1 so guests scanning QR never see admin bar)
+    function getGuestShareUrl() {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('admin');
+      return u.toString();
+    }
 
     // QR Standee Modal
     document.getElementById('openQrBtn').addEventListener('click', () => {
-      const url = window.location.href.split('#')[0];
+      const url = getGuestShareUrl();
       document.getElementById('qrCodeImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&color=54101C&bgcolor=FFFFFF&data=' + encodeURIComponent(url);
       const m = document.getElementById('qrModal'); m.classList.remove('hidden'); m.classList.add('flex');
     });
@@ -333,8 +483,45 @@
       const m = document.getElementById('qrModal'); m.classList.add('hidden'); m.classList.remove('flex');
     });
     document.getElementById('copyQrLinkBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href.split('#')[0]).then(() => showToast('✓ Photo Wall Link Copy ကူးပြီးပါပြီ'));
+      navigator.clipboard.writeText(getGuestShareUrl()).then(() => showToast('✓ Photo Wall Link Copy ကူးပြီးပါပြီ'));
     });
+
+    // Admin Setup Bar (?admin=1)
+    if (IS_ADMIN) {
+      document.getElementById('adminSetupBar').classList.remove('hidden');
+      document.getElementById('adminApiUrlInput').value = CLOUD_API_URL;
+      document.getElementById('adminEventSlugInput').value = EVENT_ID === 'demo-wedding' ? 'mg-kyaw-ma-su' : EVENT_ID;
+      document.getElementById('adminCoupleNameInput').value = COUPLE_NAME;
+      document.getElementById('adminCloudStatus').textContent = CLOUD_API_URL ? '✓ Cloud ချိတ်ဆက်ပြီး' : 'Demo Mode (Apps Script URL ထည့်ပါ)';
+
+      document.getElementById('adminGenerateLinkBtn').addEventListener('click', () => {
+        const apiVal = document.getElementById('adminApiUrlInput').value.trim();
+        const slugVal = (document.getElementById('adminEventSlugInput').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '')) || 'wedding-event';
+        const coupleVal = document.getElementById('adminCoupleNameInput').value.trim() || COUPLE_NAME;
+        if (apiVal) {
+          try { localStorage.setItem(API_STORAGE_KEY, apiVal); } catch (e) {}
+          CLOUD_API_URL = apiVal;
+        }
+        const base = window.location.origin + window.location.pathname;
+        const genUrl = new URL(base);
+        genUrl.searchParams.set('event', slugVal);
+        genUrl.searchParams.set('couple', coupleVal);
+        if (apiVal && !DEFAULT_CLOUD_API_URL) {
+          genUrl.searchParams.set('api', apiVal);
+        }
+        document.getElementById('adminGeneratedUrl').value = genUrl.toString();
+        document.getElementById('adminOpenUrlBtn').href = genUrl.toString();
+        document.getElementById('adminResultRow').classList.remove('hidden');
+        document.getElementById('adminCloudStatus').textContent = CLOUD_API_URL ? '✓ Cloud ချိတ်ဆက်ပြီး' : 'Demo Mode';
+        applyEventHeader();
+        showToast('✓ ပွဲအတွက် Photo Wall လင့်ခ် ထုတ်ပြီးပါပြီ');
+      });
+
+      document.getElementById('adminCopyUrlBtn').addEventListener('click', () => {
+        const val = document.getElementById('adminGeneratedUrl').value;
+        navigator.clipboard.writeText(val).then(() => showToast('✓ လင့်ခ် Copy ကူးပြီးပါပြီ'));
+      });
+    }
 
     // Instant Slideshow + Ambient Music
     let slideIdx = 0, slideTimer = null, slidePlaying = true, audioCtx = null, musicTimer = null, musicOn = false;
@@ -357,7 +544,7 @@
       clearInterval(slideTimer);
       slidePlaying = true;
       document.getElementById('slidePlayPauseBtn').textContent = '⏸ ခဏရပ်';
-      slideTimer = setInterval(() => showSlide(slideIdx + 1), 3800);
+      slideTimer = setInterval(() => showSlide(slideIdx + 1), 4000);
     }
     function stopSlideTimer() {
       clearInterval(slideTimer); slideTimer = null; slidePlaying = false;
@@ -407,7 +594,12 @@
     document.getElementById('slidePlayPauseBtn').addEventListener('click', () => slidePlaying ? stopSlideTimer() : startSlideTimer());
     document.getElementById('slideMusicBtn').addEventListener('click', toggleSlideMusic);
 
-    renderWall();
+    // Init + Auto-poll every 10s when Cloud Sync is active (ideal for Hall Projector / TV!)
+    applyEventHeader();
+    fetchCloudPhotos(true);
+    setInterval(() => {
+      if (CLOUD_API_URL) fetchCloudPhotos(true);
+    }, 10000);
   </script>
 </body>
 </html>
