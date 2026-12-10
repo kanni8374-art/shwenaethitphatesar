@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Wedding Photo Wall · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
+  <meta name="description" content="ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ App မလိုဘဲ ဓာတ်ပုံနှင့် ဆုတောင်းစာ ချက်ချင်းတင်နိုင်သော Live Wedding Photo Wall နှင့် Instant Slideshow စနစ်။" />
+  <meta property="og:title" content="Live Wedding Photo Wall · မောင်အေးချမ်းမင်း & မအိသန္တာကို" />
+  <meta property="og:image" content="assets/img/og/w01_royal_gold_og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/core.css?v=17" />
+  <style>
+    body.studio-navy { background-color: #0B162C; color: #F6F0E4; }
+    .bokeh-banner {
+      background-image:
+        linear-gradient(180deg, rgba(11, 22, 44, 0.28) 0%, rgba(11, 22, 44, 0.72) 65%, #0B162C 100%),
+        url('assets/img/brand/golden_bokeh_bg.webp');
+      background-size: cover;
+      background-position: top center;
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: scale(1.03); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .slide-fade { animation: slideFadeIn 0.75s ease forwards; }
+  </style>
+</head>
+<body class="studio-navy min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081122]/90 border-b border-[#E5B85B]/25">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
+        <div class="leading-tight">
+          <span class="block font-mm-serif text-[15px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
+          <span class="block font-en-serif text-[10px] tracking-[0.2em] uppercase text-[#D6AE5A] font-semibold">Live Photo Wall</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#122241] hover:bg-[#1B315B] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
+          📱 စားပွဲတင် QR
+        </button>
+        <a href="index.html" class="px-3.5 py-2 rounded-full bg-[#091326] border border-[#E5B85B]/30 text-[#DCE4F4] hover:text-[#F8DFA0] text-xs font-bold">
+          ← ပင်မစာမျက်နှာ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Stage -->
+    <section class="bokeh-banner border-b border-[#E5B85B]/20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B36]/80 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
+          <span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+          <span>LIVE WEDDING PHOTO WALL · DEMO</span>
+        </div>
+        <h1 class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(6,14,30,0.85);">
+          မောင်အေးချမ်းမင်း <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> မအိသန္တာကို
+        </h1>
+        <p class="text-sm text-[#D7E1F4] max-w-xl mx-auto leading-relaxed">
+          မင်္ဂလာပွဲအမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများကို App မလိုဘဲ ဖုန်းမှ ချက်ချင်းတင်နိုင်ပြီး ညချင်း Instant Slideshow ဖွင့်ကြည့်နိုင်ပါတယ်။
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="openUploadBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-[0_8px_26px_rgba(235,186,84,0.35)]">
+            📸 ဓာတ်ပုံ နှင့် ဆုတောင်း တင်မယ်
+          </button>
+          <button id="startSlideshowBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#122241]/90 hover:bg-[#1A3059] text-[#F8DFA0] border border-[#E5B85B]/50 text-sm font-bold backdrop-blur-md">
+            ▶ Instant Slideshow ဖွင့်ကြည့်မယ်
+          </button>
+        </div>
+
+        <p class="text-[11.5px] text-[#9FB0CE] pt-1">
+          စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#F5D27A]">၄</strong> ပုံ
+        </p>
+      </div>
+    </section>
+
+    <!-- Photo Wall Grid -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div id="photoWallGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Upload Photo Modal -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#10203F] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC] max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">📸 အမှတ်တရ ဓာတ်ပုံတင်ရန်</h2>
+        <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
+      </div>
+
+      <form id="uploadForm" class="space-y-3.5">
+        <label for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#091326] p-5 text-center hover:border-[#F5D27A] transition-colors">
+          <div id="uploadPreviewWrap" class="hidden mb-3">
+            <img id="uploadPreviewImg" src="" alt="Preview" class="w-full max-h-56 object-cover rounded-xl border border-[#E5B85B]/35" />
+          </div>
+          <div id="uploadPlaceholder" class="space-y-1.5 py-3">
+            <p class="text-2xl">📷</p>
+            <p class="text-xs font-bold text-[#F8DFA0]">ဖုန်းကင်မရာ (သို့) Gallery မှ ပုံရွေးရန် နှိပ်ပါ</p>
+            <p class="text-[11px] text-[#9FB0CE]">JPG / PNG / WebP — App မလိုဘဲ ချက်ချင်းတင်နိုင်သည်</p>
+          </div>
+          <input id="photoFileInput" type="file" accept="image/*" class="hidden" required />
+        </label>
+
+        <div>
+          <label class="block text-xs font-bold text-[#DCE4F4] mb-1">ဧည့်သည်အမည်</label>
+          <input id="guestNameInput" type="text" required placeholder="ဥပမာ — ကိုကျော်ဇင် နှင့် မသီတာ"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#DCE4F4] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
+          <textarea id="guestWishInput" rows="2" required placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်း ရေးပေးပါ..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
+        </div>
+
+        <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg">
+          ✦ Photo Wall ပေါ် တင်မယ်
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Table QR Standee Modal -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#FAF7F2] text-[#231915] border-2 border-[#C89632] rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="font-en-serif text-[11px] tracking-[0.22em] uppercase text-[#9A7225] font-bold">Table QR Standee</span>
+        <button id="closeQrBtn" type="button" class="w-8 h-8 rounded-full bg-white border border-[#DFD2BC] text-[#54101C]">✕</button>
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-mm-serif text-lg font-bold text-[#54101C]">မင်္ဂလာအမှတ်တရ ဓာတ်ပုံတင်ရန်</h3>
+        <p class="text-xs text-[#6D5D53]">မောင်အေးချမ်းမင်း &amp; မအိသန္တာကို</p>
+      </div>
+      <div class="bg-white p-3.5 rounded-2xl border border-[#DFC07D] inline-block shadow-sm">
+        <img id="qrCodeImg" src="" alt="Wedding Photo Wall QR Code" class="w-52 h-52 mx-auto" />
+      </div>
+      <p class="text-xs text-[#5E4F45] leading-relaxed">
+        ဖုန်းကင်မရာဖြင့် Scan ဖတ်ပြီး ပွဲနေ့အမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများ မျှဝေပေးပါ ✦
+      </p>
+      <div class="flex gap-2">
+        <button id="copyQrLinkBtn" type="button" class="flex-1 py-2.5 rounded-full bg-[#FAF7F2] border border-[#54101C] text-[#54101C] text-xs font-bold">🔗 Link Copy</button>
+        <button type="button" onclick="window.print()" class="flex-1 py-2.5 rounded-full bg-[#54101C] text-[#FFF9EE] text-xs font-bold">🖨️ Print ထုတ်မယ်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Instant Slideshow Modal -->
+  <div id="slideshowModal" class="fixed inset-0 z-[60] hidden flex-col bg-[#060D1C] text-white">
+    <div class="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#E5B85B]/20 bg-[#081122]/90">
+      <div class="flex items-center gap-2">
+        <span class="text-[#F5D27A] text-sm">✦</span>
+        <span class="font-mm-serif text-sm font-bold text-[#F8DFA0]">Instant Wedding Slideshow</span>
+        <span id="slideIndexLabel" class="text-xs text-[#9FB0CE] ml-2">1 / 4</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="slideMusicBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">♫ တေးဂီတ ဖွင့်</button>
+        <button id="slidePlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">⏸ ခဏရပ်</button>
+        <button id="closeSlideshowBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold">✕</button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center p-4 sm:p-8 overflow-hidden">
+      <img id="slideImg" src="" alt="Slideshow Photo" class="max-h-[68vh] max-w-full rounded-2xl shadow-2xl border border-[#E5B85B]/35 object-contain slide-fade" />
+      <button id="prevSlideBtn" type="button" class="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-black/55 border border-[#E5B85B]/40 text-[#F8DFA0] text-lg">‹</button>
+      <button id="nextSlideBtn" type="button" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-black/55 border border-[#E5B85B]/40 text-[#F8DFA0] text-lg">›</button>
+    </div>
+
+    <div class="px-6 py-4 text-center bg-gradient-to-t from-[#081122] to-transparent space-y-1">
+      <p id="slideGuestName" class="font-mm-serif text-base font-bold text-[#F8DFA0]"></p>
+      <p id="slideGuestWish" class="text-sm text-[#DCE4F4] max-w-xl mx-auto"></p>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="max-w-lg w-full space-y-3 text-center">
+      <img id="lightboxImg" src="" alt="Photo Preview" class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#E5B85B]/40" />
+      <div class="space-y-1">
+        <p id="lightboxName" class="font-mm-serif text-sm font-bold text-[#F8DFA0]"></p>
+        <p id="lightboxWish" class="text-xs text-[#DCE4F4]"></p>
+      </div>
+      <button id="closeLightboxBtn" type="button" class="px-5 py-2 rounded-full bg-white/15 text-white text-xs font-bold border border-white/25">ပိတ်မယ်</button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = 'shwenaethit_photowall_demo_v1';
+    const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+    const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
+
+    const SAMPLE_PHOTOS = [
+      { id: 's1', src: 'assets/img/gallery/w01_royal_gold_gal1.webp', name: 'ကိုသန့်ဇင် နှင့် မမြတ်သူ', wish: 'မင်္ဂလာအပေါင်းနဲ့ ပြည့်စုံပြီး ထာဝရ ပျော်ရွှင်ချမ်းမြေ့ကြပါစေ ✦', time: 'နမူနာပုံ', isSample: true },
+      { id: 's2', src: 'assets/img/gallery/w01_royal_gold_gal2.webp', name: 'ဒေါ်ခင်စန္ဒာ', wish: 'အရာရာ အဆင်ပြေချောမွေ့ပြီး ကျက်သရေမင်္ဂလာ ပြည့်စုံပါစေ။', time: 'နမူနာပုံ', isSample: true },
+      { id: 's3', src: 'assets/img/gallery/w02_emerald_twilight_gal1.webp', name: 'ကိုမင်းခန့်', wish: 'အရမ်းခမ်းနားလှပတဲ့ မင်္ဂလာပွဲလေးပါ — သက်ဆုံးတိုင် ချစ်ခင်ကြပါစေ။', time: 'နမူနာပုံ', isSample: true },
+      { id: 's4', src: 'assets/img/gallery/w04_classic_ivory_gal1.webp', name: 'မေသဇင်', wish: 'နှစ်ဦးသား ဘဝခရီးလမ်းတစ်လျှောက် ပျော်ရွှင်မှုတွေ ပြည့်နှက်ပါစေ 💛', time: 'နမူနာပုံ', isSample: true }
+    ];
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.remove('hidden');
+      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function loadUserPhotos() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveUserPhotos(arr) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {
+        showToast('Storage ပြည့်နေပါပြီ — ပုံအဟောင်းအချို့ ဖျက်ပေးပါ');
+      }
+    }
+    function getAllPhotos() {
+      return [...loadUserPhotos(), ...SAMPLE_PHOTOS];
+    }
+
+    function renderWall() {
+      const all = getAllPhotos();
+      document.getElementById('photoCountLabel').textContent = toMM(all.length);
+      const grid = document.getElementById('photoWallGrid');
+      grid.innerHTML = all.map((p, idx) => `
+        <article class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
+          <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#091326] text-left">
+            <img src="${p.src}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#091326]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${p.time}</span>
+          </button>
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+            <div>
+              <h3 class="font-mm-serif text-[14.5px] font-bold text-[#F8DFA0]">${p.name}</h3>
+              <p class="text-xs text-[#CBD6EB] leading-relaxed mt-1">${p.wish}</p>
+            </div>
+            ${p.isSample ? '' : `<div class="pt-2 border-t border-[#E5B85B]/15 text-right"><button type="button" data-del-id="${p.id}" class="text-[11px] text-[#FCA5A5] hover:underline">🗑️ ဖျက်မယ်</button></div>`}
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = all[Number(btn.dataset.openIdx)];
+          document.getElementById('lightboxImg').src = item.src;
+          document.getElementById('lightboxName').textContent = item.name;
+          document.getElementById('lightboxWish').textContent = item.wish;
+          const lb = document.getElementById('lightboxModal');
+          lb.classList.remove('hidden'); lb.classList.add('flex');
+        });
+      });
+
+      grid.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const updated = loadUserPhotos().filter(x => x.id !== btn.dataset.delId);
+          saveUserPhotos(updated);
+          renderWall();
+          showToast('✓ ဓာတ်ပုံ ဖျက်ပြီးပါပြီ');
+        });
+      });
+    }
+
+    // Compress uploaded image via Canvas so it stores smoothly
+    let pendingDataUrl = '';
+    document.getElementById('photoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 960;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('uploadPreviewImg').src = pendingDataUrl;
+          document.getElementById('uploadPreviewWrap').classList.remove('hidden');
+          document.getElementById('uploadPlaceholder').classList.add('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pendingDataUrl) { showToast('ဓာတ်ပုံတစ်ပုံ ရွေးပေးပါ'); return; }
+      const name = document.getElementById('guestNameInput').value.trim();
+      const wish = document.getElementById('guestWishInput').value.trim();
+      const now = new Date();
+      const timeStr = `${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2, '0'))} · ယခု`;
+      const userPhotos = loadUserPhotos();
+      userPhotos.unshift({ id: 'u_' + Date.now(), src: pendingDataUrl, name, wish, time: timeStr, isSample: false });
+      saveUserPhotos(userPhotos);
+      pendingDataUrl = '';
+      e.target.reset();
+      document.getElementById('uploadPreviewWrap').classList.add('hidden');
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('uploadModal').classList.add('hidden');
+      document.getElementById('uploadModal').classList.remove('flex');
+      renderWall();
+      showToast('✦ ဓာတ်ပုံနှင့် ဆုတောင်းစာ တင်ပြီးပါပြီ');
+    });
+
+    // Modals
+    document.getElementById('openUploadBtn').addEventListener('click', () => {
+      const m = document.getElementById('uploadModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    });
+    document.getElementById('closeUploadBtn').addEventListener('click', () => {
+      const m = document.getElementById('uploadModal'); m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      const m = document.getElementById('lightboxModal'); m.classList.add('hidden'); m.classList.remove('flex');
+    });
+
+    // QR Standee Modal
+    document.getElementById('openQrBtn').addEventListener('click', () => {
+      const url = window.location.href.split('#')[0];
+      document.getElementById('qrCodeImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&color=54101C&bgcolor=FFFFFF&data=' + encodeURIComponent(url);
+      const m = document.getElementById('qrModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    });
+    document.getElementById('closeQrBtn').addEventListener('click', () => {
+      const m = document.getElementById('qrModal'); m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('copyQrLinkBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href.split('#')[0]).then(() => showToast('✓ Photo Wall Link Copy ကူးပြီးပါပြီ'));
+    });
+
+    // Instant Slideshow + Ambient Music
+    let slideIdx = 0, slideTimer = null, slidePlaying = true, audioCtx = null, musicTimer = null, musicOn = false;
+
+    function showSlide(i) {
+      const all = getAllPhotos();
+      if (!all.length) return;
+      slideIdx = (i + all.length) % all.length;
+      const item = all[slideIdx];
+      const img = document.getElementById('slideImg');
+      img.classList.remove('slide-fade');
+      void img.offsetWidth;
+      img.src = item.src;
+      img.classList.add('slide-fade');
+      document.getElementById('slideGuestName').textContent = item.name;
+      document.getElementById('slideGuestWish').textContent = item.wish;
+      document.getElementById('slideIndexLabel').textContent = `${toMM(slideIdx + 1)} / ${toMM(all.length)}`;
+    }
+    function startSlideTimer() {
+      clearInterval(slideTimer);
+      slidePlaying = true;
+      document.getElementById('slidePlayPauseBtn').textContent = '⏸ ခဏရပ်';
+      slideTimer = setInterval(() => showSlide(slideIdx + 1), 3800);
+    }
+    function stopSlideTimer() {
+      clearInterval(slideTimer); slideTimer = null; slidePlaying = false;
+      document.getElementById('slidePlayPauseBtn').textContent = '▶ ဆက်ဖွင့်';
+    }
+    function toggleSlideMusic() {
+      const btn = document.getElementById('slideMusicBtn');
+      if (musicOn) {
+        musicOn = false; clearInterval(musicTimer); musicTimer = null;
+        btn.textContent = '♫ တေးဂီတ ဖွင့်';
+        return;
+      }
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        musicOn = true; btn.textContent = '♫ တေးဂီတ ပိတ်';
+        const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        let step = 0;
+        const play = () => {
+          if (!musicOn) return;
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.value = notes[step++ % notes.length];
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 1.65);
+        };
+        play();
+        musicTimer = setInterval(play, 1200);
+      } catch (e) {}
+    }
+
+    document.getElementById('startSlideshowBtn').addEventListener('click', () => {
+      const m = document.getElementById('slideshowModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      showSlide(0); startSlideTimer();
+    });
+    document.getElementById('closeSlideshowBtn').addEventListener('click', () => {
+      stopSlideTimer();
+      if (musicOn) toggleSlideMusic();
+      const m = document.getElementById('slideshowModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('prevSlideBtn').addEventListener('click', () => { showSlide(slideIdx - 1); if (slidePlaying) startSlideTimer(); });
+    document.getElementById('nextSlideBtn').addEventListener('click', () => { showSlide(slideIdx + 1); if (slidePlaying) startSlideTimer(); });
+    document.getElementById('slidePlayPauseBtn').addEventListener('click', () => slidePlaying ? stopSlideTimer() : startSlideTimer());
+    document.getElementById('slideMusicBtn').addEventListener('click', toggleSlideMusic);
+
+    renderWall();
+  </script>
+</body>
+</html>
