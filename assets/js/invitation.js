@@ -3,7 +3,8 @@
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
 
-  let audioCtx = null, musicTimer = null, musicOn = false;
+  let audioCtx = null, musicTimer = null, musicOn = false, bgAudioEl = null;
+  const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/assets\/js\/invitation\.js.*$/, '') : '';
   let autoScrollOn = false, autoScrollRaf = null, lastTs = 0, scrollAccumulator = 0;
 
   const THEME_PARTICLES = {
@@ -129,16 +130,15 @@
     });
   }
 
-  function startMusic() {
-    const lbl = document.getElementById('musicLabel');
-    if (cfg.videoHasAudio) {
-      const vid = document.getElementById('heroVideo');
-      musicOn = true;
-      if (lbl) lbl.textContent = 'အသံ ပိတ်';
-      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
-      if (vid) { vid.muted = false; vid.play().catch(() => {}); }
-      return;
+  function getWeddingAudioUrl() {
+    if (cfg.audio) return cfg.audio;
+    if (String(cfg.id || '').startsWith('w')) {
+      return (SCRIPT_BASE || '') + 'assets/audio/wedding_theme.mp3';
     }
+    return '';
+  }
+
+  function startChimeFallback(lbl) {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -161,8 +161,42 @@
       musicTimer = setInterval(play, 1150);
     } catch (e) {}
   }
+
+  function startMusic() {
+    const lbl = document.getElementById('musicLabel');
+    if (cfg.videoHasAudio) {
+      const vid = document.getElementById('heroVideo');
+      musicOn = true;
+      if (lbl) lbl.textContent = 'အသံ ပိတ်';
+      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
+      if (vid) { vid.muted = false; vid.play().catch(() => {}); }
+      return;
+    }
+    const mp3Url = getWeddingAudioUrl();
+    if (mp3Url) {
+      try {
+        if (!bgAudioEl) {
+          bgAudioEl = new Audio(mp3Url);
+          bgAudioEl.loop = true;
+          bgAudioEl.volume = 0.58;
+          bgAudioEl.preload = 'auto';
+        }
+        musicOn = true;
+        if (lbl) lbl.textContent = 'တေးဂီတ ပိတ်';
+        const p = bgAudioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => startChimeFallback(lbl));
+        }
+        return;
+      } catch (e) {}
+    }
+    startChimeFallback(lbl);
+  }
   function stopMusic() {
     musicOn = false; clearInterval(musicTimer); musicTimer = null;
+    if (bgAudioEl) {
+      try { bgAudioEl.pause(); } catch (e) {}
+    }
     const lbl = document.getElementById('musicLabel');
     if (cfg.videoHasAudio) {
       const vid = document.getElementById('heroVideo');
@@ -358,9 +392,11 @@
     link.addEventListener('click', () => { if (autoScrollOn) stopAutoScroll(); });
   });
 
-  document.getElementById('toggleGiftBtn').addEventListener('click', () => document.getElementById('giftPanel').classList.toggle('hidden'));
+  const toggleGiftBtn = document.getElementById('toggleGiftBtn');
+  if (toggleGiftBtn) toggleGiftBtn.addEventListener('click', () => { const gp = document.getElementById('giftPanel'); if (gp) gp.classList.toggle('hidden'); });
   document.querySelectorAll('[data-copy-text]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyText)));
-  document.getElementById('saveCalendarBtn').addEventListener('click', () => showToast('✓ ပွဲရက်ကို ပြက္ခဒိန်မှတ်သားပြီးပါပြီ'));
+  const saveCalBtn = document.getElementById('saveCalendarBtn');
+  if (saveCalBtn) saveCalBtn.addEventListener('click', () => showToast('✓ ပွဲရက်ကို ပြက္ခဒိန်မှတ်သားပြီးပါပြီ'));
 
   document.querySelectorAll('.gallery-thumb').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -387,7 +423,86 @@
     showToast('✦ ဆုမွန်ကောင်းစာ ပေးပို့ပြီးပါပြီ');
   });
 
+
+  // Built-in Host Mode (?host=1): lets the bride/groom/host type guest names directly inside their own invitation link and share clean ?to= links!
+  function initHostMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('host') !== '1' || document.getElementById('hostModeToggleBtn')) return;
+
+    const cleanBaseUrl = window.location.origin + window.location.pathname;
+    const pill = document.createElement('button');
+    pill.id = 'hostModeToggleBtn';
+    pill.type = 'button';
+    pill.style.cssText = 'position:fixed;top:12px;left:12px;z-index:55;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:11.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.45);border:1px solid rgba(255,248,220,0.7);cursor:pointer;';
+    pill.textContent = '✦ ပွဲရှင် · ဧည့်သည်နာမည် ထည့်ပို့ရန်';
+
+    const modal = document.createElement('div');
+    modal.id = 'hostModeModal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:58;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,13,28,0.72);backdrop-filter:blur(6px);';
+    modal.innerHTML = `
+      <div style="width:100%;max-width:390px;background:#10203F;border:1.5px solid rgba(229,184,91,0.55);border-radius:24px;padding:22px;color:#FFF9EC;box-shadow:0 24px 60px rgba(0,0,0,0.55);font-family:'Padauk',sans-serif;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <div>
+            <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#F5D27A;font-weight:700;margin:0;">HOST INVITE MODE</p>
+            <h3 style="font-size:16px;font-weight:700;color:#FFF9EC;margin:2px 0 0;">ဧည့်သည်နာမည် ထည့်ပြီး ဖိတ်ရန်</h3>
+          </div>
+          <button id="hostCloseBtn" type="button" style="width:32px;height:32px;border-radius:999px;background:#091326;border:1px solid rgba(229,184,91,0.4);color:#F8DFA0;cursor:pointer;font-size:13px;">✕</button>
+        </div>
+        <p style="font-size:12px;color:#C2CFE6;line-height:1.6;margin:0 0 12px;">
+          ဖိတ်မည့်ဧည့်သည်အမည် ရိုက်ထည့်ပြီး Copy (သို့) Share နှိပ်ပို့လိုက်ရုံပါပဲ။ ဧည့်သည်ဖွင့်ကြည့်တဲ့အခါ ဒီဘောက်စ် မပေါ်ဘဲ သူ့နာမည်နဲ့ ဖိတ်စာအလှအတိုင်းပဲ မြင်ရမှာပါ။
+        </p>
+        <input id="hostGuestInput" type="text" placeholder="ဥပမာ — ဦးမင်းသန့် နှင့် မိသားစု"
+               style="width:100%;padding:11px 14px;border-radius:14px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#FFF9EC;font-size:13.5px;outline:none;margin-bottom:10px;" />
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <button id="hostCopyMsgBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12px;font-weight:700;border:none;cursor:pointer;">📋 ဖိတ်စာ + Link Copy</button>
+          <button id="hostCopyLinkBtn" type="button" style="padding:10px 14px;border-radius:999px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#F8DFA0;font-size:12px;font-weight:700;cursor:pointer;">🔗 Link ပဲ</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="hostShareBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:#1A3363;border:1px solid rgba(229,184,91,0.4);color:#FFF9EC;font-size:12px;font-weight:700;cursor:pointer;">📤 Viber / Messenger ပို့မယ်</button>
+          <button id="hostPreviewBtn" type="button" style="padding:10px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.22);color:#DCE4F4;font-size:12px;font-weight:700;cursor:pointer;">👁 ကြည့်မယ်</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(pill);
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector('#hostGuestInput');
+    const initialGuest = (params.get('to') || params.get('guest') || '').trim();
+    if (initialGuest) input.value = initialGuest;
+
+    const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော် နှင့် မိသားစု';
+    const buildGuestLink = () => cleanBaseUrl + '?to=' + encodeURIComponent(getGuestName());
+    const buildGuestMsg = () => `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦\n${buildGuestLink()}`;
+
+    const syncLivePreview = () => {
+      const g = getGuestName();
+      const withSuffix = g.endsWith('ထံသို့') ? g : g + 'ထံသို့';
+      const envEl = document.getElementById('invEnvelopeGuest');
+      if (envEl) envEl.textContent = withSuffix;
+      document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = g; });
+    };
+
+    input.addEventListener('input', syncLivePreview);
+    pill.addEventListener('click', () => { modal.style.display = 'flex'; });
+    modal.querySelector('#hostCloseBtn').addEventListener('click', () => { modal.style.display = 'none'; });
+    modal.querySelector('#hostPreviewBtn').addEventListener('click', () => { syncLivePreview(); modal.style.display = 'none'; });
+    modal.querySelector('#hostCopyLinkBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestLink()); });
+    modal.querySelector('#hostCopyMsgBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestMsg()); });
+    modal.querySelector('#hostShareBtn').addEventListener('click', () => {
+      syncLivePreview();
+      const url = buildGuestLink();
+      const text = `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦`;
+      if (navigator.share) {
+        navigator.share({ title: document.title, text, url }).catch(() => {});
+      } else {
+        copyText(buildGuestMsg());
+      }
+    });
+  }
+
   applyGuestFromUrl();
+  initHostMode();
   initParticles();
   initHeroVideo();
   renderWishes();
