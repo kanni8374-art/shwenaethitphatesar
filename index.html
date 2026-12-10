@@ -162,6 +162,29 @@
     .hero-phone-float {
       animation: phoneBreathe 5.2s ease-in-out infinite;
     }
+    .card-poster-title {
+      font-family: "Noto Serif Myanmar", "Padauk", serif;
+      font-weight: 700;
+      color: #FCD867;
+      text-shadow:
+        -1.5px -1.5px 0 #7C1218,
+         1.5px -1.5px 0 #7C1218,
+        -1.5px  1.5px 0 #7C1218,
+         1.5px  1.5px 0 #7C1218,
+         0px    4px   14px rgba(10, 16, 30, 0.85);
+      letter-spacing: 0.02em;
+    }
+    .card-poster-sub {
+      font-family: "Noto Serif Myanmar", "Padauk", serif;
+      font-weight: 700;
+      color: #FFF3C4;
+      text-shadow:
+        -1px -1px 0 #7C1218,
+         1px -1px 0 #7C1218,
+        -1px  1px 0 #7C1218,
+         1px  1px 0 #7C1218,
+         0px  2px 8px rgba(10, 16, 30, 0.85);
+    }
 
     @media (max-width: 640px) {
       .magic-cupid { width: 82px; height: 60px; top: 4%; }
@@ -513,8 +536,10 @@
         badge: "မင်္ဂလာဆောင် · ဒီဇိုင်း (၈) မျိုး",
         subtitleEn: "Wedding Collection",
         title: "မင်္ဂလာဆောင် ဖိတ်စာများ",
+        posterTitle: "မင်္ဂလာဆောင်",
+        posterSub: "ဖိတ်ကြားလွှာ",
         desc: "နန်းတွင်းရွှေတံခါး၊ မြစိမ်းညနေခင်း၊ ပုဂံနေဝင်ချိန် အပါအဝင် ရွေးချယ်စရာ Signature မင်္ဂလာဖိတ်စာ ဒီဇိုင်း (၈) မျိုး။",
-        img: "assets/img/thumbs/w01_royal_gold_thumb.webp",
+        img: "assets/img/hero/w01_royal_gold_hero.webp?v=18",
         link: "weddings.html",
         cta: "နမူနာများ ကြည့်ရန် (၈ မျိုး) →",
         orderLabel: "မင်္ဂလာဆောင် ဖိတ်စာ",
@@ -524,8 +549,10 @@
         badge: "အလှူ / ရှင်ပြု · ဒီဇိုင်း (၆) မျိုး",
         subtitleEn: "Ahlu & Shinbyu",
         title: "အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ",
+        posterTitle: "",
+        posterSub: "",
         desc: "ရွှေတိဂုံ ရှင်လောင်းလှည့်၊ မန္တလေးတောင်ခြေ၊ နတ်သားနှစ်ပါး ပရိက္ခရာစုံ အပါအဝင် ရိုးရာအလှူဖိတ်စာ ဒီဇိုင်း (၆) မျိုး။",
-        img: "assets/img/thumbs/a02_ahlu_shwedagon_thumb.webp?v=15",
+        img: "assets/img/hero/a02_ahlu_shwedagon_hero.webp?v=18",
         link: "ahlu.html",
         cta: "နမူနာများ ကြည့်ရန် (၆ မျိုး) →",
         orderLabel: "အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ",
@@ -535,8 +562,10 @@
         badge: "မွေးနေ့ပွဲ · Luxury Edition",
         subtitleEn: "Birthday Celebration",
         title: "မွေးနေ့မင်္ဂလာ ဖိတ်စာ",
+        posterTitle: "မွေးနေ့ ဖိတ်စာ",
+        posterSub: "ဖိတ်ကြားလွှာ",
         desc: "(၁) နှစ်ပြည့် နှင့် ကလေးမွေးနေ့ပွဲများအတွက် အသံထွက် ဗီဒီယို၊ မိုးပျံပူဖောင်း Animation နှင့် Luxury ဖိတ်ကြားလွှာ။",
-        img: "assets/img/thumbs/b01_birthday_candlelit_thumb.webp?v=12",
+        img: "assets/img/hero/b01_birthday_candlelit_hero.webp?v=18",
         link: "birthday-01-candlelit.html",
         cta: "နမူနာ ဖွင့်ကြည့်ရန် →",
         orderLabel: "မွေးနေ့မင်္ဂလာ ဖိတ်စာ",
@@ -607,9 +636,15 @@
       const liveGrid = document.getElementById('liveServiceGrid');
       liveGrid.innerHTML = LIVE_SERVICES.map(s => `
         <article class="design-card bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 hover:border-[#F5D27A]/70 overflow-hidden flex flex-col shadow-xl transition-all duration-300">
-          <a href="${s.link}" class="block relative aspect-[4/3] overflow-hidden bg-[#091326]">
+          <a href="${s.link}" class="block relative aspect-[3/4] overflow-hidden bg-[#091326]">
             <img src="${s.img}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#091326]/80 backdrop-blur-md text-[11px] font-bold text-[#F8DFA0] border border-[#E5B85B]/45">${s.badge}</span>
+            ${s.posterTitle ? `
+              <div class="absolute inset-x-0 top-0 pt-4 pb-8 px-3 text-center pointer-events-none" style="background: linear-gradient(180deg, rgba(12,18,34,0.58) 0%, rgba(12,18,34,0.18) 65%, transparent 100%);">
+                <span class="block card-poster-title text-[22px] sm:text-[24px] leading-tight">${s.posterTitle}</span>
+                ${s.posterSub ? `<span class="block card-poster-sub text-[13px] mt-1">${s.posterSub}</span>` : ''}
+              </div>
+            ` : ''}
+            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#091326]/85 backdrop-blur-md text-[11px] font-bold text-[#F8DFA0] border border-[#E5B85B]/45 shadow-md">${s.badge}</span>
           </a>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
             <div class="space-y-2">
