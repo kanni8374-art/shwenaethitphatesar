@@ -369,3 +369,48 @@ body {
   background-color: color-mix(in srgb, var(--inv-card) 88%, #FFFFFF) !important;
   border-color: color-mix(in srgb, var(--inv-accent) 48%, transparent) !important;
 }
+
+/* Preserve room for Myanmar vowel and tone marks on narrow screens. */
+#invContent h1,
+#invContent h2 {
+  letter-spacing: normal;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#invContent h2.font-mm-kanote {
+  font-size: clamp(24px, 6.5vw, 34px);
+}
+
+#invContent .kanote-body-prose,
+#invContent .event-copy,
+#invContent #sec-schedule p.font-mm-calligraphy,
+#invContent .rsvp-notice {
+  font-family: 'Padauk', 'Noto Serif Myanmar', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+
+#invContent .event-copy,
+#invContent .rsvp-notice {
+  color: var(--inv-primary);
+  padding-inline: 0.5rem;
+}
+
+#invContent #rsvpForm[hidden] { display: none; }
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #invEnvelopeOverlay,
+  #invContent *,
+  #invParticleLayer * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

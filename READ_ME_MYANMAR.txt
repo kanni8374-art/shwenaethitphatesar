@@ -1,19 +1,14 @@
-====================================================================
-ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို — FINAL PRODUCTION PACKAGE (100% VERIFIED)
-====================================================================
+ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို
 
-[စစ်ဆေးပြီးသား ပါဝင်ချက်အပြည့်အစုံ]
-- index.html                      : Studio Homepage (Live Video Phone + Envelope Reel Switcher + Guest Name Live Preview)
-- wedding-01..08-*.html           : မင်္ဂလာဆောင် Signature ဒီဇိုင်း (၈) မျိုး
-- ahlu-01-bagan-gold.html         : အလှူ/ရှင်ပြု Signature ဒီဇိုင်း (၁) မျိုး
-- birthday-01-candlelit.html      : မွေးနေ့ Signature ဒီဇိုင်း (၁) မျိုး
-- guest-links.html                : ပွဲရှင်သုံး ဧည့်သည် Link ထုတ်ပေးသည့် Tool
-- functions/_middleware.js        : Cloudflare Pages Dynamic Guest-Name Link Preview (?to=ဧည့်သည်အမည်)
-- assets/img/                     : ပုံ ၄၀ လုံး (WebP) + 1200x630 OG Link Preview ၁၀ ပုံ
-- assets/videos/                  : ဗီဒီယို ၁၁ ပုဒ်လုံး (10 Theme Videos + 1 Studio Envelope Reel) Web-Optimized MP4
+ပင်မစာမျက်နှာသည် repository root ရှိ index.html ဖြစ်သည်။
+themes.json တွင် မင်္ဂလာဆောင် ၁၅ မျိုး၊ အလှူ/ရှင်ပြု ၆ မျိုး၊ မွေးနေ့ဖိတ်စာ ၁ မျိုးနှင့် အခြားကတ် ၆ မျိုး ရှိသည်။
+Website/ သည် ယခင် package မူဖြစ်သည်။ လက်ရှိ hosting အတွက် repository root ကို ရွေးပါ။
 
-[GitHub / Cloudflare Pages တင်နည်း (404 မဖြစ်အောင် Root မှာ တန်းစီပေးထားပါသည်)]
-1. ဒီ ZIP ဖိုင်ကို Extract All ဖြည်လိုက်တာနဲ့ index.html နဲ့ assets folder ကို အပြင်ဆုံးမှာ တိုက်ရိုက်မြင်ရပါမယ်။
-2. GitHub Desktop (အမြန်ဆုံး/အသေချာဆုံး) သုံးပြီး repo folder ထဲ Copy အုပ် -> Commit -> Push လုပ်ပါ။
-   (သို့) GitHub Web မှာ Upload files နှိပ်ပြီး index.html, *.html တွေနဲ့ assets folder ကို မောက်စ်နဲ့ Drag & Drop ဆွဲတင်ပါ။
-3. Cloudflare Pages သုံးရင် Direct Upload မှာ ဒီဖြည်ထားတဲ့ folder တစ်ခုလုံးကို ဆွဲထည့်လိုက်ရုံနဲ့ စက္ကန့် ၃၀ အတွင်း Live ဖြစ်ပါမယ်။
+နမူနာဖိတ်စာများတွင် ပွဲရက်နှင့် အမည်များသည် သရုပ်ပြတန်ဖိုးများဖြစ်သည်။
+ဖောက်သည်ဖိတ်စာထုတ်ချိန် Studio Hub တွင် ပွဲရက်၊ နေရာ၊ Google Maps pin နှင့် RSVP လက်ခံမည့် အီးမေးလ်အမှန်ကို ထည့်ပါ။
+RSVP သည် ဧည့်သည်၏ email app ကို ဖွင့်ပေးသည်။ Send ကို ဧည့်သည်က နှိပ်မှ ပွဲရှင်ထံ ပေးပို့သည်။
+ပြက္ခဒိန်ခလုတ်သည် .ics ဖိုင်ကို ထုတ်ပေးသည်။ ထိုဖိုင်ကို Calendar app ဖြင့် ဖွင့်နိုင်သည်။
+Cloudflare Pages တွင် functions/_middleware.js သုံးနိုင်သည်။ ဧည့်သည်အမည်ကို preview တွင် ပြလိုမှ previewName=1 ထည့်ပါ။
+
+တင်ပြီးနောက် ၃၆၀၊ ၃၉၀ နှင့် ၄၃၀ px တွင် မြန်မာဖောင့်နှင့် layout စစ်ပါ။
+အော်ဒါနှင့် Photo Wall ပြင်ပဝန်ဆောင်မှုများကို သီးသန့်စမ်းသပ်ပွဲဖြင့် စစ်ပါ။

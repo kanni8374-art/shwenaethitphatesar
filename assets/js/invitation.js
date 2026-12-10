@@ -1,5 +1,6 @@
 (function () {
   const cfg = window.INV_CONFIG || {};
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
 
@@ -65,7 +66,7 @@
   function applyGuestFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const raw = (params.get('to') || params.get('guest') || '').trim();
-    const guest = raw || 'ဧည့်သည်တော် နှင့် မိသားစု';
+    const guest = raw || 'ဧည့်သည်တော်နှင့် မိသားစု';
     const withSuffix = guest.endsWith('ထံသို့') ? guest : guest + 'ထံသို့';
     const envEl = document.getElementById('invEnvelopeGuest');
     if (envEl) envEl.textContent = withSuffix;
@@ -227,7 +228,7 @@
 
   function updateAutoScrollBtn() {
     const lbl = document.getElementById('autoScrollLabel');
-    if (lbl) lbl.textContent = autoScrollOn ? 'Auto-Scroll: ဖွင့်' : 'Auto-Scroll: ပိတ်';
+    if (lbl) lbl.textContent = autoScrollOn ? 'အလိုအလျောက် ရွှေ့ဖတ်မှု ရပ်ရန်' : 'အလိုအလျောက် ရွှေ့ဖတ်ရန်';
   }
   function startAutoScroll() {
     stopAutoScroll();
@@ -281,9 +282,10 @@
     const vid = document.getElementById('heroVideo');
     const fallbackImg = document.getElementById('heroFallbackImg');
     if (!vid || !fallbackImg) return;
+    vid.autoplay = false;
+    vid.preload = 'none';
     const onReady = () => {
-      revealHeroVideo();
-      vid.play().catch(() => {});
+      if (!vid.paused) revealHeroVideo();
     };
     vid.addEventListener('loadeddata', onReady);
     vid.addEventListener('canplay', onReady);
@@ -303,48 +305,52 @@
     const bar = document.getElementById('floatingControls');
     const vid = document.getElementById('heroVideo');
 
-    // Unhide content immediately behind z-40 overlay so video playback runs synchronously inside the user tap gesture!
     content.classList.remove('hidden');
     setScrollTopInstant(0);
 
-    if (vid) {
-      revealHeroVideo();
-      if (cfg.videoHasAudio) {
-        vid.muted = false;
-        vid.volume = 1.0;
-        try { vid.currentTime = 0; } catch (e) {}
-        musicOn = true;
-        const lbl = document.getElementById('musicLabel');
-        if (lbl) lbl.textContent = 'အသံ ပိတ်';
-      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
-        const p = vid.play();
-        if (p && p.catch) {
-          p.catch(() => {
-            vid.muted = true;
-            vid.play().catch(() => {});
-            if (lbl) lbl.textContent = 'အသံ ဖွင့်';
-      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ဖွင့်';
-            musicOn = false;
-          });
-        }
-      } else {
-        vid.play().catch(() => {});
-      }
+    if (vid && !reduceMotion.matches && !navigator.connection?.saveData) {
+      vid.muted = true;
+      vid.play().catch(() => {});
     }
-
-    if (!cfg.videoHasAudio && !musicOn) startMusic();
-    if (sealBtn) sealBtn.classList.add('heart-flying');
-    spawnSealHeartBurst();
-
-    setTimeout(() => overlay.classList.add('opened'), 380);
+    if (!reduceMotion.matches) {
+      sealBtn?.classList.add('heart-flying');
+      spawnSealHeartBurst();
+    }
+    overlay.classList.add('opened');
     setTimeout(() => {
       overlay.classList.add('hidden');
-      if (sealBtn) sealBtn.classList.remove('heart-flying');
-      layer.classList.remove('hidden');
-      bar.classList.remove('hidden');
-      setScrollTopInstant(0);
-      setTimeout(() => startAutoScroll(), 600);
-    }, 820);
+      sealBtn?.classList.remove('heart-flying');
+      if (!reduceMotion.matches) layer?.classList.remove('hidden');
+      bar?.classList.remove('hidden');
+      const heading = content.querySelector('h1, h2');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }, reduceMotion.matches ? 0 : 440);
+  }
+
+  function downloadCalendar() {
+    const start = new Date(cfg.dateIso);
+    if (!Number.isFinite(start.getTime())) return;
+    const end = new Date(cfg.endIso);
+    const utc = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const escape = value => String(value).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shwe Nae Thit//Invitations//MY',
+      'BEGIN:VEVENT', 'UID:' + escape(location.origin + location.pathname + '#' + utc(start)),
+      'DTSTAMP:' + utc(new Date()), 'DTSTART:' + utc(start),
+      'SUMMARY:' + escape(document.title)];
+    if (end > start) lines.push('DTEND:' + utc(end));
+    if (cfg.venue) lines.push('LOCATION:' + escape(cfg.venue));
+    lines.push('END:VEVENT', 'END:VCALENDAR', '');
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'shwe-nae-thit.ics';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function updateCountdown() {
@@ -354,25 +360,6 @@
     document.getElementById('cdHours').textContent = toMM(Math.floor((diff % 86400000) / 3600000));
     document.getElementById('cdMins').textContent = toMM(Math.floor((diff % 3600000) / 60000));
     document.getElementById('cdSecs').textContent = toMM(Math.floor((diff % 60000) / 1000));
-  }
-
-  // Wishes
-  const wishes = [
-    { name: 'ကိုသန့်ဇင် နှင့် မမြတ်သူ', status: 'တက်ရောက်မည်', count: '၂ ဦး', wish: 'မင်္ဂလာအပေါင်းနဲ့ ပြည့်စုံပြီး ထာဝရ ပျော်ရွှင်ချမ်းမြေ့ကြပါစေ။' },
-    { name: 'ဒေါ်ခင်စန္ဒာ', status: 'ဆုတောင်းပို့မည်', count: '၁ ဦး', wish: 'အရာရာ အဆင်ပြေချောမွေ့ပြီး ကျက်သရေမင်္ဂလာ ပြည့်စုံပါစေ။' }
-  ];
-  function renderWishes() {
-    const list = document.getElementById('wishesList');
-    if (!list) return;
-    list.innerHTML = wishes.map(w => `
-      <div class="p-3 rounded-xl text-xs space-y-1" style="background-color: var(--inv-bg);">
-        <div class="flex items-center justify-between gap-2">
-          <strong style="color: var(--inv-primary);">${w.name}</strong>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background-color: var(--hairline); color: var(--inv-primary);">${w.status} · ${w.count}</span>
-        </div>
-        <p style="color: var(--inv-muted);">${w.wish}</p>
-      </div>
-    `).join('');
   }
 
   // Wire listeners
@@ -393,11 +380,15 @@
     link.addEventListener('click', () => { if (autoScrollOn) stopAutoScroll(); });
   });
 
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') document.getElementById('closeLightboxBtn')?.click();
+  });
+
   const toggleGiftBtn = document.getElementById('toggleGiftBtn');
   if (toggleGiftBtn) toggleGiftBtn.addEventListener('click', () => { const gp = document.getElementById('giftPanel'); if (gp) gp.classList.toggle('hidden'); });
   document.querySelectorAll('[data-copy-text]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyText)));
   const saveCalBtn = document.getElementById('saveCalendarBtn');
-  if (saveCalBtn) saveCalBtn.addEventListener('click', () => showToast('✓ ပွဲရက်ကို ပြက္ခဒိန်မှတ်သားပြီးပါပြီ'));
+  saveCalBtn?.addEventListener('click', downloadCalendar);
 
   document.querySelectorAll('.gallery-thumb').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -411,19 +402,32 @@
     lb.classList.add('hidden'); lb.classList.remove('flex');
   });
 
-  document.getElementById('rsvpForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = document.getElementById('rsvpName').value.trim();
-    const status = document.getElementById('rsvpStatus').value;
-    const count = document.getElementById('rsvpCount').value;
-    const wish = document.getElementById('rsvpWish').value.trim();
-    if (!name || !wish) return;
-    wishes.unshift({ name, status, count, wish });
-    renderWishes();
-    e.target.reset();
-    showToast('✦ ဆုမွန်ကောင်းစာ ပေးပို့ပြီးပါပြီ');
-  });
-
+  const rsvpForm = document.getElementById('rsvpForm');
+  const rsvpEmail = typeof cfg.rsvpEmail === 'string' ? cfg.rsvpEmail.trim() : '';
+  if (rsvpForm) {
+    const notice = document.createElement('p');
+    notice.className = 'rsvp-notice';
+    notice.textContent = cfg.demo
+      ? 'စမ်းသပ်နမူနာဖြစ်၍ ပွဲရှင်ထံ အကြောင်းပြန်စာ မပို့ပါ။'
+      : 'အီးမေးလ်ဖွင့်လာပါက ပွဲရှင်ထံ ပေးပို့ရန် Send ကို နှိပ်ပါ။';
+    if (!cfg.demo && !rsvpEmail) notice.textContent = 'အကြောင်းပြန်ရန် ပွဲရှင်၏ ဆက်သွယ်ရန်အချက်အလက် လိုအပ်ပါသည်။';
+    rsvpForm.before(notice);
+    rsvpForm.hidden = !cfg.demo && !rsvpEmail;
+    rsvpForm.querySelector('textarea')?.removeAttribute('required');
+    rsvpForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (cfg.demo) {
+        showToast('နမူနာ အကြောင်းပြန်စာ စစ်ဆေးပြီးပါပြီ။');
+        return;
+      }
+      if (!/^[^\s@?&#]+@[^\s@?&#]+$/.test(rsvpEmail)) return;
+      const body = ['rsvpName', 'rsvpStatus', 'rsvpCount', 'rsvpWish']
+        .map(id => document.getElementById(id)?.value.trim() || '').join('\n');
+      location.href = 'mailto:' + rsvpEmail + '?subject=' + encodeURIComponent(document.title)
+        + '&body=' + encodeURIComponent(body);
+    });
+  }
+  document.getElementById('wishesList')?.remove();
 
   // Built-in Host Mode (?host=1): lets the bride/groom/host type guest names directly inside their own invitation link and share clean ?to= links!
   function initHostMode() {
@@ -454,6 +458,7 @@
         </p>
         <input id="hostGuestInput" type="text" placeholder="ဥပမာ — ဦးမင်းသန့် နှင့် မိသားစု"
                style="width:100%;padding:11px 14px;border-radius:14px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#FFF9EC;font-size:13.5px;outline:none;margin-bottom:10px;" />
+        <label style="display:block;margin-bottom:10px"><input type="checkbox" id="hostPreviewName"> လင့်ခ်အစမ်းမြင်ကွင်းတွင် ဧည့်သည်အမည် ထည့်ရန်</label>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <button id="hostCopyMsgBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12px;font-weight:700;border:none;cursor:pointer;">📋 ဖိတ်စာ + Link Copy</button>
           <button id="hostCopyLinkBtn" type="button" style="padding:10px 14px;border-radius:999px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#F8DFA0;font-size:12px;font-weight:700;cursor:pointer;">🔗 Link ပဲ</button>
@@ -472,8 +477,12 @@
     const initialGuest = (params.get('to') || params.get('guest') || '').trim();
     if (initialGuest) input.value = initialGuest;
 
-    const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော် နှင့် မိသားစု';
-    const buildGuestLink = () => cleanBaseUrl + '?to=' + encodeURIComponent(getGuestName());
+    const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော်နှင့် မိသားစု';
+    const buildGuestLink = () => {
+      const query = new URLSearchParams({ to: getGuestName() });
+      if (modal.querySelector('#hostPreviewName').checked) query.set('previewName', '1');
+      return cleanBaseUrl + '?' + query;
+    };
     const buildGuestMsg = () => `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦\n${buildGuestLink()}`;
 
     const syncLivePreview = () => {
@@ -504,9 +513,8 @@
 
   applyGuestFromUrl();
   initHostMode();
-  initParticles();
+  if (!reduceMotion.matches) initParticles();
   initHeroVideo();
-  renderWishes();
   updateCountdown();
   setInterval(updateCountdown, 1000);
   if (window.lucide) window.lucide.createIcons();
