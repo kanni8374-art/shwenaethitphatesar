@@ -415,7 +415,7 @@
         <span class="px-3.5 py-1 rounded-full bg-[#132547] border border-[#E5B85B]/45 text-[#F8DFA0] text-[11.5px] font-bold">✦ မကြာမီ တင်ဆက်မည့် ဝန်ဆောင်မှုများ</span>
         <div class="h-px flex-1 bg-[#E5B85B]/25"></div>
       </div>
-      <div id="comingSoonGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="comingSoonGrid" class="hidden" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- LIVE PHOTO WALL -->
@@ -574,47 +574,16 @@
         cta: "နမူနာ ဖွင့်ကြည့်ရန် →",
         orderLabel: "မွေးနေ့မင်္ဂလာ ဖိတ်စာ",
         swatches: ["#54101C", "#C89B43", "#E8B7AC"]
-      }
+      },
+      {"badge": "Greeting Card · အထူးကတ်", "subtitleEn": "Birthday Greeting Card", "title": "မွေးနေ့ဆုတောင်း အထူးကတ်", "posterTitle": "Happy Birthday", "posterSub": "မွေးနေ့ဆုတောင်း အထူးကတ်", "desc": "ချစ်ခင်သူများထံ နောက်ခံတေးဂီတ၊ ဓာတ်ပုံ နှင့် ဆုတောင်းစာအရှင်ဖြင့် ပေးပို့နိုင်မည့် ဒစ်ဂျစ်တယ် မွေးနေ့ဆုတောင်းကတ်။", "img": "assets/img/hero/g01_birthday_card_hero.webp?v=19", "link": "greeting-01-birthday-card.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "မွေးနေ့ဆုတောင်း အထူးကတ်", "swatches": ["#4B152B", "#D9A94E", "#F8C8D4"]},
+      {"badge": "Morning Merit · ဆွမ်းကျွေး", "subtitleEn": "Wedding Soon-Kyway", "title": "မင်္ဂလာဆွမ်းကျွေး ဖိတ်စာ", "posterTitle": "မင်္ဂလာဆွမ်းကျွေး", "posterSub": "အလှူတော် ဖိတ်ကြားလွှာ", "desc": "မင်္ဂလာဦးဆွမ်းကျွေး နှင့် မိတ်ဆုံစားပွဲများအတွက် သပ်ရပ်ကျက်သရေရှိသော ရိုးရာဒစ်ဂျစ်တယ် ဖိတ်ကြားလွှာ။", "img": "assets/img/hero/s01_soon_kyway_hero.webp?v=19", "link": "soonkyway-01-morning-merit.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "မင်္ဂလာဆွမ်းကျွေး ဖိတ်စာ", "swatches": ["#6E4518", "#D4A035", "#FDF6E6"]},
+      {"badge": "Grand Opening · အိမ်သစ်တက်", "subtitleEn": "Housewarming & Opening", "title": "အိမ်သစ်တက် နှင့် ဆိုင်ဖွင့်ပွဲ ဖိတ်စာ", "posterTitle": "အိမ်သစ်တက် နှင့် ဆိုင်ဖွင့်ပွဲ", "posterSub": "မင်္ဂလာ ဖိတ်ကြားလွှာ", "desc": "အိမ်သစ်တက်မင်္ဂလာ၊ ရုံးခန်း နှင့် ဆိုင်သစ်ဖွင့်ပွဲ အခမ်းအနားများအတွက် ဂုဏ်သိက္ခာရှိ ဖိတ်ကြားလွှာ။", "img": "assets/img/hero/h01_housewarming_hero.webp?v=19", "link": "housewarming-01-golden-arch.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "အိမ်သစ်တက် နှင့် ဆိုင်ဖွင့်ပွဲ ဖိတ်စာ", "swatches": ["#5A462C", "#C9A154", "#FAF5EB"]},
+      {"badge": "Engagement · နှစ်ပတ်လည်", "subtitleEn": "Engagement & Anniversary", "title": "စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ", "posterTitle": "စေ့စပ်မင်္ဂလာ", "posterSub": "နှင့် နှစ်ပတ်လည် ဖိတ်ကြားလွှာ", "desc": "စေ့စပ်ကြောင်းလမ်းပွဲ နှင့် မင်္ဂလာနှစ်ပတ်လည် အမှတ်တရ ညစာစားပွဲများအတွက် Luxury ဖိတ်ကြားလွှာ။", "img": "assets/img/hero/e01_engagement_hero.webp?v=19", "link": "engagement-01-rose-champagne.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ", "swatches": ["#6E3E3E", "#D1A178", "#FAF1EE"]},
+      {"badge": "Graduation · ဂုဏ်ပြုညစာ", "subtitleEn": "Graduation & Celebration", "title": "ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ", "posterTitle": "ဘွဲ့နှင်းသဘင်", "posterSub": "ဂုဏ်ပြုညစာစားပွဲ ဖိတ်ကြားလွှာ", "desc": "ဘွဲ့နှင်းသဘင်၊ အောင်ပွဲခံ ဂုဏ်ပြုညစာစားပွဲ နှင့် မိတ်ဆုံစားပွဲများအတွက် ခေတ်မီဖိတ်ကြားလွှာ။", "img": "assets/img/hero/gr01_graduation_hero.webp?v=19", "link": "graduation-01-navy-gold.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ", "swatches": ["#0D1C38", "#D9AF52", "#F2F5FA"]},
+      {"badge": "Corporate Gala · အခမ်းအနား", "subtitleEn": "Corporate & Official Event", "title": "ကုမ္ပဏီ နှင့် အခမ်းအနား ဖိတ်စာ", "posterTitle": "Corporate Gala", "posterSub": "ကုမ္ပဏီ အခမ်းအနား ဖိတ်ကြားလွှာ", "desc": "ကုမ္ပဏီနှစ်ပတ်လည်၊ Product Launch နှင့် တရားဝင်အခမ်းအနားများအတွက် Brand Color နှင့်အညီ သီးသန့်ဖိတ်စာ။", "img": "assets/img/hero/c01_corporate_gala_hero.webp?v=19", "link": "corporate-01-artdeco-gala.html", "cta": "နမူနာ ဖွင့်ကြည့်ရန် →", "orderLabel": "ကုမ္ပဏီ နှင့် အခမ်းအနား ဖိတ်စာ", "swatches": ["#0A1324", "#D4AC5A", "#E6ECF5"]}
     ];
 
-    const COMING_SOON_SERVICES = [
-      {
-        subtitleEn: "Birthday Greeting Card",
-        title: "မွေးနေ့ဆုတောင်း အထူးကတ်",
-        desc: "ချစ်ခင်သူများထံ နောက်ခံတေးဂီတ၊ ဓာတ်ပုံ နှင့် ဆုတောင်းစာအရှင်ဖြင့် ပေးပို့နိုင်မည့် ဒစ်ဂျစ်တယ် မွေးနေ့ဆုတောင်းကတ်။",
-        icon: "gift"
-      },
-      {
-        subtitleEn: "Wedding Soon-Kyway",
-        title: "မင်္ဂလာဆွမ်းကျွေး ဖိတ်စာ",
-        desc: "မင်္ဂလာဦးဆွမ်းကျွေး နှင့် မိတ်ဆုံစားပွဲများအတွက် သပ်ရပ်ကျက်သရေရှိသော ရိုးရာဒစ်ဂျစ်တယ် ဖိတ်ကြားလွှာ။",
-        icon: "sparkles"
-      },
-      {
-        subtitleEn: "Housewarming & Opening",
-        title: "အိမ်သစ်တက် နှင့် ဆိုင်ဖွင့်ပွဲ ဖိတ်စာ",
-        desc: "အိမ်သစ်တက်မင်္ဂလာ၊ ရုံးခန်း နှင့် ဆိုင်သစ်ဖွင့်ပွဲ အခမ်းအနားများအတွက် ဂုဏ်သိက္ခာရှိ ဖိတ်ကြားလွှာ။",
-        icon: "home"
-      },
-      {
-        subtitleEn: "Engagement & Anniversary",
-        title: "စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ",
-        desc: "စေ့စပ်ကြောင်းလမ်းပွဲ နှင့် မင်္ဂလာနှစ်ပတ်လည် အမှတ်တရ ညစာစားပွဲများအတွက် Luxury ဖိတ်ကြားလွှာ။",
-        icon: "heart"
-      },
-      {
-        subtitleEn: "Graduation & Celebration",
-        title: "ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ",
-        desc: "ဘွဲ့နှင်းသဘင်၊ အောင်ပွဲခံ ဂုဏ်ပြုညစာစားပွဲ နှင့် မိတ်ဆုံစားပွဲများအတွက် ခေတ်မီဖိတ်ကြားလွှာ။",
-        icon: "award"
-      },
-      {
-        subtitleEn: "Corporate & Official Event",
-        title: "ကုမ္ပဏီ နှင့် အခမ်းအနား ဖိတ်စာ",
-        desc: "ကုမ္ပဏီနှစ်ပတ်လည်၊ Product Launch နှင့် တရားဝင်အခမ်းအနားများအတွက် Brand Color နှင့်အညီ သီးသန့်ဖိတ်စာ။",
-        icon: "briefcase"
-      }
-    ];
+    const COMING_SOON_SERVICES = [];
 
     function showToast(m) {
       const t = document.getElementById('toast');
