@@ -2,7 +2,7 @@
   const cfg = window.INV_CONFIG || {};
   const isWedding = /^w\d/i.test(cfg.code || cfg.id || '') || /\/wedding-/i.test(location.pathname);
   const isBirthday = /^b\d/i.test(cfg.code || cfg.id || '') || /\/birthday-/i.test(location.pathname);
-  const isAutoExperience = isWedding || isBirthday;
+  const isAutoExperience = true;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
@@ -236,7 +236,7 @@
   let programmaticScrollUntil = 0, weddingEnvelopeOpened = false, weddingScrollResumeTimer = null;
   function isWeddingScrollBlocked() { const a = document.activeElement; const lb = document.getElementById('lightboxModal'); return document.hidden || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) || (lb && !lb.classList.contains('hidden')); }
   function scheduleWeddingAutoScrollResume() { if (!isAutoExperience || !weddingEnvelopeOpened || reduceMotion.matches) return; clearTimeout(weddingScrollResumeTimer); weddingScrollResumeTimer = setTimeout(() => { if (!isAutoExperience || !weddingEnvelopeOpened || autoScrollOn) return; if (isWeddingScrollBlocked()) { scheduleWeddingAutoScrollResume(); return; } if (getScrollTop() < getMaxScrollTop() - 4) startAutoScroll(); }, 5000); }
-  if (isAutoExperience) { ['floatingControls', 'autoScrollToggleBtn', 'musicToggleBtn', 'videoSoundPill'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
+  if (isAutoExperience) { ['floatingControls', 'autoScrollToggleBtn', 'musicToggleBtn', 'videoSoundPill'].forEach(id => { const el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.style.display = 'none'; } }); }
   function getScrollTop() {
     return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   }
@@ -319,9 +319,9 @@
       vid.playsInline = true;
       vid.style.pointerEvents = 'none';
       const resumeWeddingVideo = () => {
-        if (!document.hidden && vid.autoplay && (vid.paused || vid.error)) { if (isWedding) playWeddingVideo(vid); else if (isBirthday) playBirthdayVideo(vid); }
+        if (!document.hidden && vid.autoplay && (vid.paused || vid.error)) { if (isBirthday) playBirthdayVideo(vid); else playWeddingVideo(vid); }
       };
-      window.addEventListener('online', resumeWeddingVideo); vid.addEventListener('pause', resumeWeddingVideo); vid.addEventListener('ended', () => { if (!document.hidden && vid.autoplay) { vid.currentTime = 0; { if (isWedding) playWeddingVideo(vid); else if (isBirthday) playBirthdayVideo(vid); } } });
+      window.addEventListener('online', resumeWeddingVideo); vid.addEventListener('pause', resumeWeddingVideo); vid.addEventListener('ended', () => { if (!document.hidden && vid.autoplay) { vid.currentTime = 0; { if (isBirthday) playBirthdayVideo(vid); else playWeddingVideo(vid); } } });
       document.addEventListener('visibilitychange', resumeWeddingVideo);
     } else {
       const playButton = document.createElement('button');
@@ -388,10 +388,10 @@
     content.classList.remove('hidden');
     setScrollTopInstant(0);
 
-    if (vid && isWedding) {
-      playWeddingVideo(vid);
-    } else if (vid && isBirthday) {
+    if (vid && isBirthday) {
       playBirthdayVideo(vid);
+    } else if (vid) {
+      playWeddingVideo(vid);
     } else if (vid && !reduceMotion.matches && !navigator.connection?.saveData) {
       vid.muted = true;
       vid.play().catch(() => {
@@ -399,7 +399,7 @@
         if (retry) retry.hidden = false;
       });
     }
-    if (trackUrl && !videoSound) startMusic();
+    if (!videoSound) startMusic();
   weddingEnvelopeOpened = true;   if (!reduceMotion.matches && isAutoExperience) startAutoScroll();
     if (!reduceMotion.matches) {
       sealBtn?.classList.add('heart-flying');
@@ -461,11 +461,11 @@
 
   const pauseOnUserScroll = (e) => {
     if (e.target && e.target.closest && e.target.closest('#autoScrollToggleBtn')) return;
-if (isAutoExperience) { if ((e.type === 'touchstart' || e.type === 'pointerdown') && isBirthday && weddingEnvelopeOpened) { const hv = document.getElementById('heroVideo'); if (hv && (hv.paused || hv.muted)) { hv.muted = false; hv.play().catch(() => {}); } } if (e.type === 'touchstart' && weddingEnvelopeOpened && trackUrl && !videoSound && musicMedia?.paused) startMusic(); if (autoScrollOn) stopAutoScroll(); scheduleWeddingAutoScrollResume(); return; } if (!autoScrollOn) return;
+if (isAutoExperience) { if ((e.type === 'touchstart' || e.type === 'pointerdown') && isBirthday && weddingEnvelopeOpened) { const hv = document.getElementById('heroVideo'); if (hv && (hv.paused || hv.muted)) { hv.muted = false; hv.play().catch(() => {}); } } if ((e.type === 'touchstart' || e.type === 'pointerdown') && weddingEnvelopeOpened && !videoSound && (!musicMedia || musicMedia.paused)) startMusic(); if (autoScrollOn) stopAutoScroll(); scheduleWeddingAutoScrollResume(); return; } if (!autoScrollOn) return;
     stopAutoScroll();
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stopAutoScroll(); stopMusic(); } else if (isAutoExperience) scheduleWeddingAutoScrollResume();
+    if (document.hidden) { stopAutoScroll(); stopMusic(); } else if (isAutoExperience) { if (weddingEnvelopeOpened && !videoSound) startMusic(); scheduleWeddingAutoScrollResume(); }
   });
   ['wheel', 'touchstart', 'pointerdown'].forEach(ev => window.addEventListener(ev, pauseOnUserScroll, { passive: true }));
   window.addEventListener('scroll', () => { if (!isAutoExperience || !weddingEnvelopeOpened) return; if (performance.now() >= programmaticScrollUntil) { if (autoScrollOn) stopAutoScroll(); scheduleWeddingAutoScrollResume(); } }, { passive: true });
