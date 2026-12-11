@@ -82,9 +82,16 @@
     .lightbox-cap{color:#F6DC9E;font-size:13.5px;font-weight:700;margin-top:10px}
     .lightbox-close{margin-top:12px;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#FFF;font-family:'Padauk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:90;background:var(--teak);color:#FFF8EC;border:1px solid var(--brass);padding:10px 20px;border-radius:999px;font-size:12.5px;font-weight:700;display:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}.toast.show{display:block}
+.rain-layer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease}
+.rain-layer.active{opacity:1}
+.rain-drop{position:absolute;top:-36px;will-change:transform,opacity;animation:shweNgweFall var(--dur,9s) linear var(--del,0s) infinite}
+.rain-streak{width:2px;height:var(--h,22px);border-radius:99px;background:linear-gradient(180deg,transparent,var(--c,#F6DC8A))}
+.rain-coin{width:var(--sz,12px);height:var(--sz,12px);border-radius:50%;background:radial-gradient(circle at 32% 30%,#FFF,var(--c1,#F8DC88) 45%,var(--c2,#B88224) 100%);box-shadow:0 0 8px var(--glow,rgba(246,220,138,.65))}
+@keyframes shweNgweFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:var(--op,.85)}85%{opacity:var(--op,.85)}100%{transform:translate3d(var(--sway,26px),108vh,0) rotate(360deg);opacity:0}}
   </style>
 </head>
 <body>
+<div id="rainLayer" class="rain-layer" aria-hidden="true"></div>
   <section id="doorOverlay" class="door-overlay">
     <img src="assets/img/gallery/h01_house_exterior.webp" onerror="this.onerror=null;this.src='assets/img/hero/h01_housewarming_hero.webp';" alt="" aria-hidden="true" class="door-bg" />
     <div class="door-panel left"></div>
@@ -255,7 +262,54 @@
       document.querySelectorAll('.guest-inline').forEach(e=>e.textContent=g);
       const ov=document.getElementById('doorOverlay'),v=document.getElementById('homeTourVideo');
       if(v){v.muted=true;v.loop=true;v.addEventListener('error',()=>v.style.display='none');v.addEventListener('canplay',()=>{v.play().catch(()=>{});});v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{})});v.play().catch(()=>{});}
-      document.getElementById('openDoorBtn').addEventListener('click',()=>{ov.classList.add('opening');if(v){v.muted=true;v.loop=true;v.play().catch(()=>{})}setTimeout(()=>ov.classList.add('is-open'),780)});
+let rainBuilt=false,hwAudioCtx=null,hwMusicTimer=null,hwOpened=false;
+function startShweNgweRain(){
+  const rl=document.getElementById('rainLayer');if(!rl)return;
+  if(!rainBuilt){
+    rainBuilt=true;let html='';
+    for(let i=0;i<34;i++){
+      const isGold=i%2===0,isSpark=i%3===0,isStreak=i%3===1;
+      const left=(2+(i*29)%96).toFixed(1),dur=(7.5+(i*1.3)%6.5).toFixed(1),del=(-((i*0.9)%11)).toFixed(1),sway=((i%2?1:-1)*(16+(i*7)%26))+'px';
+      if(isStreak){
+        const c=isGold?'#F6DC8A':'#E6EEF8',h=(16+(i*5)%18)+'px';
+        html+=`<span class="rain-drop rain-streak" style="left:${left}%;--dur:${dur}s;--del:${del}s;--sway:${sway};--c:${c};--h:${h};--op:0.78"></span>`;
+      }else if(isSpark){
+        const c=isGold?'#F7D97E':'#EEF4FC',sz=10+(i%5)*2;
+        html+=`<span class="rain-drop" style="left:${left}%;--dur:${dur}s;--del:${del}s;--sway:${sway};--op:0.88"><svg width="${sz}" height="${sz}" viewBox="0 0 20 20" fill="${c}" style="filter:drop-shadow(0 0 4px ${c})"><path d="M10 0L12.4 7.6L20 10L12.4 12.4L10 20L7.6 12.4L0 10L7.6 7.6Z"/></svg></span>`;
+      }else{
+        const c1=isGold?'#FCE397':'#F4F8FD',c2=isGold?'#BE8828':'#9FB0C4',glow=isGold?'rgba(248,220,136,.7)':'rgba(220,234,248,.7)',sz=(9+(i%4)*2)+'px';
+        html+=`<span class="rain-drop rain-coin" style="left:${left}%;--dur:${dur}s;--del:${del}s;--sway:${sway};--c1:${c1};--c2:${c2};--glow:${glow};--sz:${sz};--op:0.85"></span>`;
+      }
+    }
+    rl.innerHTML=html;
+  }
+  rl.classList.add('active');
+}
+function startHomeMusic(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    hwAudioCtx=hwAudioCtx||new AC();hwAudioCtx.resume().catch(()=>{});
+    if(hwMusicTimer)return;
+    const seq=[261.63,329.63,392.00,523.25,440.00,392.00,329.63,293.66,329.63,392.00,440.00,523.25,587.33,523.25,440.00,392.00];
+    let step=0;
+    const playNote=()=>{
+      if(!hwAudioCtx||hwAudioCtx.state!=='running')return;
+      const now=hwAudioCtx.currentTime,freq=seq[step++%seq.length];
+      const o1=hwAudioCtx.createOscillator(),o2=hwAudioCtx.createOscillator(),g=hwAudioCtx.createGain();
+      o1.type='sine';o2.type='triangle';o1.frequency.value=freq;o2.frequency.value=freq*2;
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.exponentialRampToValueAtTime(0.055,now+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+1.75);
+      const g2=hwAudioCtx.createGain();g2.gain.value=0.22;
+      o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(hwAudioCtx.destination);
+      o1.start(now);o2.start(now);o1.stop(now+1.8);o2.stop(now+1.8);
+    };
+    playNote();hwMusicTimer=setInterval(playNote,950);
+  }catch(e){}
+}
+function stopHomeMusic(){clearInterval(hwMusicTimer);hwMusicTimer=null;if(hwAudioCtx)hwAudioCtx.suspend().catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHomeMusic();else if(hwOpened)startHomeMusic();});
+      document.getElementById('openDoorBtn').addEventListener('click',()=>{hwOpened=true;startShweNgweRain();startHomeMusic();ov.classList.add('opening');if(v){v.muted=true;v.loop=true;v.play().catch(()=>{})}setTimeout(()=>ov.classList.add('is-open'),780)});
       function tick(){const d=Math.max(0,new Date(EVENT_DATE_ISO).getTime()-Date.now());document.getElementById('cdDays').textContent=toMM(Math.floor(d/86400000));document.getElementById('cdHours').textContent=toMM(Math.floor((d%86400000)/3600000));document.getElementById('cdMins').textContent=toMM(Math.floor((d%3600000)/60000));document.getElementById('cdSecs').textContent=toMM(Math.floor((d%60000)/1000))}
       tick();setInterval(tick,1000);
       document.getElementById('saveCalBtn').addEventListener('click',()=>{const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shwe Nae Thit//Housewarming//MY','BEGIN:VEVENT','DTSTART:'+f(EVENT_DATE_ISO),'DTEND:'+f(EVENT_END_ISO),'SUMMARY:အိမ်သစ်တက်မင်္ဂလာ နှင့် ပရိတ်တရားတော်နာ','LOCATION:အမှတ် (၂၈)၊ သပြေလမ်း၊ ရန်ကင်းမြို့နယ်၊ ရန်ကုန်မြို့','END:VEVENT','END:VCALENDAR'].join('\r\n');const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='housewarming-invitation.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast('✓ ပြက္ခဒိန်ဖိုင် သိမ်းဆည်းပြီးပါပြီ')});
