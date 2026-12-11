@@ -123,7 +123,7 @@
         <div class="video-frame">
           <span class="video-badge">✦ NEW HOME TOUR · အိမ်သစ်အလှ ဗီဒီယို</span>
           <img src="assets/img/gallery/h01_house_exterior.webp" onerror="this.onerror=null;this.src='assets/img/hero/h01_housewarming_hero.webp';" alt="အိမ်သစ်အလှ" />
-          <video id="homeTourVideo" src="assets/videos/h01_housewarming_video.mp4" autoplay loop muted playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+          <video id="homeTourVideo" src="assets/videos/h01_housewarming_video.mp4.mp4" preload="auto" webkit-playsinline autoplay loop muted playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
         </div>
         <div class="video-caption">
           <h1 class="font-mm">ဦးကျော်ဇင် နှင့် ဒေါ်မေသူ မိသားစု</h1>
@@ -254,7 +254,7 @@
       const cg=document.getElementById('coverGuestName');if(cg)cg.textContent=g.endsWith('ထံသို့')?g:g+'ထံသို့';
       document.querySelectorAll('.guest-inline').forEach(e=>e.textContent=g);
       const ov=document.getElementById('doorOverlay'),v=document.getElementById('homeTourVideo');
-      if(v){v.addEventListener('error',()=>v.style.display='none');v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{})})}
+      if(v){v.muted=true;v.loop=true;v.addEventListener('error',()=>v.style.display='none');v.addEventListener('canplay',()=>{v.play().catch(()=>{});});v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{})});v.play().catch(()=>{});}
       document.getElementById('openDoorBtn').addEventListener('click',()=>{ov.classList.add('opening');if(v){v.muted=true;v.loop=true;v.play().catch(()=>{})}setTimeout(()=>ov.classList.add('is-open'),780)});
       function tick(){const d=Math.max(0,new Date(EVENT_DATE_ISO).getTime()-Date.now());document.getElementById('cdDays').textContent=toMM(Math.floor(d/86400000));document.getElementById('cdHours').textContent=toMM(Math.floor((d%86400000)/3600000));document.getElementById('cdMins').textContent=toMM(Math.floor((d%3600000)/60000));document.getElementById('cdSecs').textContent=toMM(Math.floor((d%60000)/1000))}
       tick();setInterval(tick,1000);
