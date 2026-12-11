@@ -1,5 +1,6 @@
 (function () {
   const cfg = window.INV_CONFIG || {};
+  const isWedding = /^w\d/i.test(cfg.code || cfg.id || '') || /\/wedding-/i.test(location.pathname);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
@@ -308,31 +309,57 @@
     vid.classList.remove('hidden');
     vid.classList.add('absolute', 'inset-0', 'opacity-0');
     fallbackImg.classList.remove('hidden');
-    const playButton = document.createElement('button');
-    playButton.type = 'button';
-    playButton.className = 'video-retry';
-    playButton.textContent = '▶ ဗီဒီယို ဖွင့်ရန်';
-    playButton.hidden = !reduceMotion.matches && !navigator.connection?.saveData;
-    vid.parentElement.append(playButton);
-    playButton.addEventListener('click', () => {
-      if (vid.error) vid.load();
-      vid.play().catch(() => showToast('ဗီဒီယို ရယူ၍မရသေးပါ။ လိုင်းပြန်ကောင်းချိန်တွင် ထပ်နှိပ်ပါ။'));
-    });
-    vid.addEventListener('playing', () => { playButton.hidden = true; });
-    vid.addEventListener('error', () => { playButton.hidden = false; });
+    if (isWedding) {
+      vid.controls = false;
+      vid.playsInline = true;
+      vid.style.pointerEvents = 'none';
+      const resumeWeddingVideo = () => {
+        if (!document.hidden && vid.autoplay && (vid.paused || vid.error)) playWeddingVideo(vid);
+      };
+      window.addEventListener('online', resumeWeddingVideo);
+      document.addEventListener('visibilitychange', resumeWeddingVideo);
+    } else {
+      const playButton = document.createElement('button');
+      playButton.type = 'button';
+      playButton.className = 'video-retry';
+      playButton.textContent = '▶ ဗီဒီယို ဖွင့်ရန်';
+      playButton.hidden = !reduceMotion.matches && !navigator.connection?.saveData;
+      vid.parentElement.append(playButton);
+      playButton.addEventListener('click', () => {
+        if (vid.error) vid.load();
+        vid.play().catch(() => showToast('ဗီဒီယို ရယူ၍မရသေးပါ။ လိုင်းပြန်ကောင်းချိန်တွင် ထပ်နှိပ်ပါ။'));
+      });
+      vid.addEventListener('playing', () => { playButton.hidden = true; });
+      vid.addEventListener('error', () => { playButton.hidden = false; });
+    }
     vid.autoplay = false;
     vid.preload = 'none';
     const onReady = () => {
       if (!vid.paused) revealHeroVideo();
     };
-    vid.addEventListener('loadeddata', onReady);
-    vid.addEventListener('canplay', onReady);
+    if (!isWedding) {
+      vid.addEventListener('loadeddata', onReady);
+      vid.addEventListener('canplay', onReady);
+    }
     vid.addEventListener('playing', revealHeroVideo);
     vid.addEventListener('error', () => {
       vid.classList.add('opacity-0');
       fallbackImg.classList.remove('invisible');
     });
-    if (vid.readyState >= 2) onReady();
+    if (!isWedding && vid.readyState >= 2) onReady();
+  }
+
+  function playWeddingVideo(vid) {
+    vid.muted = true;
+    vid.autoplay = true;
+    if (vid.error) vid.load();
+    // Keep the poster visible if the device cannot start playback.
+    vid.play().catch(() => {
+      if (vid.paused) {
+        vid.classList.add('opacity-0');
+        document.getElementById('heroFallbackImg')?.classList.remove('invisible');
+      }
+    });
   }
 
   function openEnvelope() {
@@ -347,7 +374,9 @@
     content.classList.remove('hidden');
     setScrollTopInstant(0);
 
-    if (vid && !reduceMotion.matches && !navigator.connection?.saveData) {
+    if (vid && isWedding) {
+      playWeddingVideo(vid);
+    } else if (vid && !reduceMotion.matches && !navigator.connection?.saveData) {
       vid.muted = true;
       vid.play().catch(() => {
         const retry = vid.parentElement.querySelector('.video-retry');
@@ -355,7 +384,7 @@
       });
     }
     if (trackUrl && !videoSound) startMusic();
-    if (!reduceMotion.matches && /^w\d/i.test(cfg.code || cfg.id || '')) startAutoScroll();
+    if (!reduceMotion.matches && isWedding) startAutoScroll();
     if (!reduceMotion.matches) {
       sealBtn?.classList.add('heart-flying');
       spawnSealHeartBurst();
