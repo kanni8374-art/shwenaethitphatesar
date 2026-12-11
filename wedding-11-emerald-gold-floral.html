@@ -7,14 +7,14 @@
   <title>မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို · ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</title>
   <meta property="og:title" content="မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို · ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ" />
   <meta property="og:description" content="၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့) · နံနက် ၉:၀၀ နာရီမှ ၁၁:၀၀ နာရီအထိ" />
-  <meta property="og:image" content="assets/img/og/w11_emerald_gold_floral_og.jpg" />
+  <meta property="og:image" content="https://kanni8374-art.github.io/shwenaethitphatesar/assets/img/og/w11_emerald_gold_floral_og.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=19" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <script defer src="assets/js/icons.js"></script>
+  <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
     :root {
       --inv-bg: #0B2E24;
@@ -40,10 +40,10 @@
   <!-- Envelope Cover Overlay (Full-Bleed Editorial Couple Photo + Heart Wax Seal) -->
   <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex items-center justify-center sm:p-4 bg-[#120608] overflow-hidden">
     <!-- Soft blurred ambient backdrop on desktop/laptop screens -->
-    <img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" />
+    <picture><source media="(max-width: 640px)" srcset="assets/img/mobile/w11_emerald_gold_floral_hero.webp" /><img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" width="543" height="701" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" /></picture>
     <!-- Centered Portrait Invitation Card: Full-screen on mobile, refined 420px card on desktop so faces are NEVER cropped or covered! -->
     <div class="relative w-full h-full sm:max-w-[420px] sm:h-[94vh] sm:max-h-[800px] sm:rounded-[28px] flex flex-col justify-between p-4 sm:p-5 text-center text-[#FFF9EE] overflow-hidden bg-black shadow-2xl sm:border sm:border-[#DFC07D]/40">
-      <img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="absolute inset-0 w-full h-full object-cover object-[50%_18%] animate-kenburns" />
+      <picture><source media="(max-width: 640px)" srcset="assets/img/mobile/w11_emerald_gold_floral_hero.webp" /><img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" width="543" height="701" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[50%_18%] animate-kenburns" /></picture>
       <!-- Tight bottom-only gradient scrim: keeps faces 100% bright and unobstructed in upper 62% -->
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.42) 0%, rgba(16,4,7,0.0) 18%, rgba(16,4,7,0.0) 54%, rgba(16,4,7,0.78) 75%, rgba(12,3,6,0.96) 100%);"></div>
       <div class="absolute inset-3 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
@@ -119,7 +119,8 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <img id="heroFallbackImg" src="assets/img/hero/w11_emerald_gold_floral_hero.webp" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+      <video id="heroVideo" src="assets/videos/mobile/w11_emerald_gold_floral_video.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" muted loop playsinline preload="none" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
+      <picture><source media="(max-width: 640px)" srcset="assets/img/mobile/w11_emerald_gold_floral_hero.webp" /><img id="heroFallbackImg" src="assets/img/hero/w11_emerald_gold_floral_hero.webp" width="543" height="701" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" /></picture>
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
 
       <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
@@ -141,7 +142,7 @@
       <!-- Circular Editorial Medallion Intro -->
       <div class="text-center space-y-3 pt-1">
         <div class="mx-auto w-36 h-36 rounded-full p-1.5 border-2 shadow-lg" style="border-color: var(--inv-accent);">
-          <img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="w-full h-full object-cover object-top rounded-full" />
+          <picture><source media="(max-width: 640px)" srcset="assets/img/mobile/w11_emerald_gold_floral_hero.webp" /><img src="assets/img/hero/w11_emerald_gold_floral_hero.webp" width="543" height="701" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="w-full h-full object-cover object-top rounded-full" /></picture>
         </div>
         <div class="gold-divider text-xs">✦</div>
       </div>
@@ -319,11 +320,23 @@
           <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အမှတ်တရ ဓာတ်ပုံများ</h3>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal1.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal1.webp" alt="Gallery 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/hero/w11_emerald_gold_floral_hero.webp">
+            <img src="assets/img/mobile/w11_emerald_gold_floral_hero.webp" loading="lazy" decoding="async" width="300" height="375" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန် · သတို့သားနှင့် သတို့သမီး" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </button>
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal2.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal2.webp" alt="Gallery 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w02_emerald_twilight_gal2.webp">
+            <img src="assets/img/mobile/w02_emerald_twilight_gal2.webp" loading="lazy" decoding="async" width="300" height="375" alt="ပန်းခုံးနှင့် ဖယောင်းတိုင်များ ဆင်ထားသော ဧည့်ခံပွဲ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </button>
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w04_classic_ivory_gal2.webp">
+            <img src="assets/img/mobile/w04_classic_ivory_gal2.webp" loading="lazy" decoding="async" width="300" height="375" alt="ရွှေတံဆိပ်ပါ ဖိတ်စာ၊ ပုလဲနှင့် လက်စွပ်" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </button>
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w05_crimson_lacquer_gal2.webp">
+            <img src="assets/img/mobile/w05_crimson_lacquer_gal2.webp" loading="lazy" decoding="async" width="300" height="375" alt="ရွှေယွန်းအုပ်နှင့် မင်္ဂလာအခမ်းအနား အပြင်အဆင်" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </button>
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w08_pastel_lavender_gal2.webp">
+            <img src="assets/img/mobile/w08_pastel_lavender_gal2.webp" loading="lazy" decoding="async" width="300" height="375" alt="ခရမ်းနုဖဲကြိုး၊ သစ်ခွနှင့် မင်္ဂလာလက်စွပ်" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </button>
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w07_dusty_rose_gal2.webp">
+            <img src="assets/img/mobile/w07_dusty_rose_gal2.webp" loading="lazy" decoding="async" width="300" height="375" alt="ပန်းနုရောင် နှင်းဆီပန်းစည်း" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </button>
         </div>
       </section>
@@ -377,7 +390,7 @@
   <!-- Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
     <div class="max-w-lg w-full space-y-3 text-center">
-      <img id="lightboxImg" src="" alt="Preview" class="w-full max-h-[78vh] object-contain rounded-2xl border border-[#DFC07D]/30" />
+      <img id="lightboxImg" alt="Preview" class="w-full max-h-[78vh] object-contain rounded-2xl border border-[#DFC07D]/30" />
       <button id="closeLightboxBtn" type="button" class="px-5 py-2 rounded-full bg-white/15 text-white text-xs font-bold border border-white/20">ပိတ်မယ်</button>
     </div>
   </div>
@@ -387,6 +400,6 @@
   <script>
     window.INV_CONFIG = { code: "w11_emerald_gold_floral", particles: "ivory", dateIso: "2027-02-22T09:00:00+06:30", demo: true, endIso: "2027-02-22T11:00:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js?v=19"></script>
+  <script src="assets/js/invitation.js?v=20"></script>
 </body>
 </html>

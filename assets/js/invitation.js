@@ -4,7 +4,7 @@
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
 
-  let audioCtx = null, musicTimer = null, musicOn = false, bgAudioEl = null;
+  let audioCtx = null, musicTimer = null;
   const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/assets\/js\/invitation\.js.*$/, '') : '';
   let autoScrollOn = false, autoScrollRaf = null, lastTs = 0, scrollAccumulator = 0;
 
@@ -140,75 +140,96 @@
     return '';
   }
 
-  function startChimeFallback(lbl) {
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      musicOn = true;
-      if (lbl) lbl.textContent = 'တေးဂီတ ပိတ်';
-      const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 392.00, 329.63];
-      let step = 0;
-      const play = () => {
-        if (!musicOn) return;
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.value = notes[step++ % notes.length];
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 1.65);
-      };
-      play();
-      clearInterval(musicTimer);
-      musicTimer = setInterval(play, 1150);
-    } catch (e) {}
+  const musicButton = document.getElementById('musicToggleBtn');
+  const soundPill = document.getElementById('videoSoundPill');
+  const trackUrl = getWeddingAudioUrl();
+  const videoSound = cfg.videoHasAudio && document.getElementById('heroVideo');
+  const musicMedia = videoSound || (trackUrl ? new Audio() : null);
+  let musicState = 'off';
+  let playAttempt = 0;
+
+  function setMusicState(state) {
+    musicState = state;
+    const name = videoSound ? 'အသံ' : 'တေးဂီတ';
+    const action = {off: 'ဖွင့်', loading: 'ရယူနေသည်…', playing: 'ပိတ်', error: 'ပြန်ဖွင့်'}[state];
+    for (const control of [musicButton, soundPill]) {
+      if (!control) continue;
+      control.setAttribute('aria-pressed', String(state === 'playing'));
+      const label = control.querySelector('span');
+      if (label) label.textContent = name + ' ' + action;
+    }
   }
 
-  function startMusic() {
-    const lbl = document.getElementById('musicLabel');
-    if (cfg.videoHasAudio) {
-      const vid = document.getElementById('heroVideo');
-      musicOn = true;
-      if (lbl) lbl.textContent = 'အသံ ပိတ်';
-      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ပိတ်';
-      if (vid) { vid.muted = false; vid.play().catch(() => {}); }
-      return;
+  if (musicMedia) {
+    if (!videoSound) {
+      musicMedia.preload = 'none';
+      musicMedia.loop = true;
+      musicMedia.volume = 0.58;
+      musicMedia.src = trackUrl;
     }
-    const mp3Url = getWeddingAudioUrl();
-    if (mp3Url) {
-      try {
-        if (!bgAudioEl) {
-          bgAudioEl = new Audio(mp3Url);
-          bgAudioEl.loop = true;
-          bgAudioEl.volume = 0.58;
-          bgAudioEl.preload = 'auto';
-        }
-        musicOn = true;
-        if (lbl) lbl.textContent = 'တေးဂီတ ပိတ်';
-        const p = bgAudioEl.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => startChimeFallback(lbl));
-        }
-        return;
-      } catch (e) {}
+    musicMedia.addEventListener('playing', () => {
+      if (musicState === 'loading' && !musicMedia.muted) setMusicState('playing');
+    });
+    musicMedia.addEventListener('waiting', () => {
+      if (musicState === 'playing') setMusicState('loading');
+    });
+    musicMedia.addEventListener('pause', () => {
+      if (musicMedia.paused && musicState === 'playing') stopMusic();
+    });
+    musicMedia.addEventListener('error', () => {
+      if (musicState !== 'off') setMusicState('error');
+    });
+  }
+
+  async function startMusic() {
+    const attempt = ++playAttempt;
+    setMusicState('loading');
+    try {
+      if (musicMedia) {
+        if (musicMedia.error) musicMedia.load();
+        musicMedia.muted = false;
+        await musicMedia.play();
+      } else {
+        audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+        await audioCtx.resume();
+        if (attempt !== playAttempt) return;
+        if (audioCtx.state !== 'running') throw new Error('Audio suspended');
+        const notes = [261.63, 293.66, 329.63, 392, 440, 523.25, 392, 329.63];
+        let step = 0;
+        const chime = () => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          const now = audioCtx.currentTime;
+          osc.frequency.value = notes[step++ % notes.length];
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.04, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(now + 1.65);
+        };
+        chime();
+        musicTimer = setInterval(chime, 1150);
+      }
+      if (attempt === playAttempt) setMusicState('playing');
+    } catch {
+      if (attempt === playAttempt) {
+        setMusicState('error');
+        showToast('အသံဖွင့်ရန် တေးဂီတခလုတ်ကို ထပ်နှိပ်ပါ။');
+      }
     }
-    startChimeFallback(lbl);
   }
   function stopMusic() {
-    musicOn = false; clearInterval(musicTimer); musicTimer = null;
-    if (bgAudioEl) {
-      try { bgAudioEl.pause(); } catch (e) {}
-    }
-    const lbl = document.getElementById('musicLabel');
-    if (cfg.videoHasAudio) {
-      const vid = document.getElementById('heroVideo');
-      if (vid) vid.muted = true;
-      if (lbl) lbl.textContent = 'အသံ ဖွင့်';
-      const pill = document.getElementById('videoSoundPillText'); if (pill) pill.textContent = 'အသံ ဖွင့်';
-      return;
-    }
-    if (lbl) lbl.textContent = 'တေးဂီတ ဖွင့်';
+    ++playAttempt;
+    setMusicState('off');
+    clearInterval(musicTimer);
+    if (videoSound) videoSound.muted = true;
+    else if (musicMedia) musicMedia.pause();
+    else if (audioCtx) audioCtx.suspend().catch(() => {});
   }
+  function toggleMusic() {
+    if (musicState === 'loading' || musicState === 'playing') stopMusic();
+    else startMusic();
+  }
+  setMusicState('off');
 
   function getScrollTop() {
     return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
@@ -228,6 +249,7 @@
 
   function updateAutoScrollBtn() {
     const lbl = document.getElementById('autoScrollLabel');
+    document.getElementById('autoScrollToggleBtn')?.setAttribute('aria-pressed', String(autoScrollOn));
     if (lbl) lbl.textContent = autoScrollOn ? 'အလိုအလျောက် ရွှေ့ဖတ်မှု ရပ်ရန်' : 'အလိုအလျောက် ရွှေ့ဖတ်ရန်';
   }
   function startAutoScroll() {
@@ -275,13 +297,29 @@
     const vid = document.getElementById('heroVideo');
     const fallbackImg = document.getElementById('heroFallbackImg');
     if (!vid || !fallbackImg) return;
-    vid.classList.remove('hidden');
-    fallbackImg.classList.add('hidden');
+    vid.classList.remove('hidden', 'opacity-0');
+    fallbackImg.classList.add('invisible');
   }
   function initHeroVideo() {
     const vid = document.getElementById('heroVideo');
     const fallbackImg = document.getElementById('heroFallbackImg');
     if (!vid || !fallbackImg) return;
+    // Keep the inline video renderable on phones while the poster stays visible.
+    vid.classList.remove('hidden');
+    vid.classList.add('absolute', 'inset-0', 'opacity-0');
+    fallbackImg.classList.remove('hidden');
+    const playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'video-retry';
+    playButton.textContent = '▶ ဗီဒီယို ဖွင့်ရန်';
+    playButton.hidden = !reduceMotion.matches && !navigator.connection?.saveData;
+    vid.parentElement.append(playButton);
+    playButton.addEventListener('click', () => {
+      if (vid.error) vid.load();
+      vid.play().catch(() => showToast('ဗီဒီယို ရယူ၍မရသေးပါ။ လိုင်းပြန်ကောင်းချိန်တွင် ထပ်နှိပ်ပါ။'));
+    });
+    vid.addEventListener('playing', () => { playButton.hidden = true; });
+    vid.addEventListener('error', () => { playButton.hidden = false; });
     vid.autoplay = false;
     vid.preload = 'none';
     const onReady = () => {
@@ -291,8 +329,8 @@
     vid.addEventListener('canplay', onReady);
     vid.addEventListener('playing', revealHeroVideo);
     vid.addEventListener('error', () => {
-      vid.classList.add('hidden');
-      fallbackImg.classList.remove('hidden');
+      vid.classList.add('opacity-0');
+      fallbackImg.classList.remove('invisible');
     });
     if (vid.readyState >= 2) onReady();
   }
@@ -305,13 +343,19 @@
     const bar = document.getElementById('floatingControls');
     const vid = document.getElementById('heroVideo');
 
+    if (overlay.classList.contains('opened')) return;
     content.classList.remove('hidden');
     setScrollTopInstant(0);
 
     if (vid && !reduceMotion.matches && !navigator.connection?.saveData) {
       vid.muted = true;
-      vid.play().catch(() => {});
+      vid.play().catch(() => {
+        const retry = vid.parentElement.querySelector('.video-retry');
+        if (retry) retry.hidden = false;
+      });
     }
+    if (trackUrl && !videoSound) startMusic();
+    if (!reduceMotion.matches && /^w\d/i.test(cfg.code || cfg.id || '')) startAutoScroll();
     if (!reduceMotion.matches) {
       sealBtn?.classList.add('heart-flying');
       spawnSealHeartBurst();
@@ -366,14 +410,18 @@
   const sealOpenEl = document.getElementById('openSealBtn');
   if (sealOpenEl) sealOpenEl.addEventListener('click', openEnvelope);
   document.getElementById('openEnvelopeTextBtn').addEventListener('click', openEnvelope);
-  document.getElementById('musicToggleBtn').addEventListener('click', () => musicOn ? stopMusic() : startMusic());
+  musicButton?.addEventListener('click', toggleMusic);
+  soundPill?.addEventListener('click', toggleMusic);
   document.getElementById('autoScrollToggleBtn').addEventListener('click', () => autoScrollOn ? stopAutoScroll() : startAutoScroll());
 
   const pauseOnUserScroll = (e) => {
     if (!autoScrollOn) return;
-    if (e.target && e.target.closest && e.target.closest('#floatingControls')) return;
+    if (e.target && e.target.closest && e.target.closest('#autoScrollToggleBtn')) return;
     stopAutoScroll();
   };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopAutoScroll(); stopMusic(); }
+  });
   ['wheel', 'touchstart', 'pointerdown'].forEach(ev => window.addEventListener(ev, pauseOnUserScroll, { passive: true }));
 
   document.querySelectorAll('header nav a[href^="#"]').forEach(link => {
@@ -381,6 +429,10 @@
   });
 
   document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && !document.getElementById('lightboxModal')?.classList.contains('hidden')) {
+      event.preventDefault();
+      document.getElementById('closeLightboxBtn')?.focus();
+    }
     if (event.key === 'Escape') document.getElementById('closeLightboxBtn')?.click();
   });
 
@@ -390,16 +442,55 @@
   const saveCalBtn = document.getElementById('saveCalendarBtn');
   saveCalBtn?.addEventListener('click', downloadCalendar);
 
+  // A failed thumbnail can use its full-size local original on a second request.
+  const retryImage = img => {
+    if (img.dataset.retried || !navigator.onLine) return;
+    const original = img.closest('.gallery-thumb')?.dataset.src || img.getAttribute('src');
+    if (!original) return;
+    img.dataset.retried = 'true';
+    img.closest('picture')?.querySelector('source')?.remove();
+    img.src = original;
+  };
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement) retryImage(event.target);
+  }, true);
+  const retryMissing = () => document.querySelectorAll('img[src]').forEach(img => {
+    if (img.complete && !img.naturalWidth && img.getAttribute('src')) retryImage(img);
+  });
+  retryMissing();
+  window.addEventListener('online', () => {
+    document.querySelectorAll('img[data-retried]').forEach(img => { delete img.dataset.retried; });
+    retryMissing();
+  });
+
+  let lastThumbnail;
   document.querySelectorAll('.gallery-thumb').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.getElementById('lightboxImg').src = btn.dataset.src;
+      stopAutoScroll();
+      lastThumbnail = btn;
+      const photo = document.getElementById('lightboxImg');
+      const thumb = btn.querySelector('img');
+      photo.alt = thumb?.alt || 'အမှတ်တရ ဓာတ်ပုံ';
+      photo.src = thumb?.currentSrc || btn.dataset.src;
+      if (thumb?.currentSrc !== new URL(btn.dataset.src, document.baseURI).href) {
+        const large = new Image();
+        large.onload = () => { if (lastThumbnail === btn) photo.src = large.src; };
+        large.src = btn.dataset.src;
+      }
       const lb = document.getElementById('lightboxModal');
       lb.classList.remove('hidden'); lb.classList.add('flex');
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-label', 'အမှတ်တရ ဓာတ်ပုံ');
+      lb.setAttribute('aria-modal', 'true');
+      document.getElementById('closeLightboxBtn').focus({preventScroll:true});
     });
   });
   document.getElementById('closeLightboxBtn').addEventListener('click', () => {
     const lb = document.getElementById('lightboxModal');
+    if (lb.classList.contains('hidden')) return;
     lb.classList.add('hidden'); lb.classList.remove('flex');
+    lastThumbnail?.focus({preventScroll:true});
+    lastThumbnail = null;
   });
 
   const rsvpForm = document.getElementById('rsvpForm');

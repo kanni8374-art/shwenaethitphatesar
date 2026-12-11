@@ -1,6 +1,6 @@
 {
   "studio": "ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "themes": [
     {
       "key": "w01",
@@ -18,7 +18,16 @@
       "hero": "assets/img/hero/w01_royal_gold_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w01_royal_gold_og.jpg"
+      "og": "assets/img/og/w01_royal_gold_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w01_royal_gold_gal1.webp",
+        "assets/img/gallery/w01_royal_gold_gal2.webp",
+        "assets/img/hero/w01_royal_gold_hero.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w01_royal_gold_video.mp4"
     },
     {
       "key": "w02",
@@ -36,7 +45,16 @@
       "hero": "assets/img/hero/w02_emerald_twilight_hero.webp",
       "gal1": "assets/img/gallery/w02_emerald_twilight_gal1.webp",
       "gal2": "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-      "og": "assets/img/og/w02_emerald_twilight_og.jpg"
+      "og": "assets/img/og/w02_emerald_twilight_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+        "assets/img/hero/w02_emerald_twilight_hero.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w02_emerald_twilight_video.mp4"
     },
     {
       "key": "w03",
@@ -54,7 +72,16 @@
       "hero": "assets/img/hero/w03_midnight_silver_hero.webp",
       "gal1": "assets/img/gallery/w03_midnight_silver_gal1.webp",
       "gal2": "assets/img/gallery/w03_midnight_silver_gal2.webp",
-      "og": "assets/img/og/w03_midnight_silver_og.jpg"
+      "og": "assets/img/og/w03_midnight_silver_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w03_midnight_silver_gal1.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp",
+        "assets/img/hero/w03_midnight_silver_hero.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w03_midnight_silver_video.mp4"
     },
     {
       "key": "w04",
@@ -72,7 +99,16 @@
       "hero": "assets/img/hero/w04_classic_ivory_hero.webp",
       "gal1": "assets/img/gallery/w04_classic_ivory_gal1.webp",
       "gal2": "assets/img/gallery/w04_classic_ivory_gal2.webp",
-      "og": "assets/img/og/w04_classic_ivory_og.jpg"
+      "og": "assets/img/og/w04_classic_ivory_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w04_classic_ivory_gal1.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/hero/w04_classic_ivory_hero.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w04_classic_ivory_video.mp4"
     },
     {
       "key": "w05",
@@ -90,7 +126,16 @@
       "hero": "assets/img/hero/w05_crimson_lacquer_hero.webp",
       "gal1": "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
       "gal2": "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-      "og": "assets/img/og/w05_crimson_lacquer_og.jpg"
+      "og": "assets/img/og/w05_crimson_lacquer_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/hero/w05_crimson_lacquer_hero.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w06_bagan_sunset_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w05_crimson_lacquer_video.mp4"
     },
     {
       "key": "w06",
@@ -108,7 +153,16 @@
       "hero": "assets/img/hero/w06_bagan_sunset_hero.webp",
       "gal1": "assets/img/gallery/w06_bagan_sunset_gal1.webp",
       "gal2": "assets/img/gallery/w06_bagan_sunset_gal2.webp",
-      "og": "assets/img/og/w06_bagan_sunset_og.jpg"
+      "og": "assets/img/og/w06_bagan_sunset_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w06_bagan_sunset_gal1.webp",
+        "assets/img/gallery/w06_bagan_sunset_gal2.webp",
+        "assets/img/hero/w06_bagan_sunset_hero.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w06_bagan_sunset_video.mp4"
     },
     {
       "key": "w07",
@@ -126,7 +180,16 @@
       "hero": "assets/img/hero/w07_dusty_rose_hero.webp",
       "gal1": "assets/img/gallery/w07_dusty_rose_gal1.webp",
       "gal2": "assets/img/gallery/w07_dusty_rose_gal2.webp",
-      "og": "assets/img/og/w07_dusty_rose_og.jpg"
+      "og": "assets/img/og/w07_dusty_rose_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w07_dusty_rose_gal1.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/hero/w07_dusty_rose_hero.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w07_dusty_rose_video.mp4"
     },
     {
       "key": "w08",
@@ -144,7 +207,16 @@
       "hero": "assets/img/hero/w08_pastel_lavender_hero.webp",
       "gal1": "assets/img/gallery/w08_pastel_lavender_gal1.webp",
       "gal2": "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-      "og": "assets/img/og/w08_pastel_lavender_og.jpg"
+      "og": "assets/img/og/w08_pastel_lavender_og.jpg",
+      "gallery": [
+        "assets/img/gallery/w08_pastel_lavender_gal1.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/hero/w08_pastel_lavender_hero.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w08_pastel_lavender_video.mp4"
     },
     {
       "key": "a02",
@@ -288,7 +360,16 @@
       "hero": "assets/img/hero/w09_blush_peony_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w09_blush_peony_og.jpg"
+      "og": "assets/img/og/w09_blush_peony_og.jpg",
+      "gallery": [
+        "assets/img/hero/w09_blush_peony_hero.webp",
+        "assets/img/gallery/w07_dusty_rose_gal1.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w09_blush_peony_video.mp4"
     },
     {
       "key": "w10",
@@ -306,7 +387,16 @@
       "hero": "assets/img/hero/w10_sakura_blossom_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w10_sakura_blossom_og.jpg"
+      "og": "assets/img/og/w10_sakura_blossom_og.jpg",
+      "gallery": [
+        "assets/img/hero/w10_sakura_blossom_hero.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal1.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w10_sakura_blossom_video.mp4"
     },
     {
       "key": "w11",
@@ -324,7 +414,16 @@
       "hero": "assets/img/hero/w11_emerald_gold_floral_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w11_emerald_gold_floral_og.jpg"
+      "og": "assets/img/og/w11_emerald_gold_floral_og.jpg",
+      "gallery": [
+        "assets/img/hero/w11_emerald_gold_floral_hero.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w11_emerald_gold_floral_video.mp4"
     },
     {
       "key": "w12",
@@ -342,7 +441,16 @@
       "hero": "assets/img/hero/w12_crimson_lace_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w12_crimson_lace_og.jpg"
+      "og": "assets/img/og/w12_crimson_lace_og.jpg",
+      "gallery": [
+        "assets/img/hero/w12_crimson_lace_hero.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w12_crimson_lace_video.mp4"
     },
     {
       "key": "w13",
@@ -360,7 +468,16 @@
       "hero": "assets/img/hero/w13_sage_chibi_couple_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w13_sage_chibi_couple_og.jpg"
+      "og": "assets/img/og/w13_sage_chibi_couple_og.jpg",
+      "gallery": [
+        "assets/img/hero/w13_sage_chibi_couple_hero.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w13_sage_chibi_couple_video.mp4"
     },
     {
       "key": "w14",
@@ -378,7 +495,16 @@
       "hero": "assets/img/hero/w14_pink_rose_daisy_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w14_pink_rose_daisy_og.jpg"
+      "og": "assets/img/og/w14_pink_rose_daisy_og.jpg",
+      "gallery": [
+        "assets/img/hero/w14_pink_rose_daisy_hero.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w14_pink_rose_daisy_video.mp4"
     },
     {
       "key": "w15",
@@ -396,7 +522,16 @@
       "hero": "assets/img/hero/w15_royal_velvet_hero.webp",
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w15_royal_velvet_og.jpg"
+      "og": "assets/img/og/w15_royal_velvet_og.jpg",
+      "gallery": [
+        "assets/img/hero/w15_royal_velvet_hero.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
+        "assets/img/gallery/w06_bagan_sunset_gal2.webp"
+      ],
+      "video": "assets/videos/mobile/w15_royal_velvet_video.mp4"
     },
     {
       "key": "g01",

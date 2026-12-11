@@ -6,14 +6,14 @@
   <title>မင်္ဂလာဆောင် ဖိတ်စာ နမူနာ (၁၅) မျိုး · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
   <meta name="description" content="ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို၏ Signature မင်္ဂလာဆောင် ဒစ်ဂျစ်တယ်ဖိတ်ကြားလွှာ ဒီဇိုင်း (၈) မျိုးကို စိတ်ကြိုက်ရွေးချယ် စမ်းဖွင့်ကြည့်ရှုနိုင်ပါသည်။" />
   <meta property="og:title" content="မင်္ဂလာဆောင် ဖိတ်စာ နမူနာ (၁၅) မျိုး · ရွှေနေ့သစ်" />
-  <meta property="og:image" content="assets/img/og/w01_royal_gold_og.jpg" />
+  <meta property="og:image" content="https://kanni8374-art.github.io/shwenaethitphatesar/assets/img/og/w01_royal_gold_og.jpg" />
   <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=16" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <script defer src="assets/js/icons.js"></script>
+  <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
     body.studio-navy { background-color: #0B162C; color: #F6F0E4; }
     .bokeh-banner {
@@ -29,7 +29,7 @@
   <header class="sticky top-0 z-50 backdrop-blur-md bg-[#081122]/88 border-b border-[#E5B85B]/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ် လိုဂို"
+        <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ် လိုဂို"
              class="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(246,211,121,0.5)] group-hover:scale-105 transition-transform" />
         <div class="leading-tight">
           <span class="block font-mm-serif text-[16px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
@@ -87,7 +87,7 @@
   <footer class="border-t border-[#E5B85B]/20 bg-[#071021] py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#B8C6DF]">
       <div class="flex items-center gap-2.5">
-        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ်" class="w-9 h-9 object-contain" />
+        <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-9 h-9 object-contain" />
         <div><span class="font-mm-serif font-bold text-[#F8DFA0]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</span> · Shwe Nae Thit Digital Stationery</div>
       </div>
       <a href="photo-wall.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0]">📸 Live Photo Wall စမ်းမယ် →</a>
@@ -154,14 +154,14 @@
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-[#E5B85B]/20">
             <a href="${d.file}" class="flex-1 py-2 px-3 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] hover:brightness-110 text-[#1B1105] text-xs font-bold text-center transition-all">ဖိတ်စာ ဖွင့်ကြည့်မယ် →</a>
-            <button type="button" data-order-design="${d.title}" class="py-2 px-4 rounded-full bg-[#0B162C] hover:bg-[#192F59] text-[#F8DFA0] border border-[#E5B85B]/45 text-xs font-bold transition-colors">မှာမယ်</button>
+            <button type="button" data-order-design="${d.code.split('_')[0]}" class="py-2 px-4 rounded-full bg-[#0B162C] hover:bg-[#192F59] text-[#F8DFA0] border border-[#E5B85B]/45 text-xs font-bold transition-colors">မှာမယ်</button>
           </div>
         </div>
       </article>
     `).join('');
     grid.querySelectorAll('[data-order-design]').forEach(b => b.addEventListener('click', () => { window.location.href = 'order.html?theme=' + encodeURIComponent(b.dataset.orderDesign); }));
 
-    document.getElementById('topOrderBtn').addEventListener('click', () => openOrder('မင်္ဂလာဆောင် ဖိတ်စာ (Premium Package)'));
+    document.getElementById('topOrderBtn').addEventListener('click', () => { window.location.href = 'order.html'; });
     document.getElementById('closeOrderBtn').addEventListener('click', () => { document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex'); });
     document.getElementById('copyOrderBtn').addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById('orderMsgBox').value).then(() => showToast('✓ Copy ကူးပြီးပါပြီ'));

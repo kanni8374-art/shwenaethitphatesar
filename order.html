@@ -8,9 +8,9 @@
   <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+Myanmar:wght@500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=17" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+Myanmar:wght@500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
     body.studio-navy {
       background: radial-gradient(circle at 50% 0%, rgba(235, 186, 84, 0.16), transparent 45%), #0B162C;
@@ -35,7 +35,7 @@
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081122]/90 border-b border-[#E5B85B]/25">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
-        <img src="assets/img/brand/shwenaethit_logo.png" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
+        <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
         <div class="leading-tight">
           <span class="block font-mm-serif text-[15px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
           <span class="block font-en-serif text-[10px] tracking-[0.2em] uppercase text-[#D6AE5A] font-semibold">Order &amp; Booking</span>
@@ -316,7 +316,7 @@
     async function loadThemes() {
       const sel = document.getElementById('themeSelect');
       try {
-        const res = await fetch('themes.json?t=' + Date.now());
+        const res = await fetch('themes.json');
         const data = await res.json();
         if (data && Array.isArray(data.themes) && data.themes.length) {
           sel.innerHTML = data.themes.map(t => `<option value="${t.label}">${t.label}</option>`).join('');

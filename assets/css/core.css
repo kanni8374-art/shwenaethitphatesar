@@ -414,3 +414,23 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.video-retry {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #dfc07d;
+  border-radius: 2rem;
+  color: white;
+  background: rgb(23 16 14 / 85%);
+  font-size: 0.75rem;
+}
+.video-retry[hidden] { display: none; }
+#floatingControls { bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 31; }
+#floatingControls button { min-height: 44px; }
+#invContent { padding-bottom: 4.25rem; }
+@media (max-height: 500px) {
+  #invContent > header.sticky { min-height: 0; height: 38vh; }
+}
