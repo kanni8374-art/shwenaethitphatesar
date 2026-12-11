@@ -6,328 +6,1776 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>မောင်သုတအောင် နှင့် မမြတ်နိုးခင် · စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ</title>
   <meta property="og:title" content="မောင်သုတအောင် နှင့် မမြတ်နိုးခင် · စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ" />
-  <meta property="og:description" content="၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ · ဖိတ်စာနမူနာ" />
+  <meta property="og:description" content="၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို" />
   <meta property="og:image" content="https://kanni8374-art.github.io/shwenaethitphatesar/assets/img/og/e01_engagement_og.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/css/utilities.css" />
-  <script defer src="assets/js/icons.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=20" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --inv-bg: #522C2C;
-      --inv-bg-ink: #FCEAE6;
-      --inv-card: #FDF3F0;
-      --inv-card-2: #F5DDD8;
-      --inv-primary: #753B3D;
-      --inv-accent: #C79268;
-      --inv-accent-soft: #E5C1A5;
-      --inv-ink: #2B1B1B;
-      --inv-muted: #705354;
-      --inv-env-from: #753B3D;
-      --inv-env-to: #522C2C;
+      --pearl: #FDF8F6;
+      --champagne: #F6EAE3;
+      --card: #FFFCFB;
+      --rose-deep: #6E333B;
+      --rose: #9E5660;
+      --blush: #EABEC3;
+      --rosegold: #C8936E;
+      --rosegold-soft: #E9CBB4;
+      --ink: #2C1B1E;
+      --muted: #785B60;
+      --hairline: rgba(200, 147, 110, 0.30);
     }
-    body { background-color: var(--inv-bg); color: var(--inv-ink); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Padauk', sans-serif;
+      background: radial-gradient(circle at top, #3C1C22 0%, #1E0D11 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mm-serif { font-family: 'Noto Serif Myanmar', serif; }
+    .font-en-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ======================================================
+       1. DIAMOND RING SEAL OPENING VEIL
+       ====================================================== */
+    #ringVeil {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1B0C10;
+      overflow: hidden;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ringVeil.veil-open {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .veil-bg-blur {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(22px) brightness(0.42);
+      transform: scale(1.08);
+    }
+    .veil-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: #FFF9F7;
+      overflow: hidden;
+      background: #1F0D11;
+    }
+    @media (min-width: 640px) {
+      .veil-card {
+        height: 92vh;
+        max-height: 810px;
+        border-radius: 30px;
+        border: 1px solid rgba(233, 203, 180, 0.48);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+      }
+    }
+    .veil-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      animation: kenBurnsSoft 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurnsSoft {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.09) translate3d(0, -1.5%, 0); }
+    }
+    .veil-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 16, 22, 0.58) 0%,
+        rgba(42, 16, 22, 0.06) 24%,
+        rgba(42, 16, 22, 0.08) 52%,
+        rgba(42, 16, 22, 0.84) 76%,
+        rgba(24, 9, 13, 0.97) 100%
+      );
+    }
+    .veil-frame {
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(233, 203, 180, 0.50);
+      pointer-events: none;
+    }
+    .veil-frame::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 17px;
+      border: 1px solid rgba(234, 190, 195, 0.30);
+    }
+
+    .veil-top {
+      position: relative;
+      z-index: 2;
+      padding: 24px 20px 0;
+    }
+    .veil-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: var(--rosegold-soft);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .veil-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFF8F5;
+      margin-top: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .veil-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Animated Diamond Ring Seal */
+    .ring-seal-btn {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      border: 2px solid var(--rosegold-soft);
+      background: radial-gradient(circle at 35% 30%, #8E4651, #4D1E26 82%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(233, 203, 180, 0.65), 0 10px 28px rgba(0, 0, 0, 0.55);
+      animation: ringPulse 2.4s ease-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .ring-seal-btn:hover { transform: scale(1.07); }
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(233, 203, 180, 0.68), 0 10px 28px rgba(0, 0, 0, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(233, 203, 180, 0), 0 10px 28px rgba(0, 0, 0, 0.55); }
+      100% { box-shadow: 0 0 0 0 rgba(233, 203, 180, 0), 0 10px 28px rgba(0, 0, 0, 0.55); }
+    }
+    .ring-seal-btn svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 2px 6px rgba(255, 240, 230, 0.45));
+    }
+    .ring-seal-btn span {
+      font-size: 8.5px;
+      color: #FCE9DF;
+      margin-top: 1px;
+    }
+
+    .veil-couple {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .veil-date {
+      font-size: 12px;
+      color: #F6E2DA;
+    }
+    .veil-guest-box {
+      width: 100%;
+      max-width: 310px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(34, 12, 17, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(233, 203, 180, 0.45);
+    }
+    .veil-guest-label {
+      font-size: 11px;
+      color: var(--blush);
+    }
+    .veil-guest-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFDFB;
+      margin-top: 2px;
+    }
+    .veil-open-cta {
+      width: 100%;
+      max-width: 310px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #D59F78 0%, #F3D9C4 50%, #C8936E 100%);
+      color: #2C1518;
+      font-family: 'Padauk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(200, 147, 110, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .veil-open-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* ======================================================
+       2. AMBIENT CHAMPAGNE SHIMMER & ROSE PETALS
+       ====================================================== */
+    #shimmerLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    #shimmerLayer.active { opacity: 1; }
+
+    .rose-petal {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      opacity: 0;
+      animation-name: roseFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes roseFall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.80; }
+      50% { transform: translate3d(30px, 50vh, 0) rotate(175deg); opacity: 0.72; }
+      88% { opacity: 0.78; }
+      100% { transform: translate3d(-20px, 106vh, 0) rotate(350deg); opacity: 0; }
+    }
+
+    .champagne-spark {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 246, 232, 0.96) 0%, rgba(233, 203, 180, 0.55) 55%, rgba(200, 147, 110, 0) 100%);
+      pointer-events: none;
+      opacity: 0;
+      animation-name: sparkFloat;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    @keyframes sparkFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.90; }
+      80% { opacity: 0.65; }
+      100% { transform: translate3d(-14px, -104vh, 0) scale(1.25); opacity: 0; }
+    }
+
+    /* Discreet Sound Toggle */
+    #soundPill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 203, 180, 0.65);
+      background: rgba(110, 51, 59, 0.80);
+      backdrop-filter: blur(8px);
+      color: #FFF7F4;
+      font-size: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    #soundPill.show { display: flex; }
+    #soundPill:active { transform: scale(0.92); }
+    #soundPill.playing {
+      animation: soundGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes soundGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(233, 203, 180, 0.5), 0 4px 16px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(233, 203, 180, 0), 0 4px 16px rgba(0, 0, 0, 0.35); }
+    }
+
+    /* ======================================================
+       3. MAIN INVITATION SHELL
+       ====================================================== */
+    #invMain {
+      display: none;
+      max-width: 450px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--pearl);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    #invMain.visible { display: block; }
+
+    /* Sticky Evening Video Showcase Header */
+    .video-stage {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 37vh;
+      min-height: 255px;
+      max-height: 350px;
+      width: 100%;
+      overflow: hidden;
+      background: #1F0D11;
+      border-bottom: 2px solid var(--rosegold-soft);
+      box-shadow: 0 10px 28px rgba(44, 27, 30, 0.28);
+    }
+    .video-stage video,
+    .video-stage .fallback-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-stage .fallback-img {
+      animation: kenBurnsSoft 16s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+    .video-stage video {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .video-stage video.ready { opacity: 1; }
+
+    .video-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 16, 22, 0.36) 0%,
+        rgba(42, 16, 22, 0.08) 38%,
+        rgba(42, 16, 22, 0.78) 78%,
+        rgba(28, 10, 14, 0.96) 100%
+      );
+    }
+    .video-overlay-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      padding: 14px 16px 12px;
+      text-align: center;
+      color: #FFF9F7;
+    }
+    .stage-badge {
+      display: inline-block;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: rgba(200, 147, 110, 0.26);
+      border: 1px solid rgba(233, 203, 180, 0.58);
+      color: #FCE9DF;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stage-couple {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .stage-date {
+      font-size: 11px;
+      color: #F6E2DA;
+      margin-top: 2px;
+    }
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFF9F7;
+      background: rgba(28, 10, 14, 0.55);
+      border: 1px solid rgba(233, 203, 180, 0.42);
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease;
+    }
+    .quick-nav a:hover { background: var(--rose-deep); }
+
+    /* Content Sheet */
+    .sheet {
+      position: relative;
+      z-index: 10;
+      padding: 24px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(234, 190, 195, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 32%, rgba(200, 147, 110, 0.14), transparent 40%),
+        var(--pearl);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Luxury Editorial Cards */
+    .lux-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 8px 28px rgba(110, 51, 59, 0.07);
+      overflow: hidden;
+      scroll-margin-top: 39vh;
+    }
+    .lux-card::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 147, 110, 0.18);
+      pointer-events: none;
+    }
+    .card-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--rosegold);
+      text-align: center;
+      font-weight: 600;
+    }
+    .card-heading {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .lux-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+      color: var(--rosegold);
+    }
+    .lux-divider::before,
+    .lux-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--rosegold), transparent);
+    }
+
+    /* Medallion Intro */
+    .medallion-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .medallion-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      padding: 5px;
+      background: conic-gradient(from 0deg, var(--rosegold), var(--blush), var(--rosegold-soft), var(--rosegold));
+      box-shadow: 0 10px 26px rgba(110, 51, 59, 0.22);
+    }
+    .medallion-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 999px;
+      border: 3px solid var(--pearl);
+    }
+    .quote-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* Invitation Prose */
+    .invite-prose {
+      font-size: 13.5px;
+      line-height: 2;
+      color: var(--ink);
+      text-align: center;
+    }
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .parent-box {
+      background: var(--pearl);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .parent-tag {
+      font-size: 10.5px;
+      color: var(--rose);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .parent-names {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      line-height: 1.65;
+    }
+    .couple-highlight {
+      margin: 14px 0;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(234, 190, 195, 0.22), rgba(233, 203, 180, 0.22));
+      border: 1px solid rgba(200, 147, 110, 0.35);
+      text-align: center;
+    }
+    .couple-highlight h3 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.6;
+    }
+    .couple-highlight p {
+      font-size: 11.5px;
+      color: var(--rose);
+      margin-top: 2px;
+    }
+
+    /* Our Love Story Cards */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .story-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--pearl);
+      border: 1px solid var(--hairline);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+    .story-year {
+      flex-shrink: 0;
+      min-width: 54px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #FFF9F7;
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .story-content h4 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+    .story-content p {
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 3px;
+    }
+
+    /* 3-Step Evening Program Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 8px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rosegold), var(--blush), var(--rosegold));
+    }
+    .t-item {
+      position: relative;
+      background: var(--pearl);
+      border: 1px solid var(--hairline);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+    .t-dot {
+      position: absolute;
+      left: -25px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--rosegold);
+      border: 3px solid var(--card);
+      box-shadow: 0 0 0 2px rgba(200, 147, 110, 0.35);
+    }
+    .t-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+      background: rgba(234, 190, 195, 0.28);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .t-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.5;
+    }
+    .t-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-top: 3px;
+    }
+
+    /* Dress Code Swatches */
+    .dress-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--pearl);
+      border: 1px dashed var(--hairline);
+      text-align: center;
+    }
+    .dress-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(44, 27, 30, 0.16);
+    }
+    .swatch span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Venue & Countdown */
+    .venue-strip {
+      margin-top: 16px;
+      padding: 15px 14px;
+      border-radius: 16px;
+      background: var(--champagne);
+      border: 1px solid var(--hairline);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .venue-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+    .venue-text {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      line-height: 1.65;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cd-box {
+      background: linear-gradient(180deg, #FFFCFB, #F6EAE3);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+    .cd-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-outline, .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .btn-outline {
+      background: var(--pearl);
+      border: 1px solid var(--rosegold);
+      color: var(--rose-deep);
+    }
+    .btn-solid {
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      border: 1px solid var(--rosegold);
+      color: #FFF9F7;
+    }
+    .btn-outline:active, .btn-solid:active { transform: scale(0.97); }
+
+    /* Bento Photo Gallery */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .bento-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #2C1B1E;
+      cursor: pointer;
+      padding: 0;
+      display: block;
+      width: 100%;
+    }
+    .bento-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+    .bento-item.square {
+      aspect-ratio: 4 / 4.2;
+    }
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .bento-item:hover img { transform: scale(1.06); }
+    .bento-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(180deg, transparent, rgba(30, 12, 16, 0.85));
+      color: #FFF8F5;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Congrats Interactive Banner */
+    .congrats-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6E333B, #9E5660);
+      color: #FFF9F7;
+      margin-bottom: 16px;
+    }
+    .congrats-banner-text strong {
+      display: block;
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13.5px;
+    }
+    .congrats-banner-text span {
+      font-size: 11px;
+      color: #FADCE0;
+    }
+    .congrats-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rosegold-soft);
+      background: linear-gradient(135deg, #F3D9C4, #D59F78);
+      color: #2C1518;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .congrats-btn:active { transform: scale(0.94); }
+
+    /* Form */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--pearl);
+      color: var(--ink);
+      font-family: 'Padauk', sans-serif;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .rsvp-form input:focus,
+    .rsvp-form select:focus,
+    .rsvp-form textarea:focus {
+      border-color: var(--rosegold);
+      box-shadow: 0 0 0 3px rgba(200, 147, 110, 0.18);
+    }
+    .form-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #FFF9F7;
+      font-family: 'Padauk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(110, 51, 59, 0.26);
+    }
+
+    .wishes-list {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wish-item {
+      background: var(--pearl);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .wish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .wish-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+    .wish-pill {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(234, 190, 195, 0.30);
+      color: var(--rose-deep);
+      font-weight: 700;
+    }
+    .wish-body {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .studio-footer {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+    .studio-footer a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(24, 9, 13, 0.90);
+      backdrop-filter: blur(8px);
+    }
+    #lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(233, 203, 180, 0.48);
+    }
+    .lightbox-caption {
+      color: #FCE9DF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lightbox-close {
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #2C1518;
+      color: #FFF6F2;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--rosegold-soft);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-  <!-- Ambient Theme Particles -->
-  <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
+  <!-- Ambient Champagne Shimmer & Rose Petals -->
+  <div id="shimmerLayer" aria-hidden="true"></div>
 
-  <!-- Envelope Cover Overlay (Full-Bleed Editorial Couple Photo + Heart Wax Seal) -->
-  <section id="invEnvelopeOverlay" class="envelope-overlay fixed inset-0 z-40 flex items-center justify-center sm:p-4 bg-[#120608] overflow-hidden">
-    <!-- Soft blurred ambient backdrop on desktop/laptop screens -->
-    <img src="assets/img/hero/e01_engagement_hero.webp" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" />
-    <!-- Centered Portrait Invitation Card: Full-screen on mobile, refined 420px card on desktop so faces are NEVER cropped or covered! -->
-    <div class="relative w-full h-full sm:max-w-[420px] sm:h-[94vh] sm:max-h-[800px] sm:rounded-[28px] flex flex-col justify-between p-4 sm:p-5 text-center text-[#FFF9EE] overflow-hidden bg-black shadow-2xl sm:border sm:border-[#DFC07D]/40">
-      <img src="assets/img/hero/e01_engagement_hero.webp" alt="စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ" class="absolute inset-0 w-full h-full object-cover object-[50%_18%] animate-kenburns" />
-      <!-- Tight bottom-only gradient scrim: keeps faces 100% bright and unobstructed in upper 62% -->
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.42) 0%, rgba(16,4,7,0.0) 18%, rgba(16,4,7,0.0) 54%, rgba(16,4,7,0.78) 75%, rgba(12,3,6,0.96) 100%);"></div>
-      <div class="absolute inset-3 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
+  <!-- Discreet Top-Right Sound Toggle -->
+  <button id="soundPill" type="button" aria-label="တီးလုံးသံ အဖွင့်အပိတ်" title="တီးလုံးသံ အဖွင့်အပိတ်">♫</button>
 
-      <!-- Top Kicker -->
-      <div class="relative z-10 pt-1 space-y-0.5 pointer-events-none">
-        <div class="flex items-center justify-center gap-1.5 text-[9px] opacity-90" style="color:#EEDBFF; text-shadow: 0 1px 4px #3F2952;">
-          <span>✦</span><span class="w-7 h-[1px]" style="background: linear-gradient(90deg, transparent, #EEDBFF, transparent);"></span><span>❦</span><span class="w-7 h-[1px]" style="background: linear-gradient(90deg, transparent, #EEDBFF, transparent);"></span><span>✦</span>
-        </div>
-        <p class="font-mm-serif font-bold text-[19px] sm:text-[21px] leading-[1.25]"
-           style="color:#EEDBFF; -webkit-text-stroke: 0.7px #3F2952; text-shadow: -1.5px -1.5px 0 #3F2952, 1.5px -1.5px 0 #3F2952, -1.5px 1.5px 0 #3F2952, 1.5px 1.5px 0 #3F2952, 0 3px 10px rgba(0,0,0,0.85);">
-          နမူနာဖိတ်စာ
-        </p>
-        <p class="font-mm-serif font-bold text-[11.5px] sm:text-[12.5px] leading-[1.35]"
-           style="color:#F9F2FF; text-shadow: -1px -1px 0 #3F2952, 1px -1px 0 #3F2952, -1px 1px 0 #3F2952, 1px 1px 0 #3F2952, 0 2px 8px rgba(0,0,0,0.85);">
-          စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ
-        </p>
+  <!-- 1. DIAMOND RING SEAL OPENING VEIL -->
+  <section id="ringVeil" aria-label="ဖိတ်စာအဖုံး">
+    <img src="assets/img/hero/e01_engagement_hero.webp" alt="" aria-hidden="true" class="veil-bg-blur" />
+    <div class="veil-card">
+      <img src="assets/img/hero/e01_engagement_hero.webp" alt="စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ" class="veil-hero-img" />
+      <div class="veil-scrim"></div>
+      <div class="veil-frame"></div>
+
+      <div class="veil-top">
+        <p class="veil-kicker">✦ The Engagement Celebration ✦</p>
+        <p class="veil-title">စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ</p>
       </div>
 
-      <!-- Compact Lower Stage: Strictly anchored at bottom so faces remain completely clear -->
-      <div class="relative z-10 mt-auto pb-1 space-y-2 max-w-[300px] mx-auto w-full">
-      <div id="sealStage" class="relative inline-flex items-center justify-center">
-        <button id="openSealBtn" type="button" aria-label="ဖိတ်စာဖွင့်ရန်"
-                class="wax-seal-pulse relative mx-auto w-16 h-16 rounded-full flex flex-col items-center justify-center border-2 cursor-pointer transition-transform hover:scale-105"
-                style="border-color: var(--inv-accent-soft); background: radial-gradient(circle at 32% 28%, var(--inv-env-from), var(--inv-env-to));">
-          <svg viewBox="0 0 64 64" class="w-7 h-7 drop-shadow-md" aria-hidden="true">
-            <defs>
-              <linearGradient id="sealHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFF2C6" />
-                <stop offset="55%" stop-color="#DFC07D" />
-                <stop offset="100%" stop-color="#B68B35" />
-              </linearGradient>
-            </defs>
-            <path d="M32 54.5C30.8 54.5 29.6 54 28.7 53.2C14.8 41.3 8 32.8 8 22.8C8 14.5 14.4 8.5 22.3 8.5C26.9 8.5 30.2 10.9 32 13.8C33.8 10.9 37.1 8.5 41.7 8.5C49.6 8.5 56 14.5 56 22.8C56 32.8 49.2 41.3 35.3 53.2C34.4 54 33.2 54.5 32 54.5Z"
-                  fill="url(#sealHeartGrad)" stroke="#FFF8E2" stroke-width="1.5" />
-            <path d="M22.5 15.5C18.5 15.8 15.5 18.8 15 22.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      <div class="veil-bottom">
+        <button id="ringSealBtn" type="button" class="ring-seal-btn" aria-label="ဖိတ်စာ ဖွင့်ဖတ်ရန်">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="32,8 41,16 32,25 23,16" fill="#FFF7F4" stroke="#F3D9C4" stroke-width="1.4"/>
+            <path d="M23 16H41M32 8V25" stroke="#EABEC3" stroke-width="1" opacity="0.8"/>
+            <circle cx="32" cy="40" r="15" stroke="#F3D9C4" stroke-width="3.2"/>
+            <circle cx="32" cy="40" r="12" stroke="#FFF7F4" stroke-width="0.9" opacity="0.65"/>
+            <path d="M16 11L19 14M48 11L45 14M32 2V5" stroke="#FCE9DF" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span class="text-[7.5px] mt-0 tracking-wider text-[#F7E5BE]">နှိပ်၍ ဖွင့်ပါ</span>
+          <span>နှိပ်၍ ဖွင့်ပါ</span>
         </button>
-      </div>
 
-      <div class="space-y-1">
-        <h1 class="mm-name-crisp text-[19px] text-white leading-[1.55]">မောင်သုတအောင် နှင့် မမြတ်နိုးခင်</h1>
-        <p class="mm-crisp text-xs text-[#F5E8D2]">၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ</p>
-      </div>
+        <div>
+          <h1 class="veil-couple">မောင်သုတအောင် နှင့် မမြတ်နိုးခင်</h1>
+          <p class="veil-date">၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ</p>
+        </div>
 
-      <div class="mx-auto max-w-[300px] py-2 px-3.5 rounded-xl bg-[#160508]/75 backdrop-blur-md border border-[#E6C77E]/45">
-        <p class="text-[11px] text-[#EED08E]">ချစ်ခင်လေးစားရပါသော</p>
-        <p id="invEnvelopeGuest" class="mm-crisp text-[14.5px] font-normal text-white mt-0.5 leading-relaxed">ဧည့်သည်တော်နှင့် မိသားစုထံသို့</p>
-      </div>
+        <div class="veil-guest-box">
+          <p class="veil-guest-label">ချစ်ခင်လေးစားရပါသော</p>
+          <p id="veilGuestName" class="veil-guest-name">ဧည့်သည်တော်နှင့် မိသားစုထံသို့</p>
+        </div>
 
-      <button id="openEnvelopeTextBtn" type="button"
-              class="w-full max-w-[300px] mx-auto py-2.5 px-5 rounded-full bg-gradient-to-r from-[#C89E44] to-[#E6C884] text-[#261209] text-xs font-bold shadow-lg hover:brightness-105 transition-all">
-        ✦ ဖိတ်စာ ဖွင့်ဖတ်ရန်
-      </button>
-    </div>
+        <button id="openInviteBtn" type="button" class="veil-open-cta">💍 ဖိတ်စာ ဖွင့်ဖတ်ရန်</button>
+      </div>
     </div>
   </section>
 
-  <!-- Floating Controls Bar -->
-  <div id="floatingControls" class="hidden fixed bottom-4 right-4 z-30 flex items-center gap-2">
-    <button id="autoScrollToggleBtn" type="button"
-            class="px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/40 shadow-lg">
-      <span id="autoScrollLabel">အလိုအလျောက် ရွှေ့ဖတ်ရန်</span>
-    </button>
-    <button id="musicToggleBtn" type="button"
-            class="px-3.5 py-2 rounded-full bg-[#54101C]/90 backdrop-blur-md text-[#FFF9EE] text-[11px] font-bold border border-[#DFC07D]/45 shadow-lg">
-      ♫ <span id="musicLabel">တေးဂီတ ဖွင့်</span>
-    </button>
-  </div>
+  <!-- 2. MAIN INVITATION CONTENT -->
+  <main id="invMain">
+    <!-- Sticky Romantic Video Stage -->
+    <header class="video-stage">
+      <img id="stageFallbackImg" src="e01_eng_ring.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="စေ့စပ်မင်္ဂလာ မြင်ကွင်း" class="fallback-img" />
+      <video id="engVideo" autoplay loop muted playsinline preload="auto" poster="e01_eng_ring.webp">
+        <source src="e01_engagement_video.mp4" type="video/mp4" />
+      </video>
+      <div class="video-scrim"></div>
 
-  <!-- Main Invitation Content -->
-  <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
-    <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
-    <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <img id="heroFallbackImg" src="assets/img/hero/e01_engagement_hero.webp" alt="စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
-
-      <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
-      <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
-        <h1 class="mm-name-crisp text-[18px] sm:text-[19px] leading-[1.45] text-white">မောင်သုတအောင် နှင့် မမြတ်နိုးခင်</h1>
-        <p class="mm-crisp text-[11px] text-[#F4E6CE]">၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ</p>
-        <nav class="flex items-center justify-center gap-1.5 pt-1 flex-wrap">
-          <a href="#sec-invite" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">ဖိတ်ကြားလွှာ</a>
-          <a href="#sec-schedule" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">အစီအစဉ်</a>
-          <a href="#sec-gallery" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">ဓာတ်ပုံ</a>
-
-          <a href="#sec-rsvp" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE] hover:bg-[#54101C]">အကြောင်းပြန်ရန်</a>
+      <div class="video-overlay-content">
+        <span class="stage-badge">💍 စေ့စပ်မင်္ဂလာ ဧည့်ခံပွဲ</span>
+        <h1 class="stage-couple">မောင်သုတအောင် နှင့် မမြတ်နိုးခင်</h1>
+        <p class="stage-date">၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ</p>
+        <nav class="quick-nav">
+          <a href="#sec-invite">ဖိတ်ကြားလွှာ</a>
+          <a href="#sec-story">ချစ်ခရီး</a>
+          <a href="#sec-schedule">အစီအစဉ်</a>
+          <a href="#sec-gallery">ဓာတ်ပုံ</a>
+          <a href="#sec-rsvp">ဂုဏ်ပြုစာ</a>
         </nav>
       </div>
     </header>
 
-    <!-- SCROLLING INVITATION SHEET (Glides gently upward underneath the pinned video) -->
-    <div class="relative z-10 px-5 py-7 space-y-7" style="background-color: var(--inv-bg);">
-      <!-- Circular Editorial Medallion Intro -->
-      <div class="text-center space-y-3 pt-1">
-        <div class="mx-auto w-36 h-36 rounded-full p-1.5 border-2 shadow-lg" style="border-color: var(--inv-accent);">
-          <img src="assets/img/hero/e01_engagement_hero.webp" alt="စေ့စပ်မင်္ဂလာ နှင့် နှစ်ပတ်လည် ဖိတ်စာ" class="w-full h-full object-cover object-top rounded-full" />
+    <!-- Scrolling Invitation Sheet -->
+    <div class="sheet">
+
+      <!-- Medallion Intro -->
+      <div class="medallion-wrap reveal">
+        <div class="medallion-ring">
+          <img src="assets/img/hero/e01_engagement_hero.webp" alt="မောင်သုတအောင် နှင့် မမြတ်နိုးခင်" />
         </div>
-        <div class="gold-divider text-xs">✦</div>
+        <p class="quote-line">“Two hearts, one timeless promise.”</p>
       </div>
-      <!-- 2. Formal Invitation Card -->
-      <section id="sec-invite" class="kanote-card relative overflow-hidden rounded-2xl px-7 py-9 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
-        <div class="kanote-inner-frame pointer-events-none absolute inset-2 rounded-[14px] border" style="border-color: var(--hairline);"></div>
-        <div class="kanote-inner-frame-2 pointer-events-none absolute inset-[13px] rounded-[10px] border border-dashed" style="border-color: var(--hairline);"></div>
-        <div class="kanote-side-vine left" aria-hidden="true"></div>
-        <div class="kanote-side-vine right" aria-hidden="true"></div>
-        <span class="kanote-corner tl pointer-events-none absolute top-2.5 left-2.5 w-[52px] h-[52px]" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
-  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
-  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
-  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
-  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
-  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
-  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
-  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="kanote-corner tr pointer-events-none absolute top-2.5 right-2.5 w-[52px] h-[52px] -scale-x-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
-  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
-  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
-  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
-  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
-  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
-  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
-  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="kanote-corner bl pointer-events-none absolute bottom-2.5 left-2.5 w-[52px] h-[52px] -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
-  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
-  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
-  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
-  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
-  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
-  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
-  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="kanote-corner br pointer-events-none absolute bottom-2.5 right-2.5 w-[52px] h-[52px] -scale-x-100 -scale-y-100" style="color: var(--inv-accent);" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke-width="1.6"/>
-  <path d="M9 50V17C9 12.6 12.6 9 17 9H50" stroke-width="1" opacity="0.7"/>
-  <path d="M14 14C20 14 24 10 24 6C28 10 25 18 18 19C14 19.5 11 23 11 27C11 31 15 33 18 30C20.5 27.5 18.5 23 15.5 24" stroke-width="1.45"/>
-  <path d="M14 14C14 20 10 24 6 24C10 28 18 25 19 18C19.5 14 23 11 27 11C31 11 33 15 30 18C27.5 20.5 23 18.5 24 15.5" stroke-width="1.45"/>
-  <path d="M29 10C34 7 40 7 45 10C40 13 34 13 29 10Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M10 29C7 34 7 40 10 45C13 40 13 34 10 29Z" fill="currentColor" opacity="0.35" stroke-width="1"/>
-  <path d="M14 14L17.5 10.5L14 7L10.5 10.5L14 14Z" fill="currentColor" stroke="none"/>
-  <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.85"/>
-  <circle cx="48" cy="9" r="1.6" fill="currentColor" stroke="none"/>
-  <circle cx="9" cy="48" r="1.6" fill="currentColor" stroke="none"/>
-</svg></span>
 
-        <div class="relative z-10 space-y-2 pt-2">
-          <p class="font-en-serif text-[11px] tracking-[0.28em] uppercase" style="color: var(--inv-accent);">Engagement Invitation</p>
-          <h2 class="font-mm-kanote text-[23px] sm:text-[25px]" style="color: var(--inv-primary);">စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ</h2>
-          <div class="flex items-center justify-center py-1" style="color: var(--inv-accent);" aria-hidden="true">
-          <svg width="240" height="32" viewBox="0 0 260 34" class="w-56 h-8" fill="none">
-            <path d="M12 17C38 17 52 7 76 17C88 22 100 17 112 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-            <path d="M248 17C222 17 208 7 184 17C172 22 160 17 148 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-            <path d="M36 17C46 10 58 10 68 17C58 24 46 24 36 17Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M224 17C214 10 202 10 192 17C202 24 214 24 224 17Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M78 17C86 12 94 12 100 17C94 22 86 22 78 17Z" stroke="currentColor" stroke-width="1" opacity="0.75"/>
-            <path d="M182 17C174 12 166 12 160 17C166 22 174 22 182 17Z" stroke="currentColor" stroke-width="1" opacity="0.75"/>
-            <path d="M130 3C134 10 139 13 146 17C139 21 134 24 130 31C126 24 121 21 114 17C121 13 126 10 130 3Z" fill="currentColor" fill-opacity="0.9"/>
-            <circle cx="130" cy="17" r="3" fill="var(--inv-card, #FFFFFF)"/>
-            <circle cx="106" cy="17" r="2" fill="currentColor"/>
-            <circle cx="154" cy="17" r="2" fill="currentColor"/>
-          </svg>
-        </div>
+      <!-- Formal Engagement Card -->
+      <section id="sec-invite" class="lux-card reveal">
+        <p class="card-kicker">Engagement Invitation</p>
+        <h2 class="card-heading">စေ့စပ်မင်္ဂလာ ဖိတ်ကြားလွှာ</h2>
+        <div class="lux-divider">💍</div>
+
+        <div class="parents-grid">
+          <div class="parent-box">
+            <p class="parent-tag">သတို့သား မိဘများ</p>
+            <p class="parent-names">ဦးဇော်လင်းအောင် +<br />ဒေါ်နီလာဝင်း</p>
+          </div>
+          <div class="parent-box">
+            <p class="parent-tag">သတို့သမီး မိဘများ</p>
+            <p class="parent-names">ဦးမြင့်နိုင် +<br />ဒေါ်သီတာခင်</p>
+          </div>
         </div>
 
-        <p class="event-copy">ကျွန်ုပ်တို့၏ စေ့စပ်မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။</p>
+        <div class="couple-highlight">
+          <h3>မောင်သုတအောင် နှင့် မမြတ်နိုးခင်</h3>
+          <p>တို့၏ စေ့စပ်မင်္ဂလာနှင့် ညစာတည်ခင်းဧည့်ခံပွဲ</p>
+        </div>
+
+        <p class="invite-prose">
+          နှစ်ဖက်မိဘများ၏ ခွင့်ပြုချက်နှင့်အတူ ဘဝခရီးလမ်းကို အတူလျှောက်လှမ်းရန် ကတိသစ္စာပြုကြမည့် စေ့စပ်မင်္ဂလာ အခမ်းအနားနှင့် ညစာတည်ခင်းဧည့်ခံပွဲသို့ ချစ်ခင်လေးစားရပါသော ဆွေမျိုးမိတ်သင်္ဂဟ ဧည့်သည်တော်များအားလုံး ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားခင်မင်စွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
       </section>
 
-      <!-- 3. When & Where + Countdown -->
-      <section id="sec-schedule" class="kanote-card relative overflow-hidden rounded-2xl px-6 py-7 text-center space-y-4 border shadow-sm" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
-        <div class="text-center space-y-1">
-          <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">When &amp; Where</p>
-          <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အခမ်းအနား ကျင်းပမည့် အစီအစဉ်</h3>
+      <!-- Our Love Story -->
+      <section id="sec-story" class="lux-card reveal">
+        <p class="card-kicker">Our Love Story</p>
+        <h2 class="card-heading">ချစ်ခရီးမှတ်တမ်း</h2>
+        <div class="lux-divider">✦</div>
+
+        <div class="story-list">
+          <div class="story-step">
+            <div class="story-year">၂၀၂၃</div>
+            <div class="story-content">
+              <h4>ပထမဆုံး ဆုံတွေ့ခဲ့ချိန်</h4>
+              <p>မိုးရာသီ ညနေခင်းတစ်ခုမှာ မိတ်ဆွေများမှတစ်ဆင့် စတင်သိကျွမ်းခဲ့ပြီး ပထမဆုံးအပြုံးကနေ ခင်မင်မှုလေး စတင်ခဲ့ပါတယ်။</p>
+            </div>
+          </div>
+          <div class="story-step">
+            <div class="story-year">၂၀၂၄</div>
+            <div class="story-content">
+              <h4>ချစ်သူဘဝ စတင်ချိန်</h4>
+              <p>တစ်ဦးအပေါ်တစ်ဦး နားလည်မှု၊ ဂရုစိုက်မှုတွေနဲ့အတူ နေ့ရက်တိုင်းကို အတူမျှဝေဖြတ်သန်းဖို့ ဆုံးဖြတ်ခဲ့ကြပါတယ်။</p>
+            </div>
+          </div>
+          <div class="story-step">
+            <div class="story-year">၂၀၂၇</div>
+            <div class="story-content">
+              <h4>စေ့စပ်ကတိသစ္စာပြုချိန်</h4>
+              <p>နှစ်ဖက်မိဘများနှင့် ချစ်ခင်ရသူများရှေ့မှောက်တွင် စေ့စပ်လက်စွပ်လဲလှယ်၍ ဘဝတစ်သက်တာ ကတိပြုကြမည့် နေ့မြတ်လေးပါ။</p>
+            </div>
+          </div>
         </div>
-        <div class="space-y-4 text-sm pt-2 text-center">
-          <div class="flex flex-col items-center space-y-1">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> နေ့ရက်
-            </span>
-            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ</p>
+      </section>
+
+      <!-- Evening Program + Dress Code + Countdown -->
+      <section id="sec-schedule" class="lux-card reveal">
+        <p class="card-kicker">Evening Program</p>
+        <h2 class="card-heading">ညနေခင်း အခမ်းအနား အစီအစဉ်</h2>
+        <div class="lux-divider">💍</div>
+
+        <div class="timeline">
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">ညနေ ၅:၃၀ – ၆:၀၀ နာရီ</span>
+            <h3 class="t-title">ဧည့်ကြိုဆိုခြင်းနှင့် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း</h3>
+            <p class="t-desc">ကြွရောက်လာကြသော ဧည့်သည်တော်များအား ကြိုဆိုနှုတ်ဆက်၍ ပန်းအလှဆင်မုခ်ဦးတွင် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း။</p>
           </div>
-          <div class="flex flex-col items-center space-y-1">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
-              <i data-lucide="clock" class="w-3.5 h-3.5"></i> အချိန်
-            </span>
-            <p class="font-mm-calligraphy text-[14.5px] font-semibold" style="color: var(--inv-primary);">ညနေ ၆:၀၀ နာရီ</p>
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">ညနေ ၆:၀၀ – ၇:၀၀ နာရီ</span>
+            <h3 class="t-title">စေ့စပ်လက်စွပ်လဲလှယ်ခြင်းနှင့် မိဘများ ဆုမွန်ကောင်းပေးခြင်း</h3>
+            <p class="t-desc">နှစ်ဖက်မိဘများနှင့် ဂုဏ်သရေရှိ ဧည့်သည်တော်များရှေ့မှောက်တွင် စေ့စပ်လက်စွပ် လဲလှယ်ဝတ်ဆင်ခြင်း။</p>
           </div>
-          <div class="flex flex-col items-center space-y-1">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-0.5 rounded-full" style="background-color: var(--inv-bg); color: var(--inv-accent);">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ကျင်းပမည့်နေရာ
-            </span>
-            <p class="font-mm-calligraphy text-[14px] font-semibold leading-relaxed" style="color: var(--inv-primary);">နမူနာဖိတ်စာ · ပွဲနေရာ အတည်ပြုရန်</p>
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">ည ၇:၀၀ – ၉:၀၀ နာရီ</span>
+            <h3 class="t-title">စေ့စပ်မင်္ဂလာကိတ်လှီးခြင်းနှင့် ညစာတည်ခင်းဧည့်ခံခြင်း</h3>
+            <p class="t-desc">ဖယောင်းတိုင်အလင်းနှင့် တေးဂီတသံစဉ်များကြားတွင် မင်္ဂလာညစာဖြင့် နွေးထွေးစွာ တည်ခင်းဧည့်ခံခြင်း။</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-4 gap-2 pt-3 border-t" style="border-color: var(--hairline);">
-          <div class="rounded-xl p-2.5 text-center" style="background-color: var(--inv-bg);"><p id="cdDays" class="font-mm-serif text-lg font-bold" style="color: var(--inv-primary);">၀</p><p class="text-[10px]" style="color: var(--inv-muted);">ရက်</p></div>
-          <div class="rounded-xl p-2.5 text-center" style="background-color: var(--inv-bg);"><p id="cdHours" class="font-mm-serif text-lg font-bold" style="color: var(--inv-primary);">၀</p><p class="text-[10px]" style="color: var(--inv-muted);">နာရီ</p></div>
-          <div class="rounded-xl p-2.5 text-center" style="background-color: var(--inv-bg);"><p id="cdMins" class="font-mm-serif text-lg font-bold" style="color: var(--inv-primary);">၀</p><p class="text-[10px]" style="color: var(--inv-muted);">မိနစ်</p></div>
-          <div class="rounded-xl p-2.5 text-center" style="background-color: var(--inv-bg);"><p id="cdSecs" class="font-mm-serif text-lg font-bold" style="color: var(--inv-primary);">၀</p><p class="text-[10px]" style="color: var(--inv-muted);">စက္ကန့်</p></div>
+        <!-- Dress Code Swatches -->
+        <div class="dress-box">
+          <p class="dress-title">✦ ဧည့်သည်တော်များအတွက် Dress Code အရောင်ကတ် ✦</p>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="swatch-dot" style="background:#E9CBB4;"></span>
+              <span>Champagne</span>
+            </div>
+            <div class="swatch">
+              <span class="swatch-dot" style="background:#EABEC3;"></span>
+              <span>Blush Rose</span>
+            </div>
+            <div class="swatch">
+              <span class="swatch-dot" style="background:#F7EFEA;"></span>
+              <span>Ivory Pearl</span>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button id="saveCalendarBtn" type="button"
-                  class="py-2.5 px-3 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 border"
-                  style="border-color: var(--inv-accent); color: var(--inv-primary);">
-            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> ပြက္ခဒိန်သိမ်းမယ်
+        <div class="venue-strip">
+          <span class="venue-label">📍 ကျင်းပမည့်နေရာနှင့် နေ့ရက်</span>
+          <p class="venue-text">
+            ၂၀၂၇ ခုနှစ်၊ ဧပြီလ ၄ ရက် (တနင်္ဂနွေနေ့) · ညနေ ၆:၀၀ နာရီ<br />
+            Grand Ballroom, Lotte Hotel Yangon (အင်းလျားကန်ဘေး)
+          </p>
+        </div>
+
+        <div class="countdown-grid" aria-label="အခမ်းအနားသို့ ကျန်ရှိချိန်">
+          <div class="cd-box"><div id="cdDays" class="cd-num">၀</div><div class="cd-unit">ရက်</div></div>
+          <div class="cd-box"><div id="cdHours" class="cd-num">၀</div><div class="cd-unit">နာရီ</div></div>
+          <div class="cd-box"><div id="cdMins" class="cd-num">၀</div><div class="cd-unit">မိနစ်</div></div>
+          <div class="cd-box"><div id="cdSecs" class="cd-num">၀</div><div class="cd-unit">စက္ကန့်</div></div>
+        </div>
+
+        <div class="action-row">
+          <a href="https://maps.google.com/?q=Lotte+Hotel+Yangon+Myanmar" target="_blank" rel="noopener" class="btn-outline">🗺️ မြေပုံကြည့်မယ်</a>
+          <button id="saveCalBtn" type="button" class="btn-solid">📅 ပြက္ခဒိန်သိမ်းမယ်</button>
+        </div>
+      </section>
+
+      <!-- Bento Photo Gallery -->
+      <section id="sec-gallery" class="lux-card reveal">
+        <p class="card-kicker">Engagement Moments</p>
+        <h2 class="card-heading">အမှတ်တရ ဓာတ်ပုံမှတ်တမ်း</h2>
+        <div class="lux-divider">✦</div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-item wide" data-src="e01_eng_ring.webp" data-cap="စေ့စပ်လက်စွပ် လဲလှယ်ဝတ်ဆင်မှု">
+            <img src="e01_eng_ring.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="စေ့စပ်လက်စွပ် လဲလှယ်ဝတ်ဆင်မှု" />
+            <span class="bento-caption">စေ့စပ်လက်စွပ် လဲလှယ်ဝတ်ဆင်မှု</span>
+          </button>
+
+          <button type="button" class="bento-item square" data-src="e01_eng_couple.webp" data-cap="ညနေခင်း ပန်းမုခ်ဦးအောက်မှ အမှတ်တရ">
+            <img src="e01_eng_couple.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="ညနေခင်း ပန်းမုခ်ဦးအောက်မှ အမှတ်တရ" />
+            <span class="bento-caption">ညနေခင်း အမှတ်တရ စုံတွဲပုံ</span>
+          </button>
+
+          <button type="button" class="bento-item square" data-src="e01_eng_hall.webp" data-cap="နှင်းဆီပန်းအလှဆင် စေ့စပ်ခန်းမ">
+            <img src="e01_eng_hall.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="နှင်းဆီပန်းအလှဆင် စေ့စပ်ခန်းမ" />
+            <span class="bento-caption">ပန်းအလှဆင် စေ့စပ်ခန်းမ</span>
+          </button>
+
+          <button type="button" class="bento-item wide" data-src="e01_eng_dinner.webp" data-cap="စေ့စပ်မင်္ဂလာကိတ်နှင့် ဖယောင်းတိုင်အလင်း ညစာစားပွဲ">
+            <img src="e01_eng_dinner.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="စေ့စပ်မင်္ဂလာကိတ်နှင့် ဖယောင်းတိုင်အလင်း ညစာစားပွဲ" />
+            <span class="bento-caption">မင်္ဂလာကိတ်နှင့် ညစာတည်ခင်းဧည့်ခံပွဲ</span>
           </button>
         </div>
       </section>
 
-      <!-- 4. Editorial Photo Gallery -->
-      <section id="sec-gallery" style="scroll-margin-top: 38vh;" class="space-y-3">
-        <div class="text-center space-y-1">
-          <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">Gallery</p>
-          <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အမှတ်တရ ဓာတ်ပုံများ</h3>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal1.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal1.webp" alt="Gallery 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </button>
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal2.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal2.webp" alt="Gallery 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </button>
-        </div>
-      </section>
+      <!-- Congrats & RSVP -->
+      <section id="sec-rsvp" class="lux-card reveal">
+        <p class="card-kicker">RSVP &amp; Wishes</p>
+        <h2 class="card-heading">ဂုဏ်ပြုဆုတောင်းလွှာနှင့် တက်ရောက်မှု</h2>
+        <div class="lux-divider">💍</div>
 
-      <!-- 5. Digital Gift -->
-
-
-      <!-- 6. RSVP & Wishes -->
-      <section id="sec-rsvp" class="rounded-2xl p-5 border space-y-4" style="scroll-margin-top: 38vh; background-color: var(--inv-card); border-color: var(--hairline);">
-        <div class="text-center space-y-1">
-          <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color: var(--inv-accent);">RSVP &amp; Wishes</p>
-          <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">တက်ရောက်မှု အတည်ပြုရန်နှင့် ဆုမွန်ကောင်းစာ</h3>
+        <div class="congrats-banner">
+          <div class="congrats-banner-text">
+            <strong>စေ့စပ်မင်္ဂလာအတွက် ဂုဏ်ပြုနှလုံးသားပို့ပါ</strong>
+            <span>ဂုဏ်ပြုသူ <em id="congratsCount">၂၄</em> ဦး</span>
+          </div>
+          <button id="congratsTapBtn" type="button" class="congrats-btn">💍 ဂုဏ်ပြုပါတယ်</button>
         </div>
-        <form id="rsvpForm" class="space-y-3">
-          <input id="rsvpName" type="text" required placeholder="သင့်အမည်" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background-color: var(--inv-bg); border-color: var(--hairline); color: var(--inv-ink);" />
-          <div class="grid grid-cols-2 gap-2">
-            <select id="rsvpStatus" class="px-3 py-2.5 rounded-xl text-xs border focus:outline-none" style="background-color: var(--inv-bg); border-color: var(--hairline); color: var(--inv-ink);">
+
+        <form id="rsvpForm" class="rsvp-form">
+          <input id="rsvpName" type="text" required placeholder="သင့်အမည်" />
+          <div class="form-two">
+            <select id="rsvpStatus">
               <option value="တက်ရောက်မည်">✓ တက်ရောက်မည်</option>
-              <option value="ဆုတောင်းပို့မည်">✦ အဝေးမှ ဆုတောင်းမည်</option>
+              <option value="အဝေးမှ ဂုဏ်ပြုမည်">💍 အဝေးမှ ဂုဏ်ပြုမည်</option>
             </select>
-            <select id="rsvpCount" class="px-3 py-2.5 rounded-xl text-xs border focus:outline-none" style="background-color: var(--inv-bg); border-color: var(--hairline); color: var(--inv-ink);">
+            <select id="rsvpCount">
               <option value="၁ ဦး">ဧည့်သည် ၁ ဦး</option>
               <option value="၂ ဦး" selected>ဧည့်သည် ၂ ဦး</option>
               <option value="၃ ဦး+">မိသားစု (၃ ဦး+)</option>
             </select>
           </div>
-          <textarea id="rsvpWish" rows="2" required placeholder="ဆုမွန်ကောင်းစာ ရေးပေးပါ..." class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background-color: var(--inv-bg); border-color: var(--hairline); color: var(--inv-ink);"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-full text-xs font-bold shadow-sm" style="background-color: var(--inv-primary); color: #FFF9EE;">✦ ဆုမွန်ကောင်းစာ ပေးပို့မယ်</button>
+          <textarea id="rsvpWish" rows="2" required placeholder="ဂုဏ်ပြုဆုမွန်ကောင်းစာ ရေးပေးပါ..."></textarea>
+          <button type="submit" class="submit-btn">💍 ဂုဏ်ပြုစာ ပေးပို့မယ်</button>
         </form>
-        <div id="wishesList" class="space-y-2.5 pt-2 border-t" style="border-color: var(--hairline);"></div>
+
+        <div id="wishesList" class="wishes-list"></div>
       </section>
 
-      <footer class="text-center pb-14 pt-2">
-        <a href="index.html" class="text-xs underline" style="color: var(--inv-muted);">← ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</a>
+      <footer class="studio-footer">
+        <a href="index.html">← ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</a>
       </footer>
     </div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-    <div class="max-w-lg w-full space-y-3 text-center">
-      <img id="lightboxImg" src="" alt="Preview" class="w-full max-h-[78vh] object-contain rounded-2xl border border-[#DFC07D]/30" />
-      <button id="closeLightboxBtn" type="button" class="px-5 py-2 rounded-full bg-white/15 text-white text-xs font-bold border border-white/20">ပိတ်မယ်</button>
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="ဓာတ်ပုံကြည့်ရန်">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Preview" />
+      <p id="lightboxCap" class="lightbox-caption"></p>
+      <button id="lightboxClose" type="button" class="lightbox-close">ပိတ်မယ်</button>
     </div>
   </div>
 
-  <div id="toast" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#231915] text-[#FFF9EE] text-xs font-bold shadow-xl border border-[#DFC07D]/40"></div>
+  <!-- Toast -->
+  <div id="toast" role="status"></div>
 
   <script>
-    window.INV_CONFIG = { code: "e01_engagement", particles: "ivory", dateIso: "2027-04-04T18:00:00+06:30", demo: true };
+    (function () {
+      'use strict';
+
+      var EVENT_ISO = '2027-04-04T18:00:00+06:30';
+      var STORAGE_WISHES = 'snt_engagement_01_wishes';
+      var STORAGE_CONGRATS = 'snt_engagement_01_congrats';
+      var MM_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+
+      function toMM(num) {
+        return String(num).replace(/\d/g, function (d) { return MM_DIGITS[Number(d)]; });
+      }
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+      }
+
+      // Personalized guest name via ?to= or ?guest=
+      var params = new URLSearchParams(window.location.search);
+      var guestParam = params.get('to') || params.get('guest');
+      if (guestParam && guestParam.trim()) {
+        document.getElementById('veilGuestName').textContent = guestParam.trim();
+      }
+
+      // =====================================================
+      // ROMANTIC PIANO / MUSIC-BOX MELODY (Web Audio)
+      // =====================================================
+      var audioCtx = null;
+      var musicPlaying = false;
+      var melodyTimer = null;
+      var soundPill = document.getElementById('soundPill');
+
+      // Warm romantic F-major music-box waltz notes
+      var MELODY = [
+        { f: 349.23, d: 1.2 }, { f: 440.00, d: 1.1 }, { f: 523.25, d: 1.4 }, { f: 659.25, d: 1.8 },
+        { f: 587.33, d: 1.2 }, { f: 523.25, d: 1.2 }, { f: 440.00, d: 1.8 },
+        { f: 392.00, d: 1.2 }, { f: 493.88, d: 1.1 }, { f: 587.33, d: 1.4 }, { f: 698.46, d: 1.8 },
+        { f: 659.25, d: 1.2 }, { f: 523.25, d: 1.3 }, { f: 440.00, d: 2.0 }
+      ];
+      var noteIdx = 0;
+
+      function playPianoNote(freq, dur) {
+        if (!audioCtx || !musicPlaying) return;
+        var now = audioCtx.currentTime;
+
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur * 1.45);
+
+        // Soft music-box harmonic sparkle
+        var osc2 = audioCtx.createOscillator();
+        var gain2 = audioCtx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.exponentialRampToValueAtTime(0.018, now + 0.02);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.75);
+
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now);
+        osc2.stop(now + dur * 0.8);
+      }
+
+      function scheduleNextNote() {
+        if (!musicPlaying) return;
+        var item = MELODY[noteIdx % MELODY.length];
+        noteIdx++;
+        playPianoNote(item.f, item.d);
+        melodyTimer = setTimeout(scheduleNextNote, item.d * 720);
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+          if (!musicPlaying) {
+            musicPlaying = true;
+            soundPill.textContent = '♫';
+            soundPill.classList.add('playing');
+            scheduleNextNote();
+          }
+        } catch (e) {}
+      }
+
+      function stopMusic() {
+        musicPlaying = false;
+        clearTimeout(melodyTimer);
+        soundPill.textContent = '🔇';
+        soundPill.classList.remove('playing');
+      }
+
+      soundPill.addEventListener('click', function () {
+        if (musicPlaying) { stopMusic(); } else { startMusic(); }
+      });
+
+      // =====================================================
+      // CHAMPAGNE SHIMMER & BLUSH ROSE PETALS
+      // =====================================================
+      function initShimmerLayer() {
+        var layer = document.getElementById('shimmerLayer');
+        if (layer.childElementCount > 0) return;
+
+        for (var i = 0; i < 15; i++) {
+          var p = document.createElement('div');
+          p.className = 'rose-petal';
+          var size = 12 + Math.random() * 11;
+          p.style.left = (Math.random() * 100) + '%';
+          p.style.width = size + 'px';
+          p.style.height = (size * 1.25) + 'px';
+          p.style.animationDuration = (9 + Math.random() * 8) + 's';
+          p.style.animationDelay = (Math.random() * 9) + 's';
+          p.innerHTML = '<svg viewBox="0 0 24 28" width="100%" height="100%"><path d="M12 2C19 5 22 15 12 26C2 15 5 5 12 2Z" fill="' +
+            (i % 2 === 0 ? '#EABEC3' : '#F3D9C4') + '" opacity="0.82"/></svg>';
+          layer.appendChild(p);
+        }
+
+        for (var j = 0; j < 14; j++) {
+          var sp = document.createElement('div');
+          sp.className = 'champagne-spark';
+          var d = 5 + Math.random() * 8;
+          sp.style.left = (4 + Math.random() * 92) + '%';
+          sp.style.width = d + 'px';
+          sp.style.height = d + 'px';
+          sp.style.animationDuration = (9 + Math.random() * 8) + 's';
+          sp.style.animationDelay = (Math.random() * 8) + 's';
+          layer.appendChild(sp);
+        }
+        layer.classList.add('active');
+      }
+
+      // =====================================================
+      // SMOOTH AUTO-SCROLL (Touch-to-Pause + 5s Auto-Resume)
+      // =====================================================
+      var autoScrollActive = false;
+      var autoScrollPaused = false;
+      var resumeTimer = null;
+      var lastTs = 0;
+      var isTyping = false;
+
+      function pauseAutoScrollFor5s() {
+        if (!autoScrollActive) return;
+        autoScrollPaused = true;
+        clearTimeout(resumeTimer);
+        if (!isTyping) {
+          resumeTimer = setTimeout(function () {
+            autoScrollPaused = false;
+            lastTs = 0;
+          }, 5000);
+        }
+      }
+
+      function stepScroll(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollPaused && !isTyping) {
+          if (lastTs) {
+            var dt = Math.min(ts - lastTs, 60);
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (window.scrollY < maxScroll - 2) {
+              window.scrollBy(0, dt * 0.036);
+            }
+          }
+          lastTs = ts;
+        } else {
+          lastTs = 0;
+        }
+        requestAnimationFrame(stepScroll);
+      }
+
+      function startAutoScroll() {
+        if (autoScrollActive) return;
+        autoScrollActive = true;
+        autoScrollPaused = false;
+        setTimeout(function () { requestAnimationFrame(stepScroll); }, 1600);
+      }
+
+      ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, pauseAutoScrollFor5s, { passive: true });
+      });
+
+      document.querySelectorAll('input, textarea, select').forEach(function (el) {
+        el.addEventListener('focus', function () {
+          isTyping = true;
+          autoScrollPaused = true;
+          clearTimeout(resumeTimer);
+        });
+        el.addEventListener('blur', function () {
+          isTyping = false;
+          pauseAutoScrollFor5s();
+        });
+      });
+
+      // =====================================================
+      // OPEN INVITATION VEIL
+      // =====================================================
+      var opened = false;
+      var veilEl = document.getElementById('ringVeil');
+      var invMain = document.getElementById('invMain');
+      var engVideo = document.getElementById('engVideo');
+
+      engVideo.addEventListener('canplay', function () {
+        engVideo.classList.add('ready');
+      });
+      engVideo.addEventListener('error', function () {
+        engVideo.classList.remove('ready');
+      });
+
+      function openInvitation() {
+        if (opened) return;
+        opened = true;
+        invMain.classList.add('visible');
+        veilEl.classList.add('veil-open');
+        soundPill.classList.add('show');
+        initShimmerLayer();
+        startMusic();
+
+        if (engVideo) {
+          var playPromise = engVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        }
+
+        setTimeout(function () {
+          veilEl.style.display = 'none';
+          initScrollReveal();
+          startAutoScroll();
+        }, 700);
+      }
+
+      document.getElementById('ringSealBtn').addEventListener('click', openInvitation);
+      document.getElementById('openInviteBtn').addEventListener('click', openInvitation);
+
+      // =====================================================
+      // SCROLL REVEAL
+      // =====================================================
+      function initScrollReveal() {
+        var targets = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          targets.forEach(function (t) { obs.observe(t); });
+        } else {
+          targets.forEach(function (t) { t.classList.add('in-view'); });
+        }
+      }
+
+      // =====================================================
+      // LIVE MYANMAR COUNTDOWN
+      // =====================================================
+      function updateCountdown() {
+        var diff = Math.max(0, new Date(EVENT_ISO).getTime() - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cdDays').textContent = toMM(d);
+        document.getElementById('cdHours').textContent = toMM(h);
+        document.getElementById('cdMins').textContent = toMM(m);
+        document.getElementById('cdSecs').textContent = toMM(s);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // =====================================================
+      // CALENDAR .ICS EXPORT
+      // =====================================================
+      document.getElementById('saveCalBtn').addEventListener('click', function () {
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Shwe Nae Thit//Engagement//MY',
+          'BEGIN:VEVENT',
+          'DTSTART:20270404T113000Z',
+          'DTEND:20270404T143000Z',
+          'SUMMARY:မောင်သုတအောင် နှင့် မမြတ်နိုးခင် · စေ့စပ်မင်္ဂလာ',
+          'LOCATION:Grand Ballroom, Lotte Hotel Yangon',
+          'DESCRIPTION:စေ့စပ်မင်္ဂလာ အခမ်းအနားနှင့် ညစာတည်ခင်းဧည့်ခံပွဲ',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'engagement-celebration.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📅 ပြက္ခဒိန်ထဲသို့ သိမ်းဆည်းပြီးပါပြီ');
+      });
+
+      // =====================================================
+      // LIGHTBOX GALLERY
+      // =====================================================
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCap = document.getElementById('lightboxCap');
+
+      document.querySelectorAll('.bento-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lightboxImg.src = btn.getAttribute('data-src');
+          lightboxCap.textContent = btn.getAttribute('data-cap') || '';
+          lightbox.classList.add('open');
+          pauseAutoScrollFor5s();
+        });
+      });
+      function closeLightbox() { lightbox.classList.remove('open'); }
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+
+      // =====================================================
+      // CONGRATS COUNTER & WISHES FORM
+      // =====================================================
+      var congratsCountEl = document.getElementById('congratsCount');
+      var congratsCount = Number(localStorage.getItem(STORAGE_CONGRATS) || 24);
+      congratsCountEl.textContent = toMM(congratsCount);
+
+      document.getElementById('congratsTapBtn').addEventListener('click', function () {
+        congratsCount += 1;
+        localStorage.setItem(STORAGE_CONGRATS, String(congratsCount));
+        congratsCountEl.textContent = toMM(congratsCount);
+        showToast('💍 စေ့စပ်မင်္ဂလာအတွက် ဂုဏ်ပြုနှလုံးသား ပို့ပြီးပါပြီ');
+      });
+
+      var DEFAULT_WISHES = [
+        { name: 'ကိုရဲမင်းထွန်းနှင့် မသူဇာ', status: 'တက်ရောက်မည်', count: '၂ ဦး', wish: 'စေ့စပ်မင်္ဂလာအတွက် အထူးဝမ်းမြောက်ဂုဏ်ယူပါတယ်ဗျာ။ တစ်သက်တာ ပျော်ရွှင်ချမ်းမြေ့ကြပါစေ။' },
+        { name: 'မေသန္တာ', status: 'တက်ရောက်မည်', count: '၁ ဦး', wish: 'အရမ်းလိုက်ဖက်တဲ့ စုံတွဲလေးပါရှင့် 💍 ညနေပွဲကို သေချာပေါက် လာရောက်ဂုဏ်ပြုပါမယ်နော်။' }
+      ];
+
+      function loadWishes() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_WISHES) || 'null');
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch (e) {}
+        return DEFAULT_WISHES.slice();
+      }
+
+      function renderWishes() {
+        var list = document.getElementById('wishesList');
+        var items = loadWishes();
+        list.innerHTML = '';
+        items.forEach(function (w) {
+          var card = document.createElement('div');
+          card.className = 'wish-item';
+
+          var head = document.createElement('div');
+          head.className = 'wish-head';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = 'wish-name';
+          nameEl.textContent = w.name;
+
+          var pillEl = document.createElement('span');
+          pillEl.className = 'wish-pill';
+          pillEl.textContent = w.status + ' · ' + w.count;
+
+          var bodyEl = document.createElement('p');
+          bodyEl.className = 'wish-body';
+          bodyEl.textContent = w.wish;
+
+          head.appendChild(nameEl);
+          head.appendChild(pillEl);
+          card.appendChild(head);
+          card.appendChild(bodyEl);
+          list.appendChild(card);
+        });
+      }
+      renderWishes();
+
+      document.getElementById('rsvpForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('rsvpName').value.trim();
+        var status = document.getElementById('rsvpStatus').value;
+        var count = document.getElementById('rsvpCount').value;
+        var wish = document.getElementById('rsvpWish').value.trim();
+        if (!name || !wish) return;
+
+        var items = loadWishes();
+        items.unshift({ name: name, status: status, count: count, wish: wish });
+        localStorage.setItem(STORAGE_WISHES, JSON.stringify(items));
+        renderWishes();
+        e.target.reset();
+        showToast('💍 ဂုဏ်ပြုဆုမွန်ကောင်းစာ ပေးပို့ပြီးပါပြီ');
+      });
+    })();
   </script>
-  <script src="assets/js/invitation.js?v=20"></script>
 </body>
 </html>
