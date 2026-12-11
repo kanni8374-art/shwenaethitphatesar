@@ -3,160 +3,1660 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ နမူနာ (၆) မျိုး · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
-  <meta name="description" content="ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို၏ ရဟန်းခံ ရှင်ပြု အလှူတော်မင်္ဂလာ ဒစ်ဂျစ်တယ်ဖိတ်ကြားလွှာ ဒီဇိုင်း (၆) မျိုးကို စိတ်ကြိုက်ရွေးချယ် စမ်းဖွင့်ကြည့်ရှုနိုင်ပါသည်။" />
-  <meta property="og:title" content="အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ နမူနာ (၆) မျိုး · ရွှေနေ့သစ်" />
-  <meta property="og:image" content="https://kanni8374-art.github.io/shwenaethitphatesar/assets/img/og/a02_ahlu_shwedagon_og.jpg?v=2" />
-  <link rel="icon" type="image/png" href="assets/img/brand/shwenaethit_favicon.png" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို · မင်္ဂလာဦးဆွမ်းကျွေး ဖိတ်ကြားလွှာ</title>
+  <meta property="og:title" content="မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို · မင်္ဂလာဦးဆွမ်းကျွေး ဖိတ်ကြားလွှာ" />
+  <meta property="og:description" content="၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၁ ရက် (တနင်္ဂနွေနေ့) · နံနက် ၆:၀၀ နာရီ · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို" />
+  <meta property="og:image" content="https://kanni8374-art.github.io/shwenaethitphatesar/assets/img/og/s01_soon_kyway_og.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="assets/css/utilities.css" />
-  <script defer src="assets/js/icons.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=20" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    body.studio-navy { background-color: #0B162C; color: #F6F0E4; }
-    .bokeh-banner {
-      background-image:
-        linear-gradient(180deg, rgba(11, 22, 44, 0.3) 0%, rgba(11, 22, 44, 0.68) 65%, #0B162C 100%),
-        url('assets/img/brand/golden_bokeh_bg.webp');
-      background-size: cover;
-      background-position: top center;
+    :root {
+      --cream: #FDF9F0;
+      --cream-deep: #F5EBD6;
+      --card: #FFFDF8;
+      --saffron: #8B4D15;
+      --maroon: #591E16;
+      --gold: #C58F2C;
+      --gold-soft: #E8CA82;
+      --lotus: #E9B4B8;
+      --lotus-deep: #B8656E;
+      --ink: #2A1A12;
+      --muted: #6E5443;
+      --hairline: rgba(197, 143, 44, 0.30);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Padauk', sans-serif;
+      background: radial-gradient(circle at top, #3A1710 0%, #230C08 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mm-serif { font-family: 'Noto Serif Myanmar', serif; }
+    .font-en-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ======================================================
+       1. GOLDEN LOTUS RING OPENING VEIL
+       ====================================================== */
+    #lotusVeil {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1B0A07;
+      overflow: hidden;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #lotusVeil.veil-open {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .veil-bg-blur {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(22px) brightness(0.42);
+      transform: scale(1.08);
+    }
+    .veil-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: #FFF9EE;
+      overflow: hidden;
+      background: #1C0A06;
+    }
+    @media (min-width: 640px) {
+      .veil-card {
+        height: 92vh;
+        max-height: 810px;
+        border-radius: 30px;
+        border: 1px solid rgba(232, 202, 130, 0.45);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+      }
+    }
+    .veil-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      animation: kenBurnsSoft 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurnsSoft {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.09) translate3d(0, -1.5%, 0); }
+    }
+    .veil-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(38, 12, 8, 0.62) 0%,
+        rgba(38, 12, 8, 0.06) 24%,
+        rgba(38, 12, 8, 0.08) 52%,
+        rgba(38, 12, 8, 0.84) 76%,
+        rgba(24, 7, 5, 0.97) 100%
+      );
+    }
+    .veil-arch-frame {
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(232, 202, 130, 0.48);
+      pointer-events: none;
+    }
+    .veil-arch-frame::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 17px;
+      border: 1px dashed rgba(233, 180, 184, 0.35);
+    }
+
+    .veil-top {
+      position: relative;
+      z-index: 2;
+      padding: 24px 20px 0;
+    }
+    .veil-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .veil-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFF7E4;
+      margin-top: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .veil-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Animated Golden Lotus Ring Seal */
+    .lotus-ring-btn {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-soft);
+      background: radial-gradient(circle at 35% 30%, #9E5A1B, #591E16 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(232, 202, 130, 0.65), 0 10px 28px rgba(0, 0, 0, 0.55);
+      animation: lotusPulse 2.4s ease-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .lotus-ring-btn:hover { transform: scale(1.07); }
+    @keyframes lotusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(232, 202, 130, 0.65), 0 10px 28px rgba(0, 0, 0, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(232, 202, 130, 0), 0 10px 28px rgba(0, 0, 0, 0.55); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 202, 130, 0), 0 10px 28px rgba(0, 0, 0, 0.55); }
+    }
+    .lotus-ring-btn svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
+    }
+    .lotus-ring-btn span {
+      font-size: 8.5px;
+      color: #FBE9C0;
+      margin-top: 1px;
+      letter-spacing: 0.04em;
+    }
+
+    .veil-couple {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .veil-date {
+      font-size: 12px;
+      color: #F5E5C8;
+    }
+    .veil-guest-box {
+      width: 100%;
+      max-width: 310px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(34, 10, 6, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 202, 130, 0.45);
+    }
+    .veil-guest-label {
+      font-size: 11px;
+      color: var(--lotus);
+    }
+    .veil-guest-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFDF8;
+      margin-top: 2px;
+    }
+    .veil-open-cta {
+      width: 100%;
+      max-width: 310px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #D4A13B 0%, #F2D68B 50%, #C58F2C 100%);
+      color: #2A1209;
+      font-family: 'Padauk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(197, 143, 44, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .veil-open-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* ======================================================
+       2. AMBIENT FLOATING LOTUS PETALS & MERIT SPARKLES
+       ====================================================== */
+    #lotusLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    #lotusLayer.active { opacity: 1; }
+
+    .petal-el {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      opacity: 0;
+      animation-name: petalDrift;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes petalDrift {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.82; }
+      50% { transform: translate3d(28px, 50vh, 0) rotate(160deg); opacity: 0.72; }
+      88% { opacity: 0.78; }
+      100% { transform: translate3d(-18px, 106vh, 0) rotate(330deg); opacity: 0; }
+    }
+
+    .merit-orb {
+      position: absolute;
+      bottom: -24px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 241, 194, 0.95) 0%, rgba(212, 161, 59, 0.45) 55%, rgba(212, 161, 59, 0) 100%);
+      pointer-events: none;
+      opacity: 0;
+      animation-name: meritRise;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    @keyframes meritRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translate3d(14px, -104vh, 0) scale(1.25); opacity: 0; }
+    }
+
+    /* Discreet Sound Toggle */
+    #soundPill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 202, 130, 0.6);
+      background: rgba(89, 30, 22, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFF4D6;
+      font-size: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease;
+    }
+    #soundPill.show { display: flex; }
+    #soundPill:active { transform: scale(0.92); }
+    #soundPill.playing {
+      animation: soundGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes soundGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 202, 130, 0.45), 0 4px 16px rgba(0,0,0,0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(232, 202, 130, 0), 0 4px 16px rgba(0,0,0,0.35); }
+    }
+
+    /* ======================================================
+       3. MAIN INVITATION SHELL
+       ====================================================== */
+    #invMain {
+      display: none;
+      max-width: 450px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--cream);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    #invMain.visible { display: block; }
+
+    /* Sticky Dawn Video Showcase Header */
+    .video-stage {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 37vh;
+      min-height: 255px;
+      max-height: 350px;
+      width: 100%;
+      overflow: hidden;
+      background: #1C0A06;
+      border-bottom: 2px solid var(--gold-soft);
+      box-shadow: 0 10px 28px rgba(42, 26, 18, 0.28);
+    }
+    .video-stage video,
+    .video-stage .fallback-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-stage .fallback-img {
+      animation: kenBurnsSoft 16s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+    .video-stage video {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .video-stage video.ready { opacity: 1; }
+
+    .video-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(
+        180deg,
+        rgba(38, 12, 8, 0.40) 0%,
+        rgba(38, 12, 8, 0.08) 38%,
+        rgba(38, 12, 8, 0.78) 78%,
+        rgba(28, 9, 6, 0.96) 100%
+      );
+    }
+    .video-overlay-content {
+      position: absolute;
+      inset-x: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      padding: 14px 16px 12px;
+      text-align: center;
+      color: #FFF9EE;
+    }
+    .stage-badge {
+      display: inline-block;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: rgba(197, 143, 44, 0.24);
+      border: 1px solid rgba(232, 202, 130, 0.55);
+      color: #FBE9C0;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stage-couple {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .stage-date {
+      font-size: 11px;
+      color: #F5E6CA;
+      margin-top: 2px;
+    }
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFF9EE;
+      background: rgba(24, 7, 5, 0.55);
+      border: 1px solid rgba(232, 202, 130, 0.42);
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease;
+    }
+    .quick-nav a:hover { background: var(--maroon); }
+
+    /* Content Sheet */
+    .sheet {
+      position: relative;
+      z-index: 10;
+      padding: 24px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(233, 180, 184, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 30%, rgba(197, 143, 44, 0.12), transparent 40%),
+        var(--cream);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ornamental Section Cards */
+    .merit-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 8px 28px rgba(89, 30, 22, 0.06);
+      overflow: hidden;
+      scroll-margin-top: 39vh;
+    }
+    .merit-card::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 16px;
+      border: 1px solid rgba(197, 143, 44, 0.18);
+      pointer-events: none;
+    }
+    .card-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      font-weight: 600;
+    }
+    .card-heading {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .lotus-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+      color: var(--gold);
+    }
+    .lotus-divider::before,
+    .lotus-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Medallion Intro */
+    .medallion-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .medallion-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      padding: 5px;
+      background: conic-gradient(from 0deg, var(--gold), var(--lotus), var(--gold-soft), var(--gold));
+      box-shadow: 0 10px 26px rgba(139, 77, 21, 0.22);
+    }
+    .medallion-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 999px;
+      border: 3px solid var(--cream);
+    }
+    .blessing-line {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13px;
+      color: var(--saffron);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Formal Invitation Prose */
+    .invite-prose {
+      font-size: 13.5px;
+      line-height: 2;
+      color: var(--ink);
+      text-align: center;
+    }
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .parent-box {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .parent-tag {
+      font-size: 10.5px;
+      color: var(--lotus-deep);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .parent-names {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.65;
+    }
+    .couple-highlight {
+      margin: 14px 0;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(233, 180, 184, 0.20), rgba(232, 202, 130, 0.22));
+      border: 1px solid rgba(197, 143, 44, 0.35);
+      text-align: center;
+    }
+    .couple-highlight h3 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.6;
+    }
+    .couple-highlight p {
+      font-size: 11.5px;
+      color: var(--saffron);
+      margin-top: 2px;
+    }
+
+    /* 3-Step Morning Merit Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--lotus-deep), var(--gold));
+    }
+    .t-item {
+      position: relative;
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+    .t-dot {
+      position: absolute;
+      left: -25px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      border: 3px solid var(--card);
+      box-shadow: 0 0 0 2px rgba(197, 143, 44, 0.35);
+    }
+    .t-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--saffron);
+      background: rgba(197, 143, 44, 0.14);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .t-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.5;
+    }
+    .t-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-top: 3px;
+    }
+
+    /* Venue & Countdown */
+    .venue-strip {
+      margin-top: 18px;
+      padding: 15px 14px;
+      border-radius: 16px;
+      background: var(--cream-deep);
+      border: 1px solid var(--hairline);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .venue-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--saffron);
+    }
+    .venue-text {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.65;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cd-box {
+      background: linear-gradient(180deg, #FFFDF8, #F5EBD6);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .cd-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-outline, .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-outline {
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      color: var(--maroon);
+    }
+    .btn-solid {
+      background: linear-gradient(135deg, var(--maroon), var(--saffron));
+      border: 1px solid var(--gold);
+      color: #FFF9EE;
+    }
+    .btn-outline:active, .btn-solid:active { transform: scale(0.97); }
+
+    /* Bento Photo Gallery */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .bento-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #2A1A12;
+      cursor: pointer;
+      padding: 0;
+      display: block;
+      width: 100%;
+    }
+    .bento-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+    .bento-item.square {
+      aspect-ratio: 4 / 4.2;
+    }
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .bento-item:hover img { transform: scale(1.06); }
+    .bento-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(180deg, transparent, rgba(28, 9, 6, 0.85));
+      color: #FFF8EA;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Sadhu One-Tap Counter */
+    .sadhu-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #591E16, #8B4D15);
+      color: #FFF9EE;
+      margin-bottom: 16px;
+    }
+    .sadhu-banner-text strong {
+      display: block;
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 13.5px;
+    }
+    .sadhu-banner-text span {
+      font-size: 11px;
+      color: #F7E1B5;
+    }
+    .sadhu-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: linear-gradient(135deg, #E8CA82, #C58F2C);
+      color: #2A1209;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .sadhu-btn:active { transform: scale(0.94); }
+
+    /* Form */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Padauk', sans-serif;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .rsvp-form input:focus,
+    .rsvp-form select:focus,
+    .rsvp-form textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 143, 44, 0.16);
+    }
+    .form-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--maroon), var(--saffron));
+      color: #FFF9EE;
+      font-family: 'Padauk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(89, 30, 22, 0.25);
+    }
+
+    .wishes-list {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wish-item {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .wish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .wish-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .wish-pill {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(197, 143, 44, 0.16);
+      color: var(--saffron);
+      font-weight: 700;
+    }
+    .wish-body {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .studio-footer {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+    .studio-footer a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 6, 4, 0.90);
+      backdrop-filter: blur(8px);
+    }
+    #lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(232, 202, 130, 0.45);
+    }
+    .lightbox-caption {
+      color: #FBE9C0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lightbox-close {
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: 'Padauk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #2A1209;
+      color: #FFF6E0;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="studio-navy min-h-screen">
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#081122]/88 border-b border-[#E5B85B]/25">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5 group">
-        <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ် လိုဂို"
-             class="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(246,211,121,0.5)] group-hover:scale-105 transition-transform" />
-        <div class="leading-tight">
-          <span class="block font-mm-serif text-[16px] font-bold text-[#F8DFA0]">ရွှေနေ့သစ်</span>
-          <span class="block font-en-serif text-[10px] tracking-[0.22em] uppercase text-[#D6AE5A] font-semibold">Digital Stationery</span>
-        </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="index.html" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0]">ပင်မစာမျက်နှာ</a>
-        <a href="weddings.html" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0]">မင်္ဂလာဆောင် (၁၅)</a>
-        <a href="ahlu.html" class="text-[13.5px] font-bold text-[#F8DFA0] border-b-2 border-[#E5B85B] pb-0.5">အလှူ / ရှင်ပြု (၆)</a>
-        <a href="birthday-01-candlelit.html" class="text-[13.5px] font-bold text-[#DCE4F4] hover:text-[#F8DFA0]">မွေးနေ့ပွဲ</a>
-        <a href="photo-wall.html" class="text-[13.5px] font-bold text-[#F2CE74] hover:text-white">Live Photo Wall</a>
-      </nav>
-      <button id="topOrderBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-[13px] font-bold shadow-md">
-        ဖိတ်စာ မှာမယ်
-      </button>
-    </div>
-  </header>
+<body>
 
-  <main>
-    <section class="bokeh-banner border-b border-[#E5B85B]/20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-4">
-        <a href="index.html#designs" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0F1E3B]/85 hover:bg-[#172C54] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] backdrop-blur-md transition-colors">
-          ← ပင်မစာမျက်နှာသို့ ပြန်သွားမယ်
-        </a>
-        <div class="space-y-2 max-w-2xl">
-          <p class="font-en-serif text-xs tracking-[0.26em] uppercase text-[#F5D27A] font-bold">Ahlu &amp; Shinbyu Collection</p>
-          <h1 class="font-mm-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FFF9EC] leading-[1.45]" style="text-shadow: 0 3px 16px rgba(6,14,30,0.8);">
-            အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ နမူနာ (၆) မျိုး
-          </h1>
-          <p class="text-sm sm:text-[15px] text-[#D7E1F4] leading-relaxed">
-            ရွှေတိဂုံ ရှင်လောင်းလှည့်၊ မန္တလေးတောင်ခြေ၊ နတ်သားနှစ်ပါး ပရိက္ခရာစုံ နှင့် ပုဂံရွှေထီးနန်းဟန် — ကြိုက်နှစ်သက်ရာ ဒီဇိုင်းကို နှိပ်ပြီး ဖိတ်စာအပြည့်အစုံ စမ်းဖွင့်ကြည့်နိုင်ပါတယ်။
+  <!-- Ambient Floating Lotus Petals & Golden Merit Sparkles -->
+  <div id="lotusLayer" aria-hidden="true"></div>
+
+  <!-- Discreet Top-Right Sound Toggle -->
+  <button id="soundPill" type="button" aria-label="တီးလုံးသံ အဖွင့်အပိတ်" title="တီးလုံးသံ အဖွင့်အပိတ်">♫</button>
+
+  <!-- 1. GOLDEN LOTUS RING OPENING VEIL -->
+  <section id="lotusVeil" aria-label="ဖိတ်စာအဖုံး">
+    <img src="assets/img/hero/s01_soon_kyway_hero.webp" alt="" aria-hidden="true" class="veil-bg-blur" />
+    <div class="veil-card">
+      <img src="assets/img/hero/s01_soon_kyway_hero.webp" alt="မင်္ဂလာဦးဆွမ်းကျွေး ဖိတ်ကြားလွှာ" class="veil-hero-img" />
+      <div class="veil-scrim"></div>
+      <div class="veil-arch-frame"></div>
+
+      <div class="veil-top">
+        <p class="veil-kicker">✦ Morning Alms &amp; Merit Offering ✦</p>
+        <p class="veil-title">မင်္ဂလာဦးဆွမ်းကျွေး ဖိတ်ကြားလွှာ</p>
+      </div>
+
+      <div class="veil-bottom">
+        <button id="lotusSealBtn" type="button" class="lotus-ring-btn" aria-label="ဖိတ်စာ ဖွင့်ဖတ်ရန်">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 11C36 20 39 29 32 42C25 29 28 20 32 11Z" fill="#FCE5A8" stroke="#FFF9E6" stroke-width="1.3"/>
+            <path d="M32 42C21 37 16 27 18 18C26 22 30 31 32 42Z" fill="#F2B8BE" stroke="#FFF9E6" stroke-width="1.2"/>
+            <path d="M32 42C43 37 48 27 46 18C38 22 34 31 32 42Z" fill="#F2B8BE" stroke="#FFF9E6" stroke-width="1.2"/>
+            <path d="M32 43C18 44 10 38 9 30C18 31 25 36 32 43Z" fill="#E8CA82" stroke="#FFF9E6" stroke-width="1.1"/>
+            <path d="M32 43C46 44 54 38 55 30C46 31 39 36 32 43Z" fill="#E8CA82" stroke="#FFF9E6" stroke-width="1.1"/>
+            <path d="M18 48C24 45 40 45 46 48" stroke="#FCE5A8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>နှိပ်၍ ဖွင့်ပါ</span>
+        </button>
+
+        <div>
+          <h1 class="veil-couple">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
+          <p class="veil-date">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၁ ရက် (တနင်္ဂနွေနေ့) · နံနက် ၆:၀၀ နာရီ</p>
+        </div>
+
+        <div class="veil-guest-box">
+          <p class="veil-guest-label">ချစ်ခင်လေးစားရပါသော</p>
+          <p id="veilGuestName" class="veil-guest-name">ဧည့်သည်တော်နှင့် မိသားစုထံသို့</p>
+        </div>
+
+        <button id="openInviteBtn" type="button" class="veil-open-cta">🪷 ဖိတ်စာ ဖွင့်ဖတ်ရန်</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MAIN INVITATION CONTENT -->
+  <main id="invMain">
+    <!-- Sticky Dawn Video Stage -->
+    <header class="video-stage">
+      <img id="stageFallbackImg" src="s01_soon_offering.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="မင်္ဂလာဦးဆွမ်းကျွေး မြင်ကွင်း" class="fallback-img" />
+      <video id="meritVideo" autoplay loop muted playsinline preload="auto" poster="s01_soon_offering.webp">
+        <source src="s01_soon_kyway_video.mp4" type="video/mp4" />
+      </video>
+      <div class="video-scrim"></div>
+
+      <div class="video-overlay-content">
+        <span class="stage-badge">🪷 မင်္ဂလာဦးဆွမ်းကျွေး အလှူတော်</span>
+        <h1 class="stage-couple">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
+        <p class="stage-date">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၁ ရက် (တနင်္ဂနွေနေ့) · နံနက် ၆:၀၀ နာရီ</p>
+        <nav class="quick-nav">
+          <a href="#sec-invite">ဖိတ်ကြားလွှာ</a>
+          <a href="#sec-schedule">အစီအစဉ်</a>
+          <a href="#sec-gallery">ဓာတ်ပုံများ</a>
+          <a href="#sec-rsvp">သာဓုခေါ်ဆိုရန်</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Scrolling Invitation Sheet -->
+    <div class="sheet">
+
+      <!-- Medallion Intro -->
+      <div class="medallion-wrap reveal">
+        <div class="medallion-ring">
+          <img src="assets/img/hero/s01_soon_kyway_hero.webp" alt="မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို" />
+        </div>
+        <p class="blessing-line">✦ မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ ✦</p>
+      </div>
+
+      <!-- Formal Morning Merit Invitation Card -->
+      <section id="sec-invite" class="merit-card reveal">
+        <p class="card-kicker">Sacred Morning Alms</p>
+        <h2 class="card-heading">မင်္ဂလာဦးဆွမ်းကျွေး ဖိတ်ကြားလွှာ</h2>
+        <div class="lotus-divider">🪷</div>
+
+        <div class="parents-grid">
+          <div class="parent-box">
+            <p class="parent-tag">သတို့သား မိဘများ</p>
+            <p class="parent-names">ဦးကျော်မင်း +<br />ဒေါ်ခင်မာဝင်း</p>
+          </div>
+          <div class="parent-box">
+            <p class="parent-tag">သတို့သမီး မိဘများ</p>
+            <p class="parent-names">ဦးသန်းထွန်း +<br />ဒေါ်မြင့်မြင့်စိုး</p>
+          </div>
+        </div>
+
+        <div class="couple-highlight">
+          <h3>မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h3>
+          <p>တို့၏ မင်္ဂလာဦးဆွမ်း ဆက်ကပ်လှူဒါန်းပွဲ</p>
+        </div>
+
+        <p class="invite-prose">
+          နှစ်ဖက်မိဘများ၏ ခွင့်ပြုချက်ဖြင့် မင်္ဂလာဦး အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်း၍ ပရိတ်တရားတော် နာယူကာ ရေစက်သွန်းချ အမျှပေးဝေမည် ဖြစ်ပါသောကြောင့် ချစ်ခင်လေးစားရပါသော ဆွေမျိုးမိတ်သင်္ဂဟ ဧည့်သည်တော်များအားလုံး ကြွရောက်၍ ဝမ်းမြောက်စွာ သာဓုခေါ်ဆို ကုသိုလ်ပါဝင်ပြီး မင်္ဂလာနံနက်စာ သုံးဆောင်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
+        </p>
+      </section>
+
+      <!-- 3-Step Morning Merit Schedule + Countdown -->
+      <section id="sec-schedule" class="merit-card reveal">
+        <p class="card-kicker">Morning Merit Program</p>
+        <h2 class="card-heading">နံနက်ခင်း ကုသိုလ်တော် အစီအစဉ်</h2>
+        <div class="lotus-divider">✦</div>
+
+        <div class="timeline">
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">နံနက် ၅:၃၀ – ၆:၃၀ နာရီ</span>
+            <h3 class="t-title">အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်းခြင်း</h3>
+            <p class="t-desc">သံဃာတော် အရှင်သူမြတ်များအား မင်္ဂလာဦး အရုဏ်ဆွမ်း၊ ခဲဖွယ်ဘောဇဉ်နှင့် လှူဖွယ်ဝတ္ထုပစ္စည်းများ ဆက်ကပ်လှူဒါန်းခြင်း။</p>
+          </div>
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">နံနက် ၆:၃၀ – ၇:၃၀ နာရီ</span>
+            <h3 class="t-title">ပရိတ်တရားတော် နာယူခြင်းနှင့် ရေစက်သွန်းချ အမျှဝေခြင်း</h3>
+            <p class="t-desc">ငါးပါးသီလ ခံယူဆောက်တည်၍ မင်္ဂလာပရိတ်တရားတော်များ နာယူကာ ကုသိုလ်အဖို့ဘာဂကို ရေစက်သွန်းချ အမျှပေးဝေခြင်း။</p>
+          </div>
+          <div class="t-item">
+            <span class="t-dot"></span>
+            <span class="t-time">နံနက် ၇:၃၀ – ၁၀:၀၀ နာရီ</span>
+            <h3 class="t-title">မင်္ဂလာနံနက်စာဖြင့် ဧည့်ခံကျွေးမွေးခြင်း</h3>
+            <p class="t-desc">ကြွရောက်လာကြသော ဧည့်သည်တော်များအား မြန်မာ့ရိုးရာ မုန့်ဟင်းခါး၊ ရိုးရာမုန့်များနှင့် ကော်ဖီ/လက်ဖက်ရည်ဖြင့် တည်ခင်းဧည့်ခံခြင်း။</p>
+          </div>
+        </div>
+
+        <div class="venue-strip">
+          <span class="venue-label">📍 ကျင်းပမည့်နေရာနှင့် နေ့ရက်</span>
+          <p class="venue-text">
+            ၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၁ ရက် (တနင်္ဂနွေနေ့)<br />
+            မဟာဝိဇယဓမ္မာရုံ၊ ဗဟန်းမြို့နယ်၊ ရန်ကုန်မြို့
           </p>
         </div>
-      </div>
-    </section>
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div id="ahluGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div class="countdown-grid" aria-label="အခမ်းအနားသို့ ကျန်ရှိချိန်">
+          <div class="cd-box"><div id="cdDays" class="cd-num">၀</div><div class="cd-unit">ရက်</div></div>
+          <div class="cd-box"><div id="cdHours" class="cd-num">၀</div><div class="cd-unit">နာရီ</div></div>
+          <div class="cd-box"><div id="cdMins" class="cd-num">၀</div><div class="cd-unit">မိနစ်</div></div>
+          <div class="cd-box"><div id="cdSecs" class="cd-num">၀</div><div class="cd-unit">စက္ကန့်</div></div>
+        </div>
 
-      <div class="mt-14 p-6 sm:p-8 rounded-3xl bg-[#122241]/85 border border-[#E5B85B]/30 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-center md:text-left space-y-1">
-          <p class="font-en-serif text-xs tracking-[0.2em] uppercase text-[#E5B85B] font-bold">Other Services</p>
-          <h2 class="font-mm-serif text-lg sm:text-xl font-bold text-[#FFF9EC]">အခြား ဖိတ်စာဝန်ဆောင်မှုများ ကြည့်ရန်</h2>
+        <div class="action-row">
+          <a href="https://maps.google.com/?q=Bahan+Township+Yangon+Myanmar" target="_blank" rel="noopener" class="btn-outline">🗺️ မြေပုံကြည့်မယ်</a>
+          <button id="saveCalBtn" type="button" class="btn-solid">📅 ပြက္ခဒိန်သိမ်းမယ်</button>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <a href="weddings.html" class="px-4 py-2.5 rounded-full bg-[#0B162C] hover:bg-[#192F59] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] transition-colors">မင်္ဂလာဆောင် (၁၅) မျိုး →</a>
-          <a href="birthday-01-candlelit.html" class="px-4 py-2.5 rounded-full bg-[#0B162C] hover:bg-[#192F59] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] transition-colors">မွေးနေ့မင်္ဂလာ ဖိတ်စာ →</a>
-          <a href="index.html" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] text-xs font-bold">← ပင်မစာမျက်နှာ</a>
+      </section>
+
+      <!-- Bento Morning Merit Photo Gallery -->
+      <section id="sec-gallery" class="merit-card reveal">
+        <p class="card-kicker">Merit Moments</p>
+        <h2 class="card-heading">ကုသိုလ်မင်္ဂလာ ဓာတ်ပုံမှတ်တမ်း</h2>
+        <div class="lotus-divider">🪷</div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-item wide" data-src="s01_soon_offering.webp" data-cap="မင်္ဂလာဦး အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်းမှု">
+            <img src="s01_soon_offering.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="မင်္ဂလာဦး အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်းမှု" />
+            <span class="bento-caption">မင်္ဂလာဦး အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်းမှု</span>
+          </button>
+
+          <button type="button" class="bento-item square" data-src="s01_soon_lotus.webp" data-cap="ရွှေဆွမ်းအုပ်နှင့် ပဒုမ္မာကြာပန်းများ">
+            <img src="s01_soon_lotus.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="ရွှေဆွမ်းအုပ်နှင့် ပဒုမ္မာကြာပန်းများ" />
+            <span class="bento-caption">ရွှေဆွမ်းအုပ်နှင့် ကြာပန်းများ</span>
+          </button>
+
+          <button type="button" class="bento-item square" data-src="s01_soon_monastery.webp" data-cap="ကျွန်းဓမ္မာရုံ မင်္ဂလာနေရာ">
+            <img src="s01_soon_monastery.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="ကျွန်းဓမ္မာရုံ မင်္ဂလာနေရာ" />
+            <span class="bento-caption">ကျွန်းဓမ္မာရုံ မင်္ဂလာနေရာ</span>
+          </button>
+
+          <button type="button" class="bento-item wide" data-src="s01_soon_feast.webp" data-cap="မြန်မာ့ရိုးရာ မင်္ဂလာနံနက်စာ ဧည့်ခံပွဲ">
+            <img src="s01_soon_feast.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="မြန်မာ့ရိုးရာ မင်္ဂလာနံနက်စာ ဧည့်ခံပွဲ" />
+            <span class="bento-caption">မြန်မာ့ရိုးရာ မင်္ဂလာနံနက်စာ ဧည့်ခံပွဲ</span>
+          </button>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Sadhu & RSVP Card -->
+      <section id="sec-rsvp" class="merit-card reveal">
+        <p class="card-kicker">Sadhu &amp; RSVP</p>
+        <h2 class="card-heading">သာဓုခေါ်ဆို ဆုတောင်းလွှာ</h2>
+        <div class="lotus-divider">✦</div>
+
+        <div class="sadhu-banner">
+          <div class="sadhu-banner-text">
+            <strong>ကုသိုလ်အဖို့ဘာဂ အမျှဝေပါသည်</strong>
+            <span>သာဓုခေါ်ဆိုသူ <em id="sadhuCount">၁၈</em> ဦး</span>
+          </div>
+          <button id="sadhuTapBtn" type="button" class="sadhu-btn">🙏 သာဓုခေါ်မယ်</button>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <input id="rsvpName" type="text" required placeholder="သင့်အမည်" />
+          <div class="form-two">
+            <select id="rsvpStatus">
+              <option value="တက်ရောက်မည်">✓ တက်ရောက်မည်</option>
+              <option value="အဝေးမှ သာဓုခေါ်မည်">🙏 အဝေးမှ သာဓုခေါ်မည်</option>
+            </select>
+            <select id="rsvpCount">
+              <option value="၁ ဦး">ဧည့်သည် ၁ ဦး</option>
+              <option value="၂ ဦး" selected>ဧည့်သည် ၂ ဦး</option>
+              <option value="၃ ဦး+">မိသားစု (၃ ဦး+)</option>
+            </select>
+          </div>
+          <textarea id="rsvpWish" rows="2" required placeholder="သာဓုခေါ်ဆို ဆုမွန်ကောင်းစာ ရေးပေးပါ..."></textarea>
+          <button type="submit" class="submit-btn">🪷 ဆုမွန်ကောင်းစာ ပေးပို့မယ်</button>
+        </form>
+
+        <div id="wishesList" class="wishes-list"></div>
+      </section>
+
+      <footer class="studio-footer">
+        <a href="index.html">← ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</a>
+      </footer>
+    </div>
   </main>
 
-  <footer class="border-t border-[#E5B85B]/20 bg-[#071021] py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#B8C6DF]">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-9 h-9 object-contain" />
-        <div><span class="font-mm-serif font-bold text-[#F8DFA0]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</span> · Shwe Nae Thit Digital Stationery</div>
-      </div>
-      <a href="photo-wall.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0]">📸 Live Photo Wall စမ်းမယ် →</a>
-    </div>
-  </footer>
-
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="bg-[#10203F] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC]">
-      <div class="flex items-center justify-between">
-        <h3 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">ဖိတ်စာ အော်ဒါမှာယူရန်</h3>
-        <button id="closeOrderBtn" type="button" class="w-8 h-8 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
-      </div>
-      <textarea id="orderMsgBox" rows="6" class="w-full p-3.5 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 text-[#FFF9EC] text-xs leading-relaxed"></textarea>
-      <button id="copyOrderBtn" type="button" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">📋 စာသား Copy ကူးမယ်</button>
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="ဓာတ်ပုံကြည့်ရန်">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Preview" />
+      <p id="lightboxCap" class="lightbox-caption"></p>
+      <button id="lightboxClose" type="button" class="lightbox-close">ပိတ်မယ်</button>
     </div>
   </div>
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
+
+  <!-- Toast -->
+  <div id="toast" role="status"></div>
 
   <script>
-    const AHLU_DESIGNS = [
-      {"file": "ahlu-02-shwedagon-procession.html", "badge": "New · ရှင်လောင်းလှည့်", "title": "ရွှေတိဂုံ ရှင်လောင်းလှည့် (Shwedagon Procession)", "desc": "ရွှေတိဂုံစေတီတော်၊ ရွှေကြာကနုတ်မုခ်ဦး နှင့် မြင်းဖြူဆင်ဖြူ ရှင်လောင်းလှည့်ဟန်", "img": "assets/img/hero/a02_ahlu_shwedagon_hero.webp?v=18", "swatches": ["#8C151B", "#D49B1A", "#7EC0EE"]},
-      {"file": "ahlu-03-mandalay-hill.html", "badge": "New · မန္တလေးဟန်", "title": "မန္တလေးတောင် ရှင်လောင်းလှည့် (Mandalay Hill)", "desc": "မန္တလေးတောင်ခြေ ခြင်္သေ့နှစ်ကောင် နှင့် မြန်မာ့ရိုးရာ အိုးစည်ဒိုးပတ် ရှင်လောင်းလှည့်ဟန်", "img": "assets/img/hero/a03_ahlu_mandalay_hero.webp?v=18", "swatches": ["#8E161E", "#C9921C", "#4CA4E0"]},
-      {"file": "ahlu-04-devas-golden-tray.html", "badge": "New · ရွှေမုခ်ဦး", "title": "နတ်သားနှစ်ပါး ပရိက္ခရာစုံ (Golden Arch & Devas)", "desc": "ရွှေကနုတ်မုခ်ဦး၊ နတ်သားနှစ်ပါး နှင့် ရှစ်ပါးပရိက္ခရာ စုံလင်သော မြန်မာ့ရိုးရာဟန်", "img": "assets/img/hero/a04_ahlu_devas_gold_hero.webp?v=18", "swatches": ["#9A161A", "#F4C41A", "#FFFBF0"]},
-      {"file": "ahlu-05-lotus-robe.html", "badge": "New · သပိတ်သင်္ကန်း", "title": "ကြာဖြူသုံးပွင့် နှင့် သင်္ကန်းပရိက္ခရာ (Lotus & Robe)", "desc": "ဗောဓိညောင်ရွက်၊ ကြာဖြူသုံးပွင့် နှင့် သပိတ်သင်္ကန်း ပရိက္ခရာစုံ ကျက်သရေရှိဟန်", "img": "assets/img/hero/a05_ahlu_lotus_robe_hero.webp?v=18", "swatches": ["#8C1419", "#F5C014", "#FFFFFF"]},
-      {"file": "ahlu-06-sky-kanote.html", "badge": "New · ကောင်းကင်ပြာ", "title": "ကောင်းကင်ပြာ ရွှေကနုတ်အလှူ (Sky Blue Kanote)", "desc": "ကောင်းကင်ပြာနောက်ခံ၊ ရွှေကနုတ်နတ်သားနှစ်ပါး နှင့် ကြာပွင့်ဝိုင်း ပရိက္ခရာစုံဟန်", "img": "assets/img/hero/a06_ahlu_sky_kanote_hero.webp?v=18", "swatches": ["#9E141C", "#6CCBF5", "#F2C41A"]},
-      {"file": "ahlu-01-bagan-gold.html", "badge": "Signature · ပုဂံဟန်", "title": "ရွှေထီးနန်းဟန် အလှူတော် (Bagan Golden Merit)", "desc": "ပုဂံမနက်ခင်း ရွှေထီးနှင့် ကြာဖြူ Editorial ဟန် (ရှင်ပြု၊ နားသနှင့် ဆွမ်းကပ်အလှူ)", "img": "assets/img/hero/a01_ahlu_bagan_gold_hero.webp?v=18", "swatches": ["#5A141D", "#C59735", "#FAF6EE"]}
-    ];
+    (function () {
+      'use strict';
 
-    function showToast(m) {
-      const t = document.getElementById('toast');
-      t.textContent = m; t.classList.remove('hidden');
-      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.add('hidden'), 2400);
-    }
+      var EVENT_ISO = '2027-02-21T06:00:00+06:30';
+      var STORAGE_WISHES = 'snt_soonkyway_01_wishes';
+      var STORAGE_SADHU = 'snt_soonkyway_01_sadhu';
+      var MM_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
 
-    function openOrder(item) {
-      document.getElementById('orderMsgBox').value = `မင်္ဂလာပါ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို ✦\n\nရွေးချယ်ထားသည် — ${item}\nပွဲရက် — [ရက်စွဲထည့်ရန်]\n\nဖိတ်စာပြုလုပ်ရန် အသေးစိတ် ဆွေးနွေးလိုပါသည်။`;
-      const m = document.getElementById('orderModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
+      function toMM(num) {
+        return String(num).replace(/\d/g, function (d) { return MM_DIGITS[Number(d)]; });
+      }
 
-    const grid = document.getElementById('ahluGrid');
-    grid.innerHTML = AHLU_DESIGNS.map(d => `
-      <article class="design-card bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 hover:border-[#F5D27A]/70 overflow-hidden flex flex-col shadow-xl transition-all duration-300">
-        <a href="${d.file}" class="block relative aspect-[3/4] overflow-hidden bg-[#091326]">
-          <img src="${d.img}" alt="${d.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#091326]/80 backdrop-blur-md text-[11px] font-bold text-[#F8DFA0] border border-[#E5B85B]/45">${d.badge}</span>
-        </a>
-        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-mm-serif text-[15.5px] font-bold text-[#FFF9EC]">${d.title}</h3>
-              <div class="flex gap-1 shrink-0">${d.swatches.map(s => `<span class="w-3 h-3 rounded-full border border-white/25" style="background:${s}"></span>`).join('')}</div>
-            </div>
-            <p class="text-xs text-[#B8C6DF] leading-relaxed">${d.desc}</p>
-          </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-[#E5B85B]/20">
-            <a href="${d.file}" class="flex-1 py-2 px-3 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] hover:brightness-110 text-[#1B1105] text-xs font-bold text-center transition-all">ဖိတ်စာ ဖွင့်ကြည့်မယ် →</a>
-            <button type="button" data-order-design="${d.title}" class="py-2 px-4 rounded-full bg-[#0B162C] hover:bg-[#192F59] text-[#F8DFA0] border border-[#E5B85B]/45 text-xs font-bold transition-colors">မှာမယ်</button>
-          </div>
-        </div>
-      </article>
-    `).join('');
-    grid.querySelectorAll('[data-order-design]').forEach(b => b.addEventListener('click', () => openOrder(b.dataset.orderDesign)));
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+      }
 
-    document.getElementById('topOrderBtn').addEventListener('click', () => openOrder('အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ (Premium Package)'));
-    document.getElementById('closeOrderBtn').addEventListener('click', () => { document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex'); });
-    document.getElementById('copyOrderBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('orderMsgBox').value).then(() => showToast('✓ Copy ကူးပြီးပါပြီ'));
-    });
+      // Personalized guest name via ?to= or ?guest=
+      var params = new URLSearchParams(window.location.search);
+      var guestParam = params.get('to') || params.get('guest');
+      if (guestParam && guestParam.trim()) {
+        document.getElementById('veilGuestName').textContent = guestParam.trim();
+      }
+
+      // =====================================================
+      // PEACEFUL PENTATONIC TEMPLE CHIME & HARP (Web Audio)
+      // =====================================================
+      var audioCtx = null;
+      var musicPlaying = false;
+      var melodyTimer = null;
+      var soundPill = document.getElementById('soundPill');
+
+      // Serene Myanmar dawn pentatonic scale (C4 D4 E4 G4 A4 C5 D5 E5)
+      var MELODY = [
+        { f: 523.25, d: 1.4 }, { f: 659.25, d: 1.2 }, { f: 587.33, d: 1.4 }, { f: 440.00, d: 1.6 },
+        { f: 392.00, d: 1.4 }, { f: 440.00, d: 1.2 }, { f: 523.25, d: 2.0 }, { f: 329.63, d: 1.5 },
+        { f: 392.00, d: 1.3 }, { f: 523.25, d: 1.3 }, { f: 587.33, d: 1.5 }, { f: 659.25, d: 2.0 },
+        { f: 523.25, d: 1.5 }, { f: 440.00, d: 1.4 }, { f: 392.00, d: 2.2 }
+      ];
+      var noteIdx = 0;
+
+      function playChimeNote(freq, dur) {
+        if (!audioCtx || !musicPlaying) return;
+        var now = audioCtx.currentTime;
+
+        // Main warm sine chime
+        var osc1 = audioCtx.createOscillator();
+        var gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        gain1.gain.setValueAtTime(0.0001, now);
+        gain1.gain.exponentialRampToValueAtTime(0.065, now + 0.06);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.45);
+
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + dur * 1.5);
+
+        // Soft temple overtone shimmer
+        var osc2 = audioCtx.createOscillator();
+        var gain2 = audioCtx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.exponentialRampToValueAtTime(0.015, now + 0.04);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.9);
+
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now);
+        osc2.stop(now + dur);
+      }
+
+      function scheduleNextNote() {
+        if (!musicPlaying) return;
+        var item = MELODY[noteIdx % MELODY.length];
+        noteIdx++;
+        playChimeNote(item.f, item.d);
+        melodyTimer = setTimeout(scheduleNextNote, item.d * 780);
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+          if (!musicPlaying) {
+            musicPlaying = true;
+            soundPill.textContent = '♫';
+            soundPill.classList.add('playing');
+            scheduleNextNote();
+          }
+        } catch (e) {}
+      }
+
+      function stopMusic() {
+        musicPlaying = false;
+        clearTimeout(melodyTimer);
+        soundPill.textContent = '🔇';
+        soundPill.classList.remove('playing');
+      }
+
+      soundPill.addEventListener('click', function () {
+        if (musicPlaying) { stopMusic(); } else { startMusic(); }
+      });
+
+      // =====================================================
+      // FLOATING LOTUS PETALS + GOLDEN MERIT SPARKLES
+      // =====================================================
+      function initLotusParticles() {
+        var layer = document.getElementById('lotusLayer');
+        if (layer.childElementCount > 0) return;
+
+        // 16 falling soft pink lotus petals
+        for (var i = 0; i < 16; i++) {
+          var p = document.createElement('div');
+          p.className = 'petal-el';
+          var size = 12 + Math.random() * 12;
+          p.style.left = (Math.random() * 100) + '%';
+          p.style.width = size + 'px';
+          p.style.height = (size * 1.35) + 'px';
+          p.style.animationDuration = (9 + Math.random() * 8) + 's';
+          p.style.animationDelay = (Math.random() * 9) + 's';
+          p.innerHTML = '<svg viewBox="0 0 24 32" width="100%" height="100%"><path d="M12 1C18 8 22 18 12 31C2 18 6 8 12 1Z" fill="' +
+            (i % 2 === 0 ? '#F2B8BE' : '#F8D4D8') + '" opacity="0.82"/></svg>';
+          layer.appendChild(p);
+        }
+
+        // 12 rising golden merit light orbs
+        for (var j = 0; j < 12; j++) {
+          var orb = document.createElement('div');
+          orb.className = 'merit-orb';
+          var d = 6 + Math.random() * 8;
+          orb.style.left = (5 + Math.random() * 90) + '%';
+          orb.style.width = d + 'px';
+          orb.style.height = d + 'px';
+          orb.style.animationDuration = (10 + Math.random() * 9) + 's';
+          orb.style.animationDelay = (Math.random() * 8) + 's';
+          layer.appendChild(orb);
+        }
+        layer.classList.add('active');
+      }
+
+      // =====================================================
+      // SMOOTH AUTO-SCROLL (Touch-to-Pause + 5s Auto-Resume)
+      // =====================================================
+      var autoScrollActive = false;
+      var autoScrollPaused = false;
+      var resumeTimer = null;
+      var rafId = null;
+      var lastTs = 0;
+      var isTyping = false;
+
+      function pauseAutoScrollFor5s() {
+        if (!autoScrollActive) return;
+        autoScrollPaused = true;
+        clearTimeout(resumeTimer);
+        if (!isTyping) {
+          resumeTimer = setTimeout(function () {
+            autoScrollPaused = false;
+            lastTs = 0;
+          }, 5000);
+        }
+      }
+
+      function stepScroll(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollPaused && !isTyping) {
+          if (lastTs) {
+            var dt = Math.min(ts - lastTs, 60);
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (window.scrollY < maxScroll - 2) {
+              window.scrollBy(0, dt * 0.036);
+            }
+          }
+          lastTs = ts;
+        } else {
+          lastTs = 0;
+        }
+        rafId = requestAnimationFrame(stepScroll);
+      }
+
+      function startAutoScroll() {
+        if (autoScrollActive) return;
+        autoScrollActive = true;
+        autoScrollPaused = false;
+        setTimeout(function () {
+          rafId = requestAnimationFrame(stepScroll);
+        }, 1600);
+      }
+
+      ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, pauseAutoScrollFor5s, { passive: true });
+      });
+
+      document.querySelectorAll('input, textarea, select').forEach(function (el) {
+        el.addEventListener('focus', function () {
+          isTyping = true;
+          autoScrollPaused = true;
+          clearTimeout(resumeTimer);
+        });
+        el.addEventListener('blur', function () {
+          isTyping = false;
+          pauseAutoScrollFor5s();
+        });
+      });
+
+      // =====================================================
+      // OPEN INVITATION VEIL
+      // =====================================================
+      var opened = false;
+      var veilEl = document.getElementById('lotusVeil');
+      var invMain = document.getElementById('invMain');
+      var meritVideo = document.getElementById('meritVideo');
+
+      meritVideo.addEventListener('canplay', function () {
+        meritVideo.classList.add('ready');
+      });
+      meritVideo.addEventListener('error', function () {
+        meritVideo.classList.remove('ready');
+      });
+
+      function openInvitation() {
+        if (opened) return;
+        opened = true;
+        invMain.classList.add('visible');
+        veilEl.classList.add('veil-open');
+        soundPill.classList.add('show');
+        initLotusParticles();
+        startMusic();
+
+        if (meritVideo) {
+          var playPromise = meritVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        }
+
+        setTimeout(function () {
+          veilEl.style.display = 'none';
+          initScrollReveal();
+          startAutoScroll();
+        }, 700);
+      }
+
+      document.getElementById('lotusSealBtn').addEventListener('click', openInvitation);
+      document.getElementById('openInviteBtn').addEventListener('click', openInvitation);
+
+      // =====================================================
+      // SCROLL REVEAL
+      // =====================================================
+      function initScrollReveal() {
+        var targets = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          targets.forEach(function (t) { obs.observe(t); });
+        } else {
+          targets.forEach(function (t) { t.classList.add('in-view'); });
+        }
+      }
+
+      // =====================================================
+      // LIVE MYANMAR COUNTDOWN
+      // =====================================================
+      function updateCountdown() {
+        var diff = Math.max(0, new Date(EVENT_ISO).getTime() - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cdDays').textContent = toMM(d);
+        document.getElementById('cdHours').textContent = toMM(h);
+        document.getElementById('cdMins').textContent = toMM(m);
+        document.getElementById('cdSecs').textContent = toMM(s);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // =====================================================
+      // CALENDAR .ICS EXPORT
+      // =====================================================
+      document.getElementById('saveCalBtn').addEventListener('click', function () {
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Shwe Nae Thit//Morning Merit//MY',
+          'BEGIN:VEVENT',
+          'DTSTART:20270220T233000Z',
+          'DTEND:20270221T033000Z',
+          'SUMMARY:မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို · မင်္ဂလာဦးဆွမ်းကျွေး',
+          'LOCATION:မဟာဝိဇယဓမ္မာရုံ၊ ဗဟန်းမြို့နယ်၊ ရန်ကုန်မြို့',
+          'DESCRIPTION:မင်္ဂလာဦး အရုဏ်ဆွမ်း ဆက်ကပ်လှူဒါန်းပွဲနှင့် နံနက်စာ ဧည့်ခံပွဲ',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'soonkyway-morning-merit.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📅 ပြက္ခဒိန်ထဲသို့ သိမ်းဆည်းပြီးပါပြီ');
+      });
+
+      // =====================================================
+      // LIGHTBOX GALLERY
+      // =====================================================
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCap = document.getElementById('lightboxCap');
+
+      document.querySelectorAll('.bento-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lightboxImg.src = btn.getAttribute('data-src');
+          lightboxCap.textContent = btn.getAttribute('data-cap') || '';
+          lightbox.classList.add('open');
+          pauseAutoScrollFor5s();
+        });
+      });
+      function closeLightbox() { lightbox.classList.remove('open'); }
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+
+      // =====================================================
+      // SADHU COUNTER & WISHES FORM
+      // =====================================================
+      var sadhuCountEl = document.getElementById('sadhuCount');
+      var sadhuCount = Number(localStorage.getItem(STORAGE_SADHU) || 18);
+      sadhuCountEl.textContent = toMM(sadhuCount);
+
+      document.getElementById('sadhuTapBtn').addEventListener('click', function () {
+        sadhuCount += 1;
+        localStorage.setItem(STORAGE_SADHU, String(sadhuCount));
+        sadhuCountEl.textContent = toMM(sadhuCount);
+        showToast('🙏 သာဓု... သာဓု... သာဓု ခေါ်ဆိုအပ်ပါသည်');
+      });
+
+      var DEFAULT_WISHES = [
+        { name: 'ဦးမင်းသူနှင့် မိသားစု', status: 'တက်ရောက်မည်', count: '၂ ဦး', wish: 'မင်္ဂလာဦးကုသိုလ်တော်အတွက် သာဓု သုံးကြိမ်ခေါ်ဆိုအပ်ပါသည်။ ထာဝရ အေးချမ်းပျော်ရွှင်ကြပါစေ။' },
+        { name: 'မသဇင်အေး', status: 'တက်ရောက်မည်', count: '၁ ဦး', wish: 'မင်္ဂလာနံနက်ခင်း ကုသိုလ်ပွဲကို ဝမ်းမြောက်စွာ တက်ရောက်ပါမယ်ရှင့်။ သာဓု သာဓု သာဓုပါ။' }
+      ];
+
+      function loadWishes() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_WISHES) || 'null');
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch (e) {}
+        return DEFAULT_WISHES.slice();
+      }
+
+      function renderWishes() {
+        var list = document.getElementById('wishesList');
+        var items = loadWishes();
+        list.innerHTML = '';
+        items.forEach(function (w) {
+          var card = document.createElement('div');
+          card.className = 'wish-item';
+
+          var head = document.createElement('div');
+          head.className = 'wish-head';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = 'wish-name';
+          nameEl.textContent = w.name;
+
+          var pillEl = document.createElement('span');
+          pillEl.className = 'wish-pill';
+          pillEl.textContent = w.status + ' · ' + w.count;
+
+          var bodyEl = document.createElement('p');
+          bodyEl.className = 'wish-body';
+          bodyEl.textContent = w.wish;
+
+          head.appendChild(nameEl);
+          head.appendChild(pillEl);
+          card.appendChild(head);
+          card.appendChild(bodyEl);
+          list.appendChild(card);
+        });
+      }
+      renderWishes();
+
+      document.getElementById('rsvpForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('rsvpName').value.trim();
+        var status = document.getElementById('rsvpStatus').value;
+        var count = document.getElementById('rsvpCount').value;
+        var wish = document.getElementById('rsvpWish').value.trim();
+        if (!name || !wish) return;
+
+        var items = loadWishes();
+        items.unshift({ name: name, status: status, count: count, wish: wish });
+        localStorage.setItem(STORAGE_WISHES, JSON.stringify(items));
+        renderWishes();
+        e.target.reset();
+        showToast('🪷 သာဓုခေါ်ဆို ဆုမွန်ကောင်းစာ ပေးပို့ပြီးပါပြီ');
+      });
+    })();
   </script>
 </body>
 </html>
