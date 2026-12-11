@@ -1004,9 +1004,6 @@
   <!-- Ambient Floating Lotus Petals & Golden Merit Sparkles -->
   <div id="lotusLayer" aria-hidden="true"></div>
 
-  <!-- Discreet Top-Right Sound Toggle -->
-  <button id="soundPill" type="button" aria-label="တီးလုံးသံ အဖွင့်အပိတ်" title="တီးလုံးသံ အဖွင့်အပိတ်">♫</button>
-
   <!-- 1. GOLDEN LOTUS RING OPENING VEIL -->
   <section id="lotusVeil" aria-label="ဖိတ်စာအဖုံး">
     <img src="assets/img/hero/s01_soon_kyway_hero.webp" alt="" aria-hidden="true" class="veil-bg-blur" />
@@ -1273,7 +1270,7 @@
       var audioCtx = null;
       var musicPlaying = false;
       var melodyTimer = null;
-      var soundPill = document.getElementById('soundPill');
+      
 
       // Serene Myanmar dawn pentatonic scale (C4 D4 E4 G4 A4 C5 D5 E5)
       var MELODY = [
@@ -1337,8 +1334,8 @@
           if (audioCtx.state === 'suspended') { audioCtx.resume(); }
           if (!musicPlaying) {
             musicPlaying = true;
-            soundPill.textContent = '♫';
-            soundPill.classList.add('playing');
+            
+            
             scheduleNextNote();
           }
         } catch (e) {}
@@ -1347,8 +1344,8 @@
       function stopMusic() {
         musicPlaying = false;
         clearTimeout(melodyTimer);
-        soundPill.textContent = '🔇';
-        soundPill.classList.remove('playing');
+        
+        
       }
 
       soundPill.addEventListener('click', function () {
@@ -1416,7 +1413,7 @@
 
       function stepScroll(ts) {
         if (!autoScrollActive) return;
-        if (!autoScrollPaused && !isTyping) {
+        if (!autoScrollPaused && !isTyping && !document.hidden && !lightbox.classList.contains('open')) {
           if (lastTs) {
             var dt = Math.min(ts - lastTs, 60);
             var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1471,12 +1468,18 @@
         meritVideo.classList.remove('ready');
       });
 
+      
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stopMusic(); }
+        else if (opened) { startMusic(); pauseAutoScrollFor5s(); }
+      });
+
       function openInvitation() {
         if (opened) return;
         opened = true;
         invMain.classList.add('visible');
         veilEl.classList.add('veil-open');
-        soundPill.classList.add('show');
+        
         initLotusParticles();
         startMusic();
 
@@ -1578,7 +1581,7 @@
           pauseAutoScrollFor5s();
         });
       });
-      function closeLightbox() { lightbox.classList.remove('open'); }
+      function closeLightbox() { lightbox.classList.remove('open'); pauseAutoScrollFor5s(); }
       document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
 

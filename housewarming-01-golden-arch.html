@@ -15,7 +15,7 @@
   <style>
     :root{--bg:#F6F1E7;--paper:#FFFDF8;--teak:#261B12;--teak-soft:#4A3728;--sage:#254336;--sage-light:#E9F0EC;--brass:#C2943D;--brass-soft:#E6CFA0;--ink:#2A2018;--muted:#6E5D4B;--line:rgba(194,148,61,.32)}
     *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-    body{font-family:'Padauk',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+    body{overflow-x:hidden;font-family:'Padauk',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
     .font-en{font-family:'Cormorant Garamond',Georgia,serif}.font-mm{font-family:'Noto Serif Myanmar','Padauk',serif}
     .door-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#1B130C;overflow:hidden;transition:opacity .7s ease,visibility .7s ease}
     .door-overlay.is-open{opacity:0;visibility:hidden;pointer-events:none}
@@ -309,14 +309,47 @@ function startHomeMusic(){
 }
 function stopHomeMusic(){clearInterval(hwMusicTimer);hwMusicTimer=null;if(hwAudioCtx)hwAudioCtx.suspend().catch(()=>{});}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHomeMusic();else if(hwOpened)startHomeMusic();});
-      document.getElementById('openDoorBtn').addEventListener('click',()=>{hwOpened=true;startShweNgweRain();startHomeMusic();ov.classList.add('opening');if(v){v.muted=true;v.loop=true;v.play().catch(()=>{})}setTimeout(()=>ov.classList.add('is-open'),780)});
+      document.getElementById('openDoorBtn').addEventListener('click',()=>{hwOpened=true;startShweNgweRain();startHomeMusic();startHwAutoScroll();ov.classList.add('opening');if(v){v.muted=true;v.loop=true;v.play().catch(()=>{})}setTimeout(()=>ov.classList.add('is-open'),780)});
       function tick(){const d=Math.max(0,new Date(EVENT_DATE_ISO).getTime()-Date.now());document.getElementById('cdDays').textContent=toMM(Math.floor(d/86400000));document.getElementById('cdHours').textContent=toMM(Math.floor((d%86400000)/3600000));document.getElementById('cdMins').textContent=toMM(Math.floor((d%3600000)/60000));document.getElementById('cdSecs').textContent=toMM(Math.floor((d%60000)/1000))}
       tick();setInterval(tick,1000);
       document.getElementById('saveCalBtn').addEventListener('click',()=>{const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shwe Nae Thit//Housewarming//MY','BEGIN:VEVENT','DTSTART:'+f(EVENT_DATE_ISO),'DTEND:'+f(EVENT_END_ISO),'SUMMARY:အိမ်သစ်တက်မင်္ဂလာ နှင့် ပရိတ်တရားတော်နာ','LOCATION:အမှတ် (၂၈)၊ သပြေလမ်း၊ ရန်ကင်းမြို့နယ်၊ ရန်ကုန်မြို့','END:VEVENT','END:VCALENDAR'].join('\r\n');const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='housewarming-invitation.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast('✓ ပြက္ခဒိန်ဖိုင် သိမ်းဆည်းပြီးပါပြီ')});
       const lb=document.getElementById('lightbox'),li=document.getElementById('lightboxImg'),lc=document.getElementById('lightboxCap');
       document.querySelectorAll('.gallery-btn').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');li.src=i?i.currentSrc||i.src:b.dataset.src;lc.textContent=b.dataset.cap||'';lb.classList.add('open')}));
-      document.getElementById('lightboxClose').addEventListener('click',()=>lb.classList.remove('open'));
-      lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+      document.getElementById('lightboxClose').addEventListener('click',()=>{lb.classList.remove('open');hwPauseFor5s();});
+      lb.addEventListener('click',e=>{if(e.target===lb){lb.classList.remove('open');hwPauseFor5s();}});
+
+let hwAutoActive=false,hwAutoPaused=false,hwResumeTimer=null,hwLastTs=0,hwTyping=false;
+function hwPauseFor5s(){
+  if(!hwAutoActive)return;
+  hwAutoPaused=true;
+  clearTimeout(hwResumeTimer);
+  if(!hwTyping && !lb.classList.contains('open')){
+    hwResumeTimer=setTimeout(()=>{hwAutoPaused=false;hwLastTs=0;},5000);
+  }
+}
+function hwStepScroll(ts){
+  if(!hwAutoActive)return;
+  if(!hwAutoPaused && !hwTyping && !document.hidden && !lb.classList.contains('open')){
+    if(hwLastTs){
+      const dt=Math.min(ts-hwLastTs,60);
+      const maxY=document.documentElement.scrollHeight-window.innerHeight;
+      if(window.scrollY<maxY-2) window.scrollBy(0,dt*0.036);
+    }
+    hwLastTs=ts;
+  }else{hwLastTs=0;}
+  requestAnimationFrame(hwStepScroll);
+}
+function startHwAutoScroll(){
+  if(hwAutoActive)return;
+  hwAutoActive=true;hwAutoPaused=false;
+  setTimeout(()=>requestAnimationFrame(hwStepScroll),1400);
+}
+['touchstart','wheel','mousedown','keydown'].forEach(ev=>window.addEventListener(ev,hwPauseFor5s,{passive:true}));
+document.querySelectorAll('input,textarea,select').forEach(el=>{
+  el.addEventListener('focus',()=>{hwTyping=true;hwAutoPaused=true;clearTimeout(hwResumeTimer);});
+  el.addEventListener('blur',()=>{hwTyping=false;hwPauseFor5s();});
+});
+
       document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();showToast('✦ ဆုမွန်ကောင်းစာ ပေးပို့မှုအတွက် အထူးကျေးဇူးတင်ပါသည်');e.target.reset()});
     })();
   </script>

@@ -1079,9 +1079,6 @@
   <!-- Ambient Champagne Shimmer & Rose Petals -->
   <div id="shimmerLayer" aria-hidden="true"></div>
 
-  <!-- Discreet Top-Right Sound Toggle -->
-  <button id="soundPill" type="button" aria-label="တီးလုံးသံ အဖွင့်အပိတ်" title="တီးလုံးသံ အဖွင့်အပိတ်">♫</button>
-
   <!-- 1. DIAMOND RING SEAL OPENING VEIL -->
   <section id="ringVeil" aria-label="ဖိတ်စာအဖုံး">
     <img src="assets/img/hero/e01_engagement_hero.webp" alt="" aria-hidden="true" class="veil-bg-blur" />
@@ -1398,7 +1395,7 @@
       var audioCtx = null;
       var musicPlaying = false;
       var melodyTimer = null;
-      var soundPill = document.getElementById('soundPill');
+      
 
       // Warm romantic F-major music-box waltz notes
       var MELODY = [
@@ -1461,8 +1458,8 @@
           if (audioCtx.state === 'suspended') { audioCtx.resume(); }
           if (!musicPlaying) {
             musicPlaying = true;
-            soundPill.textContent = '♫';
-            soundPill.classList.add('playing');
+            
+            
             scheduleNextNote();
           }
         } catch (e) {}
@@ -1471,8 +1468,8 @@
       function stopMusic() {
         musicPlaying = false;
         clearTimeout(melodyTimer);
-        soundPill.textContent = '🔇';
-        soundPill.classList.remove('playing');
+        
+        
       }
 
       soundPill.addEventListener('click', function () {
@@ -1537,7 +1534,7 @@
 
       function stepScroll(ts) {
         if (!autoScrollActive) return;
-        if (!autoScrollPaused && !isTyping) {
+        if (!autoScrollPaused && !isTyping && !document.hidden && !lightbox.classList.contains('open')) {
           if (lastTs) {
             var dt = Math.min(ts - lastTs, 60);
             var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1590,12 +1587,18 @@
         engVideo.classList.remove('ready');
       });
 
+      
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stopMusic(); }
+        else if (opened) { startMusic(); pauseAutoScrollFor5s(); }
+      });
+
       function openInvitation() {
         if (opened) return;
         opened = true;
         invMain.classList.add('visible');
         veilEl.classList.add('veil-open');
-        soundPill.classList.add('show');
+        
         initShimmerLayer();
         startMusic();
 
@@ -1697,7 +1700,7 @@
           pauseAutoScrollFor5s();
         });
       });
-      function closeLightbox() { lightbox.classList.remove('open'); }
+      function closeLightbox() { lightbox.classList.remove('open'); pauseAutoScrollFor5s(); }
       document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
 
