@@ -333,7 +333,7 @@ function hwStepScroll(ts){
     if(hwLastTs){
       const dt=Math.min(ts-hwLastTs,60);
       const maxY=document.documentElement.scrollHeight-window.innerHeight;
-      if(window.scrollY<maxY-2) window.scrollBy(0,dt*0.036);
+      if(window.scrollY<maxY-2){document.documentElement.style.scrollBehavior='auto';hwScrollAcc+=dt*0.036;if(hwScrollAcc>=1){const s=Math.floor(hwScrollAcc);hwScrollAcc-=s;window.scrollBy(0,s);}}
     }
     hwLastTs=ts;
   }else{hwLastTs=0;}

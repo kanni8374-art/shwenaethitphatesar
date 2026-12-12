@@ -119,7 +119,7 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" src="assets/videos/mobile/w11_emerald_gold_floral_video.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" muted loop playsinline preload="none" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
+      <video id="heroVideo" src="assets/videos/mobile/w11_emerald_gold_floral_video.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" muted loop playsinline preload="auto" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
       <picture><source media="(max-width: 640px)" srcset="assets/img/mobile/w11_emerald_gold_floral_hero.webp" /><img id="heroFallbackImg" src="assets/img/hero/w11_emerald_gold_floral_hero.webp" width="543" height="701" alt="မြစိမ်းရွှေပန်း ခမ်းနားဟန်" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" /></picture>
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
 
@@ -400,6 +400,6 @@
   <script>
     window.INV_CONFIG = { code: "w11_emerald_gold_floral", particles: "ivory", dateIso: "2027-02-22T09:00:00+06:30", demo: true, endIso: "2027-02-22T11:00:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js?v=21"></script>
+  <script src="assets/js/invitation.js?v=22"></script>
 </body>
 </html>

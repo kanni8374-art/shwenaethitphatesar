@@ -117,7 +117,7 @@
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Plays talking baby video when added, or Ken Burns portrait seamlessly) -->
     <header class="sticky top-0 z-30 h-[40vh] min-h-[280px] max-h-[370px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" src="assets/videos/b01_birthday_candlelit_video.mp4?v=9" class="w-full h-full object-cover object-[50%_48%]" preload="none" muted loop playsinline webkit-playsinline poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9"></video>
+      <video id="heroVideo" src="assets/videos/b01_birthday_candlelit_video.mp4?v=9" class="w-full h-full object-cover object-[50%_48%]" preload="auto" muted loop playsinline webkit-playsinline poster="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9"></video>
       <img id="heroFallbackImg" src="assets/img/hero/b01_birthday_candlelit_hero.webp?v=9" alt="မရွှေရည်ဖူး (၁) နှစ်ပြည့် မွေးနေ့" class="hidden w-full h-full object-cover object-[50%_48%] animate-kenburns" />
       <button id="videoSoundPill" type="button" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#E9CE96]/55 text-[#FFF9EE] text-[11px] font-bold shadow-md flex items-center gap-1">🔊 <span id="videoSoundPillText">အသံ ဖွင့်</span></button>
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(38,10,19,0.22) 0%, rgba(38,10,19,0.0) 48%, rgba(38,10,19,0.72) 80%, rgba(28,8,14,0.94) 100%);"></div>
@@ -344,6 +344,6 @@
       videoHasAudio: true
     };
   </script>
-  <script src="assets/js/invitation.js?v=20"></script>
+  <script src="assets/js/invitation.js?v=22"></script>
 </body>
 </html>

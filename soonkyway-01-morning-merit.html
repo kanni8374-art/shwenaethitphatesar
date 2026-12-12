@@ -1392,7 +1392,7 @@
       // =====================================================
       // SMOOTH AUTO-SCROLL (Touch-to-Pause + 5s Auto-Resume)
       // =====================================================
-      var autoScrollActive = false;
+      var autoScrollActive = false, autoScrollAcc = 0;
       var autoScrollPaused = false;
       var resumeTimer = null;
       var rafId = null;
@@ -1418,7 +1418,13 @@
             var dt = Math.min(ts - lastTs, 60);
             var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             if (window.scrollY < maxScroll - 2) {
-              window.scrollBy(0, dt * 0.036);
+              document.documentElement.style.scrollBehavior = 'auto';
+          autoScrollAcc += dt * 0.036;
+          if (autoScrollAcc >= 1) {
+            var stepPx = Math.floor(autoScrollAcc);
+            autoScrollAcc -= stepPx;
+            window.scrollBy(0, stepPx);
+          }
             }
           }
           lastTs = ts;

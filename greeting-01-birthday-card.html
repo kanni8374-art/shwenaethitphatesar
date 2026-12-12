@@ -443,7 +443,7 @@
       </div>
       <div class="flex items-center gap-1.5">
         <button id="loopToggleBtn" type="button" class="liquid-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold">⏸ Loop</button>
-        <button id="musicBtn" type="button" class="liquid-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold">♫ <span id="musicLbl">ပိတ်</span></button>
+        <button id="musicBtn" style="display:none !important;" type="button" class="liquid-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold">♫ <span id="musicLbl">ပိတ်</span></button>
       </div>
     </div>
 
@@ -1482,6 +1482,57 @@
       }
       initCardBalloons();
       applyStateToUI();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var active = false, paused = false, lastTs = 0, acc = 0, resumeTimer = null;
+      function isBlocked() {
+        var a = document.activeElement;
+        return document.hidden || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT'));
+      }
+      function step(ts) {
+        if (!active) return;
+        if (!paused && !isBlocked()) {
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(80, Math.max(0, ts - lastTs));
+          lastTs = ts;
+          var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          if (maxY > 20 && window.scrollY < maxY - 2) {
+            document.documentElement.style.scrollBehavior = 'auto';
+            acc += dt * 0.032;
+            if (acc >= 1) {
+              var s = Math.floor(acc);
+              acc -= s;
+              window.scrollBy(0, s);
+            }
+          }
+        } else {
+          lastTs = ts;
+        }
+        requestAnimationFrame(step);
+      }
+      function pause5s() {
+        if (!active) return;
+        paused = true;
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(function () { paused = false; lastTs = 0; }, 5000);
+      }
+      ['touchstart', 'wheel', 'pointerdown'].forEach(function (ev) {
+        window.addEventListener(ev, pause5s, { passive: true });
+      });
+      function begin() {
+        if (active) return;
+        setTimeout(function () {
+          active = true; lastTs = 0; acc = 0;
+          requestAnimationFrame(step);
+        }, 900);
+      }
+      var b1 = document.getElementById('openEnvBtn');
+      var b2 = document.getElementById('openEnvTextBtn');
+      if (b1) b1.addEventListener('click', begin);
+      if (b2) b2.addEventListener('click', begin);
     })();
   </script>
 </body>

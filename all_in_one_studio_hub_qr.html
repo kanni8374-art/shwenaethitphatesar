@@ -1148,7 +1148,7 @@
 
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color:var(--inv-bg);">
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color:var(--inv-accent-soft);">
-      ${clipUrl ? `<video id="heroVideo" src="${esc(clipUrl)}" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" preload="none" muted loop playsinline></video>` : ''}
+      ${clipUrl ? `<video id="heroVideo" src="${esc(clipUrl)}" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" preload="auto" muted loop playsinline></video>` : ''}
       <img id="heroFallbackImg" src="${heroSrc}" alt="${esc(fullTitle)}" class="w-full h-full object-cover object-center animate-kenburns" />
       <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(20,6,4,0.22) 0%,rgba(20,6,4,0.1) 42%,rgba(20,6,4,0.82) 82%,rgba(16,4,4,0.96) 100%);"></div>
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
@@ -1244,7 +1244,7 @@
   <script>
     window.INV_CONFIG = ${eventConfig};
   <\/script>
-  <script src="${assetPrefix}assets/js/invitation.js?v=21"><\/script>
+  <script src="${assetPrefix}assets/js/invitation.js?v=22"><\/script>
   <script>
     (function(){
       var p = new URLSearchParams(window.location.search);
