@@ -1,6 +1,6 @@
 {
   "studio": "ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "themes": [
     {
       "key": "w01",
@@ -640,6 +640,87 @@
       "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
       "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
       "og": "assets/img/og/c01_corporate_gala_og.jpg"
+    },
+    {
+      "key": "w16",
+      "group": "မင်္ဂလာဆောင် (V-VIP)",
+      "label": "w16 — နန်းတွင်း ကြက်သွေးရွှေ V-VIP (Imperial Burgundy)",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#FAF5EB",
+      "card": "#FFFFFF",
+      "primary": "#4A0A14",
+      "accent": "#C69738",
+      "soft": "#E9CE8A",
+      "ink": "#241614",
+      "muted": "#6E5854",
+      "hero": "w16_vvip_burgundy.webp",
+      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
+      "gal2": "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
+      "og": "w16_vvip_burgundy.webp",
+      "gallery": [
+        "w16_vvip_burgundy.webp",
+        "assets/img/gallery/w01_royal_gold_gal1.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
+        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
+        "assets/img/gallery/w01_royal_gold_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp"
+      ],
+      "video": "w16_vvip_burgundy_video.mp4"
+    },
+    {
+      "key": "w17",
+      "group": "မင်္ဂလာဆောင် (V-VIP)",
+      "label": "w17 — မြစိမ်းနန်းတော် ရှန်ပိန်ရွှေ V-VIP (Emerald Palace)",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#F4F8F4",
+      "card": "#FFFFFF",
+      "primary": "#0C3829",
+      "accent": "#C39A42",
+      "soft": "#E6CE8F",
+      "ink": "#16241E",
+      "muted": "#53695F",
+      "hero": "w17_vvip_emerald.webp",
+      "gal1": "assets/img/gallery/w02_emerald_twilight_gal1.webp",
+      "gal2": "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+      "og": "w17_vvip_emerald.webp",
+      "gallery": [
+        "w17_vvip_emerald.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
+        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
+        "assets/img/gallery/w04_classic_ivory_gal1.webp",
+        "assets/img/gallery/w04_classic_ivory_gal2.webp",
+        "assets/img/gallery/w01_royal_gold_gal2.webp"
+      ],
+      "video": "w17_vvip_emerald_video.mp4"
+    },
+    {
+      "key": "w18",
+      "group": "မင်္ဂလာဆောင် (V-VIP)",
+      "label": "w18 — ညနီလာနှင့် နှင်းဆီရွှေ V-VIP (Midnight Sapphire)",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#F9F6F5",
+      "card": "#FFFFFF",
+      "primary": "#112244",
+      "accent": "#C78B7B",
+      "soft": "#E9C3B4",
+      "ink": "#182032",
+      "muted": "#5C6478",
+      "hero": "w18_vvip_sapphire.webp",
+      "gal1": "assets/img/gallery/w03_midnight_silver_gal1.webp",
+      "gal2": "assets/img/gallery/w03_midnight_silver_gal2.webp",
+      "og": "w18_vvip_sapphire.webp",
+      "gallery": [
+        "w18_vvip_sapphire.webp",
+        "assets/img/gallery/w03_midnight_silver_gal1.webp",
+        "assets/img/gallery/w03_midnight_silver_gal2.webp",
+        "assets/img/gallery/w07_dusty_rose_gal1.webp",
+        "assets/img/gallery/w07_dusty_rose_gal2.webp",
+        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+      ],
+      "video": "w18_vvip_sapphire_video.mp4"
     }
   ]
 }
