@@ -195,6 +195,125 @@
       .env-1, .env-3 { width: 40px; }
       .env-2 { display: none; }
     }
+  
+    .snt-bespoke-card {
+      position: relative;
+      margin: 0 auto 2.75rem;
+      padding: 2rem 1.35rem;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(229,184,91,0.12) 0%, rgba(16,32,63,0.92) 48%, rgba(9,19,38,0.96) 100%);
+      border: 1px solid rgba(229,184,91,0.38);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,244,210,0.18);
+      overflow: hidden;
+    }
+    .snt-bespoke-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, 65%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #F5D27A, transparent);
+    }
+    .snt-bespoke-head {
+      max-width: 760px;
+      margin: 0 auto 1.75rem;
+      text-align: center;
+    }
+    .snt-bespoke-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(229,184,91,0.13);
+      border: 1px solid rgba(229,184,91,0.45);
+      color: #F8DFA0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .snt-bespoke-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #FFF9EC;
+      margin: 0 0 12px;
+    }
+    .snt-bespoke-title span {
+      color: #F5D27A;
+    }
+    .snt-bespoke-desc {
+      font-size: 0.875rem;
+      line-height: 1.95;
+      color: #C8D4EB;
+      margin: 0;
+    }
+    .snt-bespoke-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .snt-bespoke-item {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(7,16,33,0.72);
+      border: 1px solid rgba(229,184,91,0.22);
+      text-align: left;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .snt-bespoke-item:hover {
+      border-color: rgba(245,210,122,0.55);
+      transform: translateY(-2px);
+    }
+    .snt-bespoke-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .snt-bespoke-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(200,150,50,0.28), rgba(245,210,122,0.14));
+      border: 1px solid rgba(245,210,122,0.5);
+      color: #F8DFA0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .snt-bespoke-item h4 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #F8DFA0;
+      margin: 0;
+    }
+    .snt-bespoke-item p {
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: #B8C6DF;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .snt-bespoke-card {
+        padding: 2.5rem 2.5rem;
+      }
+      .snt-bespoke-title {
+        font-size: 1.5rem;
+      }
+      .snt-bespoke-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
   </style>
 </head>
 <body class="studio-navy min-h-screen">
@@ -404,35 +523,41 @@
       </div>
 
       <!-- BESPOKE CUSTOMIZATION VALUE BANNER (ALL INVITATIONS) -->
-      <div class="mb-10 rounded-3xl bg-gradient-to-br from-[#132547] via-[#0E1B36] to-[#0A1429] border border-[#E5B85B]/45 p-6 sm:p-8 shadow-[0_14px_40px_rgba(0,0,0,0.35)]">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div class="space-y-2.5 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5B85B]/15 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
-              ✦ Bespoke Design Service · စိတ်တိုင်းကျ ပြင်ဆင်ဖန်တီးမှု
-            </span>
-            <h3 class="font-mm-serif text-lg sm:text-xl font-bold text-[#FFF9EC] leading-relaxed">
-              နမူနာဒီဇိုင်းအားလုံးကို မိတ်ဆွေတို့ စိတ်တိုင်းကျ <span class="text-[#F5D27A]">၁၀၀% Customize</span> ပြန်လည်ဖန်တီးပေးပါသည်
-            </h3>
-            <p class="text-xs sm:text-sm text-[#C8D4EB] leading-[1.85]">
-              ဤနေရာတွင် ပြသထားသော မင်္ဂလာဆောင်၊ စေ့စပ်၊ အလှူတော်၊ ဆွမ်းကျွေး၊ အိမ်သစ်တက် နှင့် အခမ်းအနား ဖိတ်စာဒီဇိုင်းအားလုံးသည် မိတ်ဆွေတို့ အလွယ်တကူ ကြည့်ရှုရွေးချယ်နိုင်ရန် နမူနာပြသထားခြင်းဖြစ်ပါသည်။ အပ်နှံလိုက်သည်နှင့် အရောင်အသွေး၊ ဖောင့်၊ အပြင်အဆင်၊ ဓာတ်ပုံ/ဗီဒီယို၊ တေးဂီတ နှင့် အစီအစဉ်များအားလုံးကို ပုံသေ Template အတိုင်းမဟုတ်ဘဲ မိတ်ဆွေတို့ စိတ်တိုင်းကျ အသေးစိတ် ပြန်လည်ပြင်ဆင် ဖန်တီးပေးသွားမည် ဖြစ်ပါသည်။
-            </p>
+      <div class="snt-bespoke-card">
+        <div class="snt-bespoke-head">
+          <span class="snt-bespoke-pill">✦ BESPOKE DESIGN SERVICE · စိတ်တိုင်းကျ ဖန်တီးမှု</span>
+          <h3 class="snt-bespoke-title">
+            နမူနာဒီဇိုင်းအားလုံးကို မိတ်ဆွေတို့ စိတ်တိုင်းကျ <span>၁၀၀% Customize</span> ပြန်လည်ဖန်တီးပေးပါသည်
+          </h3>
+          <p class="snt-bespoke-desc">
+            ဤနေရာတွင် ပြသထားသော မင်္ဂလာဆောင်၊ စေ့စပ်၊ အလှူတော်၊ ဆွမ်းကျွေး၊ အိမ်သစ်တက် နှင့် အခမ်းအနား ဖိတ်စာဒီဇိုင်းအားလုံးသည် အလွယ်တကူ ရွေးချယ်နိုင်ရန် နမူနာပြသထားခြင်း ဖြစ်ပါသည်။ အပ်နှံလိုက်ပါက ပုံသေ Template အတိုင်းမဟုတ်ဘဲ အရောင်အသွေး၊ ဖောင့်၊ အပြင်အဆင်၊ ဓာတ်ပုံ/ဗီဒီယို နှင့် တေးဂီတများအားလုံးကို မိတ်ဆွေတို့ စိတ်တိုင်းကျ ပြန်လည်ပြင်ဆင် ဖန်တီးပေးသွားမည် ဖြစ်ပါသည်။
+          </p>
+        </div>
+        <div class="snt-bespoke-grid">
+          <div class="snt-bespoke-item">
+            <div class="snt-bespoke-item-head">
+              <span class="snt-bespoke-num">01</span>
+              <h4>စိတ်ကြိုက် Customize</h4>
+            </div>
+            <p>အရောင်၊ ဖောင့်၊ Layout နှင့် Theme များကို မိတ်ဆွေတို့ ပွဲအပြင်အဆင်အတိုင်း အသေးစိတ် ပြန်လည်ညှိနှိုင်းပေးခြင်း</p>
           </div>
-          <div class="grid sm:grid-cols-3 lg:grid-cols-1 gap-2.5 lg:w-72 shrink-0">
-            <div class="px-3.5 py-2.5 rounded-2xl bg-[#091326]/75 border border-[#E5B85B]/25 text-xs text-[#EAF0FA]">
-              <p class="font-bold text-[#F8DFA0]">🎨 စိတ်ကြိုက် Customize</p>
-              <p class="text-[11px] text-[#B8C6DF] mt-0.5">အရောင်၊ Layout နှင့် Theme များကို ပွဲအပြင်အဆင်အတိုင်း ပြန်ညှိပေးခြင်း</p>
+          <div class="snt-bespoke-item">
+            <div class="snt-bespoke-item-head">
+              <span class="snt-bespoke-num">02</span>
+              <h4>အကြိမ်အရေအတွက်မရှိ ပြင်ဆင်မှု</h4>
             </div>
-            <div class="px-3.5 py-2.5 rounded-2xl bg-[#091326]/75 border border-[#E5B85B]/25 text-xs text-[#EAF0FA]">
-              <p class="font-bold text-[#F8DFA0]">♾️ အကြိမ်အရေအတွက်မရှိ ပြင်ဆင်မှု</p>
-              <p class="text-[11px] text-[#B8C6DF] mt-0.5">စိတ်တိုင်းကျသည်အထိ အသေးစိတ် ပြန်လည်ပြင်ဆင်ပေးခြင်း</p>
+            <p>စာသား၊ ဓာတ်ပုံ နှင့် ဒီဇိုင်းအသေးစိတ်ကို မိတ်ဆွေတို့ စိတ်တိုင်းကျသည်အထိ ပြန်လည်ပြင်ဆင်ပေးခြင်း</p>
+          </div>
+          <div class="snt-bespoke-item">
+            <div class="snt-bespoke-item-head">
+              <span class="snt-bespoke-num">03</span>
+              <h4>ပွဲပြီးသည်အထိ Dedicated Service</h4>
             </div>
-            <div class="px-3.5 py-2.5 rounded-2xl bg-[#091326]/75 border border-[#E5B85B]/25 text-xs text-[#EAF0FA]">
-              <p class="font-bold text-[#F8DFA0]">🤝 ပွဲပြီးသည်အထိ Service ပါဝင်ခြင်း</p>
-              <p class="text-[11px] text-[#B8C6DF] mt-0.5">ဖိတ်စာဖန်တီးမှုမှ ပွဲနေ့အထိ Dedicated Team မှ တာဝန်ယူကူညီပေးခြင်း</p>
-            </div>
+            <p>ဖိတ်စာဖန်တီးမှုမှ ပွဲနေ့ပြီးဆုံးသည်အထိ ကျွမ်းကျင်အဖွဲ့မှ တာဝန်ယူကူညီပေးခြင်း</p>
           </div>
         </div>
       </div>
+
 
       <!-- LIVE SAMPLE SERVICES (3) -->
       <div class="flex items-center gap-3 mb-6">

@@ -28,6 +28,29 @@
       color: #FFF9EC; font-size: 14px; outline: none;
     }
     .field-input:focus { border-color: #F5D27A; }
+  
+    .snt-order-bespoke {
+      position: relative;
+      padding: 1.25rem 1.5rem;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(229,184,91,0.12) 0%, rgba(18,34,65,0.92) 60%, rgba(10,20,41,0.95) 100%);
+      border: 1px solid rgba(229,184,91,0.42);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .snt-order-bespoke-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #F8DFA0;
+      margin: 0 0 6px;
+    }
+    .snt-order-bespoke-desc {
+      font-size: 0.8rem;
+      line-height: 1.85;
+      color: #C8D4EB;
+      margin: 0;
+    }
   </style>
 </head>
 <body class="studio-navy min-h-screen">
@@ -57,14 +80,13 @@
     </div>
 
     <!-- Bespoke Customization Notice -->
-    <div class="rounded-2xl bg-[#122241]/85 border border-[#E5B85B]/40 p-4 sm:p-5 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-      <div class="space-y-1">
-        <p class="text-xs font-bold text-[#F8DFA0]">✦ ပုံသေ Template မဟုတ်ဘဲ ၁၀၀% စိတ်တိုင်းကျ Customize ဖန်တီးပေးပါသည်</p>
-        <p class="text-xs text-[#C8D4EB] leading-relaxed">
-          ပြသထားသော ဖိတ်စာဒီဇိုင်းအားလုံးသည် အလွယ်တကူရွေးချယ်နိုင်ရန် နမူနာများဖြစ်ပြီး အပ်နှံလိုက်ပါက အရောင်၊ ဖောင့်၊ အပြင်အဆင် နှင့် တေးဂီတများကို မိတ်ဆွေတို့စိတ်ကြိုက် ပြန်လည်ပြင်ဆင်ပေးပါမည်။
-        </p>
-      </div>
+    <div class="snt-order-bespoke">
+      <p class="snt-order-bespoke-title">✦ ပုံသေ Template မဟုတ်ဘဲ ၁၀၀% စိတ်တိုင်းကျ Customize ဖန်တီးပေးပါသည်</p>
+      <p class="snt-order-bespoke-desc">
+        ပြသထားသော ဖိတ်စာဒီဇိုင်းအားလုံးသည် အလွယ်တကူ ရွေးချယ်နိုင်ရန် နမူနာများဖြစ်ပြီး အပ်နှံလိုက်ပါက အရောင်၊ ဖောင့်၊ အပြင်အဆင် နှင့် တေးဂီတများကို မိတ်ဆွေတို့စိတ်ကြိုက် ပြန်လည်ပြင်ဆင်ပေးပါမည်။
+      </p>
     </div>
+
 
     <!-- Step 1: Select Wedding Package -->
     <section class="space-y-3">
