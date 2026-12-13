@@ -500,19 +500,19 @@
   function updateCountdown() {
     const target = new Date(cfg.dateIso || '2027-02-22T09:00:00+06:30').getTime();
     const diff = Math.max(0, target - Date.now());
-    document.getElementById('cdDays').textContent = toMM(Math.floor(diff / 86400000));
-    document.getElementById('cdHours').textContent = toMM(Math.floor((diff % 86400000) / 3600000));
-    document.getElementById('cdMins').textContent = toMM(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('cdSecs').textContent = toMM(Math.floor((diff % 60000) / 1000));
+    const _cdD = document.getElementById('cdDays'); if (_cdD) _cdD.textContent = toMM(Math.floor(diff / 86400000));
+    const _cdH = document.getElementById('cdHours'); if (_cdH) _cdH.textContent = toMM(Math.floor((diff % 86400000) / 3600000));
+    const _cdM = document.getElementById('cdMins'); if (_cdM) _cdM.textContent = toMM(Math.floor((diff % 3600000) / 60000));
+    const _cdS = document.getElementById('cdSecs'); if (_cdS) _cdS.textContent = toMM(Math.floor((diff % 60000) / 1000));
   }
 
   // Wire listeners
   const sealOpenEl = document.getElementById('openSealBtn');
   if (sealOpenEl) sealOpenEl.addEventListener('click', openEnvelope);
-  document.getElementById('openEnvelopeTextBtn').addEventListener('click', openEnvelope);
+  document.getElementById('openEnvelopeTextBtn')?.addEventListener('click', openEnvelope);
   musicButton?.addEventListener('click', toggleMusic);
   soundPill?.addEventListener('click', toggleMusic);
-  document.getElementById('autoScrollToggleBtn').addEventListener('click', () => autoScrollOn ? stopAutoScroll() : startAutoScroll());
+  document.getElementById('autoScrollToggleBtn')?.addEventListener('click', () => autoScrollOn ? stopAutoScroll() : startAutoScroll());
 
   const pauseOnUserScroll = (e) => {
     if (e.target && e.target.closest && (e.target.closest('#autoScrollToggleBtn') || e.target.closest('#invEnvelopeOverlay'))) return;
@@ -602,10 +602,10 @@
       lb.setAttribute('role', 'dialog');
       lb.setAttribute('aria-label', 'အမှတ်တရ ဓာတ်ပုံ');
       lb.setAttribute('aria-modal', 'true');
-      document.getElementById('closeLightboxBtn').focus({preventScroll:true});
+      document.getElementById('closeLightboxBtn')?.focus({preventScroll:true});
     });
   });
-  document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+  document.getElementById('closeLightboxBtn')?.addEventListener('click', () => {
     const lb = document.getElementById('lightboxModal');
     if (lb.classList.contains('hidden')) return;
     lb.classList.add('hidden'); lb.classList.remove('flex');
