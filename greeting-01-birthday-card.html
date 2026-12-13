@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2BLDWN81N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L2BLDWN81N');
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ရွှေနေ့သစ် · ၁၂ လရာသီ Liquid Glass မွေးနေ့ဆုတောင်းကတ်</title>
@@ -1535,5 +1543,40 @@
       if (b2) b2.addEventListener('click', begin);
     })();
   </script>
+
+<!-- GA4 Birthday Card Custom Events -->
+<script>
+(function(){
+  function trackBday(eventName, label) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, {
+          event_category: 'birthday_card',
+          event_label: label || eventName
+        });
+      }
+    } catch (e) {}
+  }
+  function bind(id, eventName, label) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){ trackBday(eventName, label); }, { passive: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  function init() {
+    bind('openEnvBtn', 'birthday_card_opened', 'envelope_seal');
+    bind('openEnvTextBtn', 'birthday_card_opened', 'envelope_button');
+    bind('envCustomizeBtn', 'birthday_creator_opened', 'envelope_customize');
+    bind('toggleCreatorBtn', 'birthday_creator_opened', 'card_customize');
+    bind('copyGiftLinkBtn', 'birthday_card_copy_link', 'copy_gift_link');
+    bind('saveGiftHtmlBtn', 'birthday_card_save_html', 'save_gift_html');
+    bind('saveMp4Btn', 'birthday_card_save_video', 'save_mp4_video');
+  }
+})();
+</script>
+
 </body>
 </html>
