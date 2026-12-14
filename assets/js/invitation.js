@@ -68,7 +68,7 @@
   // Personalize guest name from ?to= URL parameter
   function applyGuestFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const raw = (params.get('to') || params.get('guest') || '').trim();
+    const raw = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
     const guest = raw || 'ဧည့်သည်တော်နှင့် မိသားစု';
     const withSuffix = guest.endsWith('ထံသို့') ? guest : guest + 'ထံသို့';
     const envEl = document.getElementById('invEnvelopeGuest');
@@ -669,10 +669,8 @@
         </p>
         <input id="hostGuestInput" type="text" placeholder="ဥပမာ — ဦးမင်းသန့် နှင့် မိသားစု"
                style="width:100%;padding:11px 14px;border-radius:14px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#FFF9EC;font-size:13.5px;outline:none;margin-bottom:10px;" />
-        <label style="display:block;margin-bottom:10px"><input type="checkbox" id="hostPreviewName"> လင့်ခ်အစမ်းမြင်ကွင်းတွင် ဧည့်သည်အမည် ထည့်ရန်</label>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
-          <button id="hostCopyMsgBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12px;font-weight:700;border:none;cursor:pointer;">📋 ဖိတ်စာ + Link Copy</button>
-          <button id="hostCopyLinkBtn" type="button" style="padding:10px 14px;border-radius:999px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#F8DFA0;font-size:12px;font-weight:700;cursor:pointer;">🔗 Link ပဲ</button>
+          <button id="hostCopyLinkBtn" type="button" style="flex:1;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12.5px;font-weight:700;border:none;cursor:pointer;">🔗 ဖိတ်စာ Link Copy ကူးမယ်</button>
         </div>
         <div style="display:flex;gap:8px;">
           <button id="hostShareBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:#1A3363;border:1px solid rgba(229,184,91,0.4);color:#FFF9EC;font-size:12px;font-weight:700;cursor:pointer;">📤 Viber / Messenger ပို့မယ်</button>
@@ -685,16 +683,14 @@
     document.body.appendChild(modal);
 
     const input = modal.querySelector('#hostGuestInput');
-    const initialGuest = (params.get('to') || params.get('guest') || '').trim();
+    const initialGuest = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
     if (initialGuest) input.value = initialGuest;
 
     const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော်နှင့် မိသားစု';
     const buildGuestLink = () => {
-      const query = new URLSearchParams({ to: getGuestName() });
-      if (modal.querySelector('#hostPreviewName').checked) query.set('previewName', '1');
-      return cleanBaseUrl + '?' + query;
+      const cleanName = getGuestName().replace(/[&#=?]/g, '').replace(/\s+/g, '_');
+      return cleanBaseUrl + '?to=' + cleanName;
     };
-    const buildGuestMsg = () => `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦\n${buildGuestLink()}`;
 
     const syncLivePreview = () => {
       const g = getGuestName();
@@ -709,15 +705,13 @@
     modal.querySelector('#hostCloseBtn').addEventListener('click', () => { modal.style.display = 'none'; });
     modal.querySelector('#hostPreviewBtn').addEventListener('click', () => { syncLivePreview(); modal.style.display = 'none'; });
     modal.querySelector('#hostCopyLinkBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestLink()); });
-    modal.querySelector('#hostCopyMsgBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestMsg()); });
     modal.querySelector('#hostShareBtn').addEventListener('click', () => {
       syncLivePreview();
       const url = buildGuestLink();
-      const text = `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦`;
       if (navigator.share) {
-        navigator.share({ title: document.title, text, url }).catch(() => {});
+        navigator.share({ url }).catch(() => {});
       } else {
-        copyText(buildGuestMsg());
+        copyText(url);
       }
     });
   }
