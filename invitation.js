@@ -14,19 +14,51 @@
   const THEME_PARTICLES = {
     royal: {
       sealStops: ['#FFF4CC', '#E2BF72', '#B2842C'],
-      items: [{ type: 'dust', color: '#E8C56E', dir: 'fall', count: 10 }, { type: 'heart', color: '#E2B665', dir: 'rise', count: 5 }]
+      items: [
+        { type: 'petal', color: '#C9384F', shade: '#82182B', dir: 'petal', count: 8 },
+        { type: 'petal', color: '#F2B8B5', shade: '#D4767C', dir: 'petal', count: 4 },
+        { type: 'dust', color: '#F5D47A', dir: 'fall', count: 9 },
+        { type: 'dust', color: '#E9EEF6', dir: 'fall', count: 4 },
+        { type: 'heart', color: '#E6A85C', shade: '#C94B61', dir: 'rise', count: 4 },
+        { type: 'cupid', color: '#F5D27A', shade: '#D94B64', dir: 'cupid', count: 2 },
+        { type: 'dove', color: '#FFF6E3', shade: '#E8C676', dir: 'dove', count: 2 }
+      ]
     },
     emerald: {
       sealStops: ['#F8F2D6', '#D9BA6F', '#8E7434'],
-      items: [{ type: 'butterfly', color: '#E6C87E', dir: 'rise', count: 5 }, { type: 'dust', color: '#DCE9D5', dir: 'fall', count: 9 }]
+      items: [
+        { type: 'petal', color: '#F6C7BE', shade: '#D98680', dir: 'petal', count: 7 },
+        { type: 'petal', color: '#F3DFC1', shade: '#CFA76E', dir: 'petal', count: 4 },
+        { type: 'dust', color: '#F0D07A', dir: 'fall', count: 8 },
+        { type: 'dust', color: '#DCECE2', dir: 'fall', count: 5 },
+        { type: 'heart', color: '#E8B89A', shade: '#D48A78', dir: 'rise', count: 4 },
+        { type: 'cupid', color: '#EED082', shade: '#E28C88', dir: 'cupid', count: 2 },
+        { type: 'dove', color: '#FFFFFF', shade: '#D9BA6F', dir: 'dove', count: 2 }
+      ]
     },
     midnight: {
       sealStops: ['#FFFFFF', '#D2DEF0', '#8EA4C8'],
-      items: [{ type: 'dust', color: '#DCE7F7', dir: 'fall', count: 12 }, { type: 'heart', color: '#B9CCE8', dir: 'rise', count: 4 }]
+      items: [
+        { type: 'petal', color: '#E8B4C4', shade: '#A66A82', dir: 'petal', count: 6 },
+        { type: 'petal', color: '#DCE8FA', shade: '#9DB7DB', dir: 'petal', count: 4 },
+        { type: 'dust', color: '#E8F0FC', dir: 'fall', count: 9 },
+        { type: 'dust', color: '#F3D98C', dir: 'fall', count: 5 },
+        { type: 'heart', color: '#C6DAF6', shade: '#8FAED9', dir: 'rise', count: 4 },
+        { type: 'cupid', color: '#E6EFFC', shade: '#E598B2', dir: 'cupid', count: 2 },
+        { type: 'dove', color: '#F7FAFF', shade: '#B9CCE8', dir: 'dove', count: 2 }
+      ]
     },
     ivory: {
       sealStops: ['#FFF8EA', '#DFC08E', '#A88249'],
-      items: [{ type: 'butterfly', color: '#C69D59', dir: 'rise', count: 5 }, { type: 'heart', color: '#D6A87C', dir: 'rise', count: 4 }, { type: 'dust', color: '#CFA968', dir: 'fall', count: 6 }]
+      items: [
+        { type: 'petal', color: '#F4B6C2', shade: '#D67B90', dir: 'petal', count: 8 },
+        { type: 'petal', color: '#F7DFC4', shade: '#D8A677', dir: 'petal', count: 4 },
+        { type: 'dust', color: '#E6BE6A', dir: 'fall', count: 8 },
+        { type: 'dust', color: '#ECEFF4', dir: 'fall', count: 4 },
+        { type: 'heart', color: '#E58FA2', shade: '#C9697F', dir: 'rise', count: 4 },
+        { type: 'cupid', color: '#D9AE62', shade: '#E28397', dir: 'cupid', count: 2 },
+        { type: 'dove', color: '#FFFBF2', shade: '#D4B06A', dir: 'dove', count: 2 }
+      ]
     },
     ahlu: {
       sealStops: ['#FFF4CC', '#E2BF72', '#B2842C'],
@@ -68,15 +100,50 @@
   // Personalize guest name from ?to= URL parameter
   function applyGuestFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const raw = (params.get('to') || params.get('guest') || '').trim();
-    const guest = raw || 'ဧည့်သည်တော်နှင့် မိသားစု';
-    const withSuffix = guest.endsWith('ထံသို့') ? guest : guest + 'ထံသို့';
+    const raw = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
+    if (!raw) return; // Keep the custom default guest name already rendered inside the HTML
+    const withSuffix = raw.endsWith('ထံသို့') ? raw : raw + 'ထံသို့';
     const envEl = document.getElementById('invEnvelopeGuest');
     if (envEl) envEl.textContent = withSuffix;
-    document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = guest; });
+    document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = raw; });
   }
 
   let balloonUid = 0;
+  function ensureParticleStyles() {
+    if (document.getElementById('sntRomanticParticleCss')) return;
+    const st = document.createElement('style');
+    st.id = 'sntRomanticParticleCss';
+    st.textContent = `
+      @keyframes sntPetalDrift {
+        0%   { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg); opacity: 0; }
+        10%  { opacity: var(--p-op, 0.85); }
+        50%  { transform: translate3d(var(--sway, 36px), 48vh, 0) rotate(160deg) rotateY(180deg); opacity: var(--p-op, 0.85); }
+        88%  { opacity: var(--p-op, 0.8); }
+        100% { transform: translate3d(calc(var(--sway, 36px) * -0.5), 112vh, 0) rotate(330deg) rotateY(360deg); opacity: 0; }
+      }
+      @keyframes sntDoveGlide {
+        0%   { transform: translate3d(-16vw, 0, 0) scale(0.92) rotate(-6deg); opacity: 0; }
+        12%  { opacity: var(--p-op, 0.88); }
+        50%  { transform: translate3d(48vw, -28px, 0) scale(1.04) rotate(4deg); opacity: var(--p-op, 0.9); }
+        88%  { opacity: var(--p-op, 0.85); }
+        100% { transform: translate3d(114vw, -56px, 0) scale(0.95) rotate(-4deg); opacity: 0; }
+      }
+      @keyframes sntCupidFloat {
+        0%   { transform: translate3d(0, 108vh, 0) rotate(-14deg) scale(0.9); opacity: 0; }
+        15%  { opacity: var(--p-op, 0.86); }
+        50%  { transform: translate3d(var(--sway, 28px), 48vh, 0) rotate(6deg) scale(1.05); opacity: var(--p-op, 0.9); }
+        85%  { opacity: var(--p-op, 0.82); }
+        100% { transform: translate3d(calc(var(--sway, 28px) * -0.4), -14vh, 0) rotate(-10deg) scale(0.95); opacity: 0; }
+      }
+      @keyframes sntWingBeat {
+        0%, 100% { transform: scaleY(1); }
+        50%      { transform: scaleY(0.76); }
+      }
+      .snt-dove-svg { animation: sntWingBeat 1.25s ease-in-out infinite; transform-origin: center; }
+    `;
+    document.head.appendChild(st);
+  }
+
   function particleSvg(type, color, size, shade) {
     if (type === 'balloon') {
       const gid = 'bln_' + (++balloonUid);
@@ -85,13 +152,36 @@
       const c2 = shade || '#B68B35';
       return `<svg class="inv-balloon" width="${bw}" height="${bh}" viewBox="0 0 46 86" fill="none"><defs><radialGradient id="${gid}" cx="34%" cy="28%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="28%" stop-color="${color}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><path d="M23 49 C20 58, 27 66, 22 75 C19 80, 23 84, 24 86" stroke="#D8B36A" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/><path d="M20.5 48 L25.5 48 L23 51.5 Z" fill="${c2}"/><ellipse cx="23" cy="25" rx="18" ry="22.5" fill="url(#${gid})"/><ellipse cx="16.5" cy="16.5" rx="4.2" ry="7.2" transform="rotate(-22 16.5 16.5)" fill="#FFFFFF" opacity="0.48"/></svg>`;
     }
-    if (type === 'heart') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.82"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+    if (type === 'petal') {
+      const gid = 'ptl_' + (++balloonUid);
+      const c2 = shade || color;
+      return `<svg width="${size}" height="${Math.round(size * 1.25)}" viewBox="0 0 28 36" fill="none"><defs><radialGradient id="${gid}" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFF5F5" stop-opacity="0.72"/><stop offset="35%" stop-color="${color}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><path d="M14 2 C22 6, 27 16, 23 26 C20 32, 16 35, 14 35 C12 35, 8 32, 5 26 C1 16, 6 6, 14 2 Z" fill="url(#${gid})" opacity="0.9"/><path d="M14 6 C15 14, 15 24, 14 33" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.9" stroke-linecap="round"/></svg>`;
+    }
+    if (type === 'cupid') {
+      const gid = 'cpd_' + (++balloonUid);
+      const hCol = shade || '#D94B64';
+      const w = Math.round(size * 1.75), h = Math.round(size * 1.35);
+      return `<svg width="${w}" height="${h}" viewBox="0 0 44 34" fill="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF2CC"/><stop offset="50%" stop-color="${color}"/><stop offset="100%" stop-color="${hCol}"/></linearGradient></defs><path d="M5 29 L37 6" stroke="${color}" stroke-width="1.9" stroke-linecap="round"/><path d="M33 5 L39 5 L37 11" fill="${color}"/><path d="M4 26 L9 25 L8 30 L3 31 Z" fill="${color}" opacity="0.9"/><path d="M22 25.5 L20.7 24.3 C16.3 20.3 13.5 17.7 13.5 14.6 C13.5 12 15.5 10 18.1 10 C19.6 10 21 10.7 22 11.8 C23 10.7 24.4 10 25.9 10 C28.5 10 30.5 12 30.5 14.6 C30.5 17.7 27.7 20.3 23.3 24.3 L22 25.5 Z" fill="url(#${gid})" opacity="0.92"/></svg>`;
+    }
+    if (type === 'dove') {
+      const gid = 'dv_' + (++balloonUid);
+      const c2 = shade || '#E6C87E';
+      const w = Math.round(size * 1.9), h = Math.round(size * 1.35);
+      return `<svg class="snt-dove-svg" width="${w}" height="${h}" viewBox="0 0 48 34" fill="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${color}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><path d="M4 22 C11 19, 16 14, 21 6 C23 11, 26 15, 31 15 C34 15, 37 13, 39 11 C40 12, 42 13, 44 13.5 C42 15, 40 16, 38 17 C36 22, 29 26, 20 25 C14 24.5, 9 27, 4 29 C7 26, 7 24, 4 22 Z" fill="url(#${gid})" opacity="0.92"/><path d="M17 16 C12 9, 10 4, 15 3 C20 2.5, 24 8, 25 14" fill="${color}" opacity="0.72"/></svg>`;
+    }
+    if (type === 'heart') {
+      const gid = 'hrt_' + (++balloonUid);
+      const c2 = shade || color;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4E6" stop-opacity="0.85"/><stop offset="40%" stop-color="${color}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#${gid})" opacity="0.86"/></svg>`;
+    }
     if (type === 'butterfly') return `<svg class="inv-butterfly" width="${size + 4}" height="${size + 4}" viewBox="0 0 32 32" fill="${color}" opacity="0.82"><path d="M16 15C13 9 5 6 4 12c-.7 4.2 3.2 7.5 7 7.5-2.8 1.5-4.5 4.8-2.5 7.2 2.2 2.5 6.2.3 7.5-4.2 1.3 4.5 5.3 6.7 7.5 4.2 2-2.4.3-5.7-2.5-7.2 3.8 0 7.7-3.3 7-7.5-1-6-9-3-12 3z"/></svg>`;
-    return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" opacity="0.85"><path d="M10 0L12.2 7.8L20 10L12.2 12.2L10 20L7.8 12.2L0 10L7.8 7.8Z"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" opacity="0.9"><path d="M10 0L12.2 7.8L20 10L12.2 12.2L10 20L7.8 12.2L0 10L7.8 7.8Z"/></svg>`;
   }
 
   function initParticles() {
+    ensureParticleStyles();
     const layer = document.getElementById('invParticleLayer');
+    if (!layer) return;
     const pCfg = THEME_PARTICLES[cfg.particles] || THEME_PARTICLES.royal;
     const stops = document.querySelectorAll('#sealHeartGrad stop');
     if (stops.length === 3) {
@@ -99,7 +189,7 @@
       stops[1].setAttribute('stop-color', pCfg.sealStops[1]);
       stops[2].setAttribute('stop-color', pCfg.sealStops[2]);
     }
-    let html = '', seed = 7;
+    let html = '', seed = 11;
     pCfg.items.forEach(group => {
       for (let i = 0; i < group.count; i++) {
         seed = (seed * 9301 + 49297) % 233280; const r1 = seed / 233280;
@@ -107,13 +197,32 @@
         seed = (seed * 9301 + 49297) % 233280; const r3 = seed / 233280;
         const leftPct = Math.round(4 + r1 * 92);
         const isBalloon = group.type === 'balloon';
-        const dur = isBalloon ? (13.5 + r2 * 6.5).toFixed(1) : (9 + r2 * 7).toFixed(1);
-        const delay = isBalloon ? (-((i * 2.4 + r3 * 3.5) % 16)).toFixed(1) : (-r3 * 12).toFixed(1);
-        const size = isBalloon ? Math.round(34 + r2 * 16) : (group.type === 'dust' ? Math.round(7 + r2 * 6) : Math.round(13 + r2 * 6));
-        const sway = Math.round((r1 - 0.5) * (isBalloon ? 34 : 40)) + 'px';
-        const anim = isBalloon ? 'balloonRise' : (group.dir === 'rise' ? 'particleRise' : 'particleFall');
-        const op = isBalloon ? 0.92 : (group.type === 'dust' ? 0.72 : 0.82);
-        html += `<div class="inv-particle" style="left:${leftPct}%; --sway:${sway}; --p-op:${op}; animation:${anim} ${dur}s linear ${delay}s infinite;">${particleSvg(group.type, group.color, size, group.shade)}</div>`;
+        const isDove = group.type === 'dove';
+        const isPetal = group.type === 'petal';
+        const isCupid = group.type === 'cupid';
+        const dur = isBalloon ? (13.5 + r2 * 6.5).toFixed(1)
+          : isDove ? (15 + r2 * 7).toFixed(1)
+          : isPetal ? (10 + r2 * 6).toFixed(1)
+          : isCupid ? (13 + r2 * 5).toFixed(1)
+          : (8.5 + r2 * 6.5).toFixed(1);
+        const delay = isBalloon ? (-((i * 2.4 + r3 * 3.5) % 16)).toFixed(1) : (-r3 * 14).toFixed(1);
+        const size = isBalloon ? Math.round(34 + r2 * 16)
+          : group.type === 'dust' ? Math.round(7 + r2 * 7)
+          : isPetal ? Math.round(15 + r2 * 9)
+          : isCupid ? Math.round(16 + r2 * 5)
+          : isDove ? Math.round(17 + r2 * 6)
+          : Math.round(13 + r2 * 6);
+        const sway = Math.round((r1 - 0.5) * (isPetal ? 76 : 44)) + 'px';
+        const anim = isBalloon ? 'balloonRise'
+          : isDove ? 'sntDoveGlide'
+          : isPetal ? 'sntPetalDrift'
+          : isCupid ? 'sntCupidFloat'
+          : (group.dir === 'rise' ? 'particleRise' : 'particleFall');
+        const op = isBalloon ? 0.92 : (group.type === 'dust' ? 0.78 : 0.86);
+        const posStyle = isDove
+          ? `left:0; top:${Math.round(16 + (i * 34 + r2 * 18) % 62)}vh;`
+          : `left:${leftPct}%;`;
+        html += `<div class="inv-particle" style="${posStyle} --sway:${sway}; --p-op:${op}; animation:${anim} ${dur}s linear ${delay}s infinite;">${particleSvg(group.type, group.color, size, group.shade)}</div>`;
       }
     });
     layer.innerHTML = html;
@@ -669,10 +778,8 @@
         </p>
         <input id="hostGuestInput" type="text" placeholder="ဥပမာ — ဦးမင်းသန့် နှင့် မိသားစု"
                style="width:100%;padding:11px 14px;border-radius:14px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#FFF9EC;font-size:13.5px;outline:none;margin-bottom:10px;" />
-        <label style="display:block;margin-bottom:10px"><input type="checkbox" id="hostPreviewName"> လင့်ခ်အစမ်းမြင်ကွင်းတွင် ဧည့်သည်အမည် ထည့်ရန်</label>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
-          <button id="hostCopyMsgBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12px;font-weight:700;border:none;cursor:pointer;">📋 ဖိတ်စာ + Link Copy</button>
-          <button id="hostCopyLinkBtn" type="button" style="padding:10px 14px;border-radius:999px;background:#091326;border:1px solid rgba(229,184,91,0.45);color:#F8DFA0;font-size:12px;font-weight:700;cursor:pointer;">🔗 Link ပဲ</button>
+          <button id="hostCopyLinkBtn" type="button" style="flex:1;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,#C89632,#F3D27C);color:#1B1105;font-size:12.5px;font-weight:700;border:none;cursor:pointer;">🔗 ဖိတ်စာ Link Copy ကူးမယ်</button>
         </div>
         <div style="display:flex;gap:8px;">
           <button id="hostShareBtn" type="button" style="flex:1;padding:10px 12px;border-radius:999px;background:#1A3363;border:1px solid rgba(229,184,91,0.4);color:#FFF9EC;font-size:12px;font-weight:700;cursor:pointer;">📤 Viber / Messenger ပို့မယ်</button>
@@ -685,16 +792,14 @@
     document.body.appendChild(modal);
 
     const input = modal.querySelector('#hostGuestInput');
-    const initialGuest = (params.get('to') || params.get('guest') || '').trim();
+    const initialGuest = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
     if (initialGuest) input.value = initialGuest;
 
     const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော်နှင့် မိသားစု';
     const buildGuestLink = () => {
-      const query = new URLSearchParams({ to: getGuestName() });
-      if (modal.querySelector('#hostPreviewName').checked) query.set('previewName', '1');
-      return cleanBaseUrl + '?' + query;
+      const cleanName = getGuestName().replace(/[&#=?]/g, '').replace(/\s+/g, '_');
+      return cleanBaseUrl + '?to=' + cleanName;
     };
-    const buildGuestMsg = () => `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦\n${buildGuestLink()}`;
 
     const syncLivePreview = () => {
       const g = getGuestName();
@@ -709,22 +814,20 @@
     modal.querySelector('#hostCloseBtn').addEventListener('click', () => { modal.style.display = 'none'; });
     modal.querySelector('#hostPreviewBtn').addEventListener('click', () => { syncLivePreview(); modal.style.display = 'none'; });
     modal.querySelector('#hostCopyLinkBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestLink()); });
-    modal.querySelector('#hostCopyMsgBtn').addEventListener('click', () => { syncLivePreview(); copyText(buildGuestMsg()); });
     modal.querySelector('#hostShareBtn').addEventListener('click', () => {
       syncLivePreview();
       const url = buildGuestLink();
-      const text = `မင်္ဂလာပါ ${getGuestName()} ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦`;
       if (navigator.share) {
-        navigator.share({ title: document.title, text, url }).catch(() => {});
+        navigator.share({ url }).catch(() => {});
       } else {
-        copyText(buildGuestMsg());
+        copyText(url);
       }
     });
   }
 
   applyGuestFromUrl();
   initHostMode();
-  if (!reduceMotion.matches) initParticles();
+  initParticles();
   initHeroVideo();
   updateCountdown();
   setInterval(updateCountdown, 1000);
