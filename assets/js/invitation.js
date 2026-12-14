@@ -69,11 +69,11 @@
   function applyGuestFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const raw = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
-    const guest = raw || 'ဧည့်သည်တော်နှင့် မိသားစု';
-    const withSuffix = guest.endsWith('ထံသို့') ? guest : guest + 'ထံသို့';
+    if (!raw) return; // Keep the custom default guest name already rendered inside the HTML
+    const withSuffix = raw.endsWith('ထံသို့') ? raw : raw + 'ထံသို့';
     const envEl = document.getElementById('invEnvelopeGuest');
     if (envEl) envEl.textContent = withSuffix;
-    document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = guest; });
+    document.querySelectorAll('.guest-inline').forEach(el => { el.textContent = raw; });
   }
 
   let balloonUid = 0;
