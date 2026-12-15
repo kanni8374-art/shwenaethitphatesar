@@ -204,30 +204,18 @@
           </div>
         </div>
 
-        <!-- KBZPay Account Cards (2 Accounts) -->
+        <!-- KBZPay Account Card (Single Official Account) -->
         <div class="space-y-2.5">
-          <p class="text-xs font-bold text-[#F8DFA0]">💳 KBZPay စရန်ငွေလွှဲ အကောင့်များ (ကြိုက်နှစ်သက်ရာ အကောင့်သို့ လွှဲနိုင်ပါသည်)</p>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 flex items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <p class="text-[11px] font-bold text-[#34D399]">KBZPay (၁)</p>
-                <p class="text-sm font-bold text-white">ဦးထက်ထက်ကို</p>
-                <p class="text-sm font-bold text-[#F5D27A] tracking-wide">၀၉-၂၅၉၉၀၆၉၀၂</p>
-              </div>
-              <button type="button" data-copy-kpay="09259906902" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold whitespace-nowrap">
-                📋 Copy
-              </button>
+          <p class="text-xs font-bold text-[#F8DFA0]">💳 KBZPay စရန်ငွေလွှဲ အကောင့် (တရားဝင်အကောင့်)</p>
+          <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/45 flex items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <p class="text-[11px] font-bold text-[#34D399]">KBZPay Official</p>
+              <p class="text-base font-bold text-white">ဦးထက်ထက်ကို (U Htet Htet Ko)</p>
+              <p class="text-base font-bold text-[#F5D27A] tracking-wide">၀၉-၂၅၉၉၀၆၉၀၂</p>
             </div>
-            <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/35 flex items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <p class="text-[11px] font-bold text-[#34D399]">KBZPay (၂)</p>
-                <p class="text-sm font-bold text-white">မလဲ့မွန်ရည်</p>
-                <p class="text-sm font-bold text-[#F5D27A] tracking-wide">၀၉-၄၂၀၁၀၈၃၈၂</p>
-              </div>
-              <button type="button" data-copy-kpay="09420108382" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold whitespace-nowrap">
-                📋 Copy
-              </button>
-            </div>
+            <button type="button" data-copy-kpay="09259906902" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold whitespace-nowrap hover:brightness-110">
+              📋 Copy
+            </button>
           </div>
         </div>
 
@@ -443,5 +431,18 @@
     selectPackage(urlPkg === 'standard' ? 'standard' : 'royal');
     loadThemes().then(() => { const urlTheme = new URLSearchParams(window.location.search).get('theme'); if (urlTheme) { const sel = document.getElementById('themeSelect'); for (const opt of sel.options) { if (opt.value.includes(urlTheme) || opt.text.includes(urlTheme)) { sel.value = opt.value; break; } } } });
   </script>
+
+  <footer class="border-t border-[#E5B85B]/20 bg-[#071021] py-8 mt-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8C6DF]">
+      <div class="font-mm-serif font-bold text-[#F8DFA0]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို · Official Channels</div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a href="https://www.facebook.com/1549282808267971" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📘 Facebook Page</a>
+        <a href="https://www.tiktok.com/@shwenaethit.studio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">🎵 TikTok</a>
+        <a href="https://t.me/shwenaethitdigitalstudio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📢 Telegram Channel</a>
+        <a href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#34D399]/40 text-[#6EE7B7] hover:border-[#34D399]">🤖 AI Bot</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
