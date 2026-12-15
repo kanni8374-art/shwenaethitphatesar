@@ -23,10 +23,10 @@
   <script defer src="assets/js/icons.js"></script>
   <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
-    body.studio-navy { background-color: #0B162C; color: #F6F0E4; }
+    body.studio-navy { background-color: #06261B; color: #F6F0E4; }
     .bokeh-banner {
       background-image:
-        linear-gradient(180deg, rgba(11, 22, 44, 0.28) 0%, rgba(11, 22, 44, 0.72) 65%, #0B162C 100%),
+        linear-gradient(180deg, rgba(6, 38, 27, 0.28) 0%, rgba(6, 38, 27, 0.72) 65%, #06261B 100%),
         url('assets/img/brand/golden_bokeh_bg.webp');
       background-size: cover;
       background-position: top center;
@@ -40,7 +40,7 @@
 </head>
 <body class="studio-navy min-h-screen">
   <!-- Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081122]/90 border-b border-[#E5B85B]/25">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#041C14]/90 border-b border-[#E5B85B]/25">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
         <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
@@ -50,10 +50,10 @@
         </div>
       </a>
       <div class="flex items-center gap-2">
-        <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#122241] hover:bg-[#1B315B] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
+        <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#0B3D2C] hover:bg-[#11533C] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
           📱 စားပွဲတင် QR
         </button>
-        <button id="refreshWallBtn" type="button" class="px-3 py-2 rounded-full bg-[#091326] border border-[#E5B85B]/30 text-[#DCE4F4] hover:text-[#F8DFA0] text-xs font-bold" title="Refresh">
+        <button id="refreshWallBtn" type="button" class="px-3 py-2 rounded-full bg-[#052118] border border-[#E5B85B]/30 text-[#DCF0E6] hover:text-[#F8DFA0] text-xs font-bold" title="Refresh">
           🔄
         </button>
       </div>
@@ -62,27 +62,27 @@
 
   <main>
     <!-- Optional Admin Bar (?admin=1) for creating per-wedding QR links & testing Cloud URL -->
-    <section id="adminSetupBar" class="hidden bg-[#10203F] border-b border-[#F5D27A]/45">
+    <section id="adminSetupBar" class="hidden bg-[#0A3828] border-b border-[#F5D27A]/45">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <p class="font-mm-serif text-sm font-bold text-[#F5D27A]">🛠️ Admin · ပွဲအသစ် Photo Wall လင့်ခ် နှင့် Cloud ချိတ်ဆက်ရန်</p>
-          <span id="adminCloudStatus" class="text-[11px] text-[#9FB0CE]"></span>
+          <span id="adminCloudStatus" class="text-[11px] text-[#9BC2B2]"></span>
         </div>
         <div class="grid sm:grid-cols-3 gap-2.5">
           <input id="adminApiUrlInput" type="url" placeholder="Google Apps Script Web App URL (https://script.google.com/.../exec)"
-                 class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/40 text-xs text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+                 class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/40 text-xs text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
           <input id="adminEventSlugInput" type="text" placeholder="Event Code (ဥပမာ — mg-kyaw-ma-su)"
-                 class="px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+                 class="px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
           <input id="adminCoupleNameInput" type="text" placeholder="ပွဲရှင်အမည် (ဥပမာ — မောင်ကျော် & မဆု)"
-                 class="px-3.5 py-2 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+                 class="px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
           <button id="adminGenerateLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">
             ✦ ပွဲလင့်ခ် နှင့် QR ထုတ်မယ်
           </button>
         </div>
         <div id="adminResultRow" class="hidden flex gap-2 items-center">
-          <input id="adminGeneratedUrl" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#091326] border border-[#34D399]/50 text-xs text-[#34D399]" />
+          <input id="adminGeneratedUrl" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#052118] border border-[#34D399]/50 text-xs text-[#34D399]" />
           <button id="adminCopyUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#1A3363] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]">📋 Copy</button>
-          <a id="adminOpenUrlBtn" href="#" class="px-3.5 py-2 rounded-xl bg-[#34D399] text-[#091326] text-xs font-bold">ဖွင့်မယ်</a>
+          <a id="adminOpenUrlBtn" href="#" class="px-3.5 py-2 rounded-xl bg-[#34D399] text-[#052118] text-xs font-bold">ဖွင့်မယ်</a>
         </div>
       </div>
     </section>
@@ -94,10 +94,10 @@
           <span id="liveModeDot" class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
           <span id="liveModeText">LIVE WEDDING PHOTO WALL · DEMO</span>
         </div>
-        <h1 id="coupleHeadline" class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(6,14,30,0.85);">
+        <h1 id="coupleHeadline" class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(3,24,17,0.85);">
           မောင်အေးချမ်းမင်း <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> မအိသန္တာကို
         </h1>
-        <p class="text-sm text-[#D7E1F4] max-w-xl mx-auto leading-relaxed">
+        <p class="text-sm text-[#DCF0E6] max-w-xl mx-auto leading-relaxed">
           မင်္ဂလာပွဲအမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများကို App မလိုဘဲ ဖုန်းမှ ချက်ချင်းတင်နိုင်ပြီး ခန်းမ TV / Projector ပေါ် Instant Slideshow တိုက်ရိုက်ဖွင့်ပြနိုင်ပါတယ်။
         </p>
 
@@ -105,12 +105,12 @@
           <button id="openUploadBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-[0_8px_26px_rgba(235,186,84,0.35)]">
             📸 ဓာတ်ပုံ နှင့် ဆုတောင်း တင်မယ်
           </button>
-          <button id="startSlideshowBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#122241]/90 hover:bg-[#1A3059] text-[#F8DFA0] border border-[#E5B85B]/50 text-sm font-bold backdrop-blur-md">
+          <button id="startSlideshowBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B3D2C]/90 hover:bg-[#1A3059] text-[#F8DFA0] border border-[#E5B85B]/50 text-sm font-bold backdrop-blur-md">
             ▶ Instant Slideshow ဖွင့်ကြည့်မယ်
           </button>
         </div>
 
-        <p class="text-[11.5px] text-[#9FB0CE] pt-1">
+        <p class="text-[11.5px] text-[#9BC2B2] pt-1">
           စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#F5D27A]">၀</strong> ပုံ
           <span id="syncTimeLabel" class="ml-2 text-[#7F94B8]"></span>
         </p>
@@ -125,35 +125,35 @@
 
   <!-- Upload Photo Modal -->
   <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-[#10203F] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC] max-h-[92vh] overflow-y-auto">
+    <div class="bg-[#0A3828] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC] max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h2 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">📸 အမှတ်တရ ဓာတ်ပုံတင်ရန်</h2>
-        <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
+        <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
       </div>
 
       <form id="uploadForm" class="space-y-3.5">
-        <label for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#091326] p-5 text-center hover:border-[#F5D27A] transition-colors">
+        <label for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#052118] p-5 text-center hover:border-[#F5D27A] transition-colors">
           <div id="uploadPreviewWrap" class="hidden mb-3">
             <img id="uploadPreviewImg" src="" alt="Preview" class="w-full max-h-56 object-cover rounded-xl border border-[#E5B85B]/35" />
           </div>
           <div id="uploadPlaceholder" class="space-y-1.5 py-3">
             <p class="text-2xl">📷</p>
             <p class="text-xs font-bold text-[#F8DFA0]">ဖုန်းကင်မရာ (သို့) Gallery မှ ပုံရွေးရန် နှိပ်ပါ</p>
-            <p class="text-[11px] text-[#9FB0CE]">JPG / PNG / WebP — App မလိုဘဲ ချက်ချင်းတင်နိုင်သည်</p>
+            <p class="text-[11px] text-[#9BC2B2]">JPG / PNG / WebP — App မလိုဘဲ ချက်ချင်းတင်နိုင်သည်</p>
           </div>
           <input id="photoFileInput" type="file" accept="image/*" class="hidden" required />
         </label>
 
         <div>
-          <label class="block text-xs font-bold text-[#DCE4F4] mb-1">ဧည့်သည်အမည်</label>
+          <label class="block text-xs font-bold text-[#DCF0E6] mb-1">ဧည့်သည်အမည်</label>
           <input id="guestNameInput" type="text" required placeholder="ဥပမာ — ကိုကျော်ဇင် နှင့် မသီတာ"
-                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[#DCE4F4] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
+          <label class="block text-xs font-bold text-[#DCF0E6] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
           <textarea id="guestWishInput" rows="2" required placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်း ရေးပေးပါ..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
         </div>
 
         <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg disabled:opacity-60">
@@ -189,15 +189,15 @@
 
   <!-- Fullscreen Instant Slideshow Modal -->
   <div id="slideshowModal" class="fixed inset-0 z-[60] hidden flex-col bg-[#060D1C] text-white">
-    <div class="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#E5B85B]/20 bg-[#081122]/90">
+    <div class="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#E5B85B]/20 bg-[#041C14]/90">
       <div class="flex items-center gap-2">
         <span class="text-[#F5D27A] text-sm">✦</span>
         <span class="font-mm-serif text-sm font-bold text-[#F8DFA0]">Instant Wedding Slideshow</span>
-        <span id="slideIndexLabel" class="text-xs text-[#9FB0CE] ml-2">1 / 4</span>
+        <span id="slideIndexLabel" class="text-xs text-[#9BC2B2] ml-2">1 / 4</span>
       </div>
       <div class="flex items-center gap-2">
-        <button id="slideMusicBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">♫ တေးဂီတ ဖွင့်</button>
-        <button id="slidePlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">⏸ ခဏရပ်</button>
+        <button id="slideMusicBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">♫ တေးဂီတ ဖွင့်</button>
+        <button id="slidePlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">⏸ ခဏရပ်</button>
         <button id="closeSlideshowBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold">✕</button>
       </div>
     </div>
@@ -208,9 +208,9 @@
       <button id="nextSlideBtn" type="button" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-black/55 border border-[#E5B85B]/40 text-[#F8DFA0] text-lg">›</button>
     </div>
 
-    <div class="px-6 py-4 text-center bg-gradient-to-t from-[#081122] to-transparent space-y-1">
+    <div class="px-6 py-4 text-center bg-gradient-to-t from-[#041C14] to-transparent space-y-1">
       <p id="slideGuestName" class="font-mm-serif text-base font-bold text-[#F8DFA0]"></p>
-      <p id="slideGuestWish" class="text-sm text-[#DCE4F4] max-w-xl mx-auto"></p>
+      <p id="slideGuestWish" class="text-sm text-[#DCF0E6] max-w-xl mx-auto"></p>
     </div>
   </div>
 
@@ -220,7 +220,7 @@
       <img id="lightboxImg" src="" alt="Photo Preview" class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#E5B85B]/40" />
       <div class="space-y-1">
         <p id="lightboxName" class="font-mm-serif text-sm font-bold text-[#F8DFA0]"></p>
-        <p id="lightboxWish" class="text-xs text-[#DCE4F4]"></p>
+        <p id="lightboxWish" class="text-xs text-[#DCF0E6]"></p>
       </div>
       <button id="closeLightboxBtn" type="button" class="px-5 py-2 rounded-full bg-white/15 text-white text-xs font-bold border border-white/25">ပိတ်မယ်</button>
     </div>
@@ -330,10 +330,10 @@
       grid.innerHTML = all.map((p, idx) => {
         const canDelete = !p.isSample && (!CLOUD_API_URL || IS_ADMIN);
         return `
-        <article class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
-          <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#091326] text-left">
+        <article class="bg-[#0B3D2C]/90 rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
+          <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#052118] text-left">
             <img src="${escHtml(p.src)}" alt="${escHtml(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#091326]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${escHtml(p.time || 'ယခု')}</span>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#052118]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${escHtml(p.time || 'ယခု')}</span>
           </button>
           <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
             <div>

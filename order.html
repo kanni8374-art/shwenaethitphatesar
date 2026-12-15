@@ -21,18 +21,18 @@
   <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
     body.studio-navy {
-      background: radial-gradient(circle at 50% 0%, rgba(235, 186, 84, 0.16), transparent 45%), #0B162C;
+      background: radial-gradient(circle at 50% 0%, rgba(235, 186, 84, 0.16), transparent 45%), #06261B;
       color: #F6F0E4;
     }
     .pkg-card { transition: all 0.25s ease; cursor: pointer; }
     .pkg-card.active {
       border-color: #F5D27A !important;
       box-shadow: 0 14px 40px rgba(235, 186, 84, 0.22);
-      background: linear-gradient(160deg, #1B315B 0%, #10203F 65%, #1E1324 100%) !important;
+      background: linear-gradient(160deg, #11533C 0%, #0A3828 65%, #1E1324 100%) !important;
     }
     .field-input {
       width: 100%; padding: 11px 14px; border-radius: 13px;
-      background: #091326; border: 1px solid rgba(229, 184, 91, 0.35);
+      background: #052118; border: 1px solid rgba(229, 184, 91, 0.35);
       color: #FFF9EC; font-size: 14px; outline: none;
     }
     .field-input:focus { border-color: #F5D27A; }
@@ -41,7 +41,7 @@
       position: relative;
       padding: 1.25rem 1.5rem;
       border-radius: 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(229,184,91,0.12) 0%, rgba(18,34,65,0.92) 60%, rgba(10,20,41,0.95) 100%);
+      background: radial-gradient(circle at 50% 0%, rgba(229,184,91,0.12) 0%, rgba(11,61,44,0.92) 60%, rgba(6,38,27,0.95) 100%);
       border: 1px solid rgba(229,184,91,0.42);
       box-shadow: 0 12px 32px rgba(0,0,0,0.3);
       text-align: center;
@@ -56,14 +56,14 @@
     .snt-order-bespoke-desc {
       font-size: 0.8rem;
       line-height: 1.85;
-      color: #C8D4EB;
+      color: #CEE4DA;
       margin: 0;
     }
   </style>
 </head>
 <body class="studio-navy min-h-screen">
   <!-- Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081122]/90 border-b border-[#E5B85B]/25">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#041C14]/90 border-b border-[#E5B85B]/25">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
         <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
@@ -72,7 +72,7 @@
           <span class="block font-en-serif text-[10px] tracking-[0.2em] uppercase text-[#D6AE5A] font-semibold">Order &amp; Booking</span>
         </div>
       </a>
-      <a href="index.html" class="px-4 py-2 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">
+      <a href="index.html" class="px-4 py-2 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/35 text-xs font-bold text-[#F8DFA0] hover:border-[#F5D27A]">
         ← ပင်မစာမျက်နှာ
       </a>
     </div>
@@ -82,7 +82,7 @@
     <div class="text-center space-y-2">
       <p class="font-en-serif text-xs tracking-[0.26em] uppercase text-[#F5D27A] font-bold">Wedding Invitation Packages</p>
       <h1 class="font-mm-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ ကြိုတင်မှာယူရန်</h1>
-      <p class="text-xs sm:text-sm text-[#C8D4EB]">
+      <p class="text-xs sm:text-sm text-[#CEE4DA]">
         ✦ Package (၂) မျိုးလုံးတွင် <strong class="text-[#F8DFA0]">အကြိမ်အရေအတွက် ကန့်သတ်ချက်မရှိ Customer စိတ်ကြိုက် ပြင်ဆင်ပေးပါသည်</strong> ✦
       </p>
     </div>
@@ -101,18 +101,18 @@
       <h2 class="font-mm-serif text-base font-bold text-[#F8DFA0]">၁။ Package ရွေးချယ်ပါ</h2>
       <div class="grid sm:grid-cols-2 gap-4">
         <!-- Package 1: Standard (100,000 / Deposit 30,000) -->
-        <div id="pkgCardStandard" class="pkg-card bg-[#122241]/90 rounded-3xl border-2 border-[#E5B85B]/25 p-6 flex flex-col justify-between space-y-4">
+        <div id="pkgCardStandard" class="pkg-card bg-[#0B3D2C]/90 rounded-3xl border-2 border-[#E5B85B]/25 p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Standard Wedding</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#091326] border border-[#E5B85B]/35 text-[11px] font-bold text-[#DCE4F4]">ဓာတ်ပုံ QR မပါ</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[11px] font-bold text-[#DCF0E6]">ဓာတ်ပုံ QR မပါ</span>
             </div>
             <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ သီးသန့်</h3>
             <div class="pt-1">
-              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၀၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#B8C6DF]">(၁ သိန်း)</span></p>
+              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၀၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#BDD6CB]">(၁ သိန်း)</span></p>
               <p class="text-xs text-[#34D399] font-bold mt-0.5">စရန်ငွေ — ၃၀,၀၀၀ ကျပ် (လက်ကျန် ၇၀,၀၀၀ ကျပ်)</p>
             </div>
-            <ul class="space-y-1.5 text-xs text-[#D7E1F4] pt-2 border-t border-[#E5B85B]/20">
+            <ul class="space-y-1.5 text-xs text-[#DCF0E6] pt-2 border-t border-[#E5B85B]/20">
               <li>✓ Signature မင်္ဂလာဒီဇိုင်း (၈) မျိုးမှ စိတ်ကြိုက်ရွေး</li>
               <li>✓ ပွဲရှင်ကိုယ်တိုင် ဧည့်သည်အမည် အကန့်အသတ်မရှိ ပြောင်းဖိတ်နိုင်</li>
               <li>✓ ဓာတ်ပုံ Gallery (၁၀ ပုံအထိ) + တေးဂီတ + Maps + RSVP + KBZPay</li>
@@ -123,7 +123,7 @@
         </div>
 
         <!-- Package 2: Royal Complete (+ Photo QR) (150,000 / Deposit 50,000) -->
-        <div id="pkgCardRoyal" class="pkg-card active relative bg-[#122241]/90 rounded-3xl border-2 border-[#F5D27A] p-6 flex flex-col justify-between space-y-4">
+        <div id="pkgCardRoyal" class="pkg-card active relative bg-[#0B3D2C]/90 rounded-3xl border-2 border-[#F5D27A] p-6 flex flex-col justify-between space-y-4">
           <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F5D27A] text-[#1B1105] text-[11px] font-bold shadow">✦ အရွေးအများဆုံး</span>
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -132,10 +132,10 @@
             </div>
             <h3 class="font-mm-serif text-xl font-bold text-white">မင်္ဂလာဖိတ်စာ + Live ဓာတ်ပုံ QR</h3>
             <div class="pt-1">
-              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၅၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#B8C6DF]">(၁ သိန်းခွဲ)</span></p>
+              <p class="font-mm-serif text-2xl font-bold text-[#F5D27A]">၁၅၀,၀၀၀ ကျပ် <span class="text-xs font-normal text-[#BDD6CB]">(၁ သိန်းခွဲ)</span></p>
               <p class="text-xs text-[#34D399] font-bold mt-0.5">စရန်ငွေ — ၅၀,၀၀၀ ကျပ် (လက်ကျန် ၁၀၀,၀၀၀ ကျပ်)</p>
             </div>
-            <ul class="space-y-1.5 text-xs text-[#EAF0FA] pt-2 border-t border-[#E5B85B]/25">
+            <ul class="space-y-1.5 text-xs text-[#EDF7F2] pt-2 border-t border-[#E5B85B]/25">
               <li>✓ Standard Wedding ပါဝင်မှုအားလုံး</li>
               <li>✓ ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ Live ဓာတ်ပုံတင်နိုင်</li>
               <li>✓ ခန်းမ TV/Projector Instant Slideshow + ပွဲပြီး Google Drive ပုံအားလုံးပြန်ပေး</li>
@@ -149,38 +149,38 @@
 
     <!-- Step 2 & 3: Order Form + Deposit Transfer -->
     <form id="orderForm" class="space-y-6">
-      <section class="bg-[#122241]/90 rounded-3xl border border-[#E5B85B]/30 p-5 sm:p-6 space-y-4 shadow-xl">
+      <section class="bg-[#0B3D2C]/90 rounded-3xl border border-[#E5B85B]/30 p-5 sm:p-6 space-y-4 shadow-xl">
         <h2 class="font-mm-serif text-base font-bold text-[#F8DFA0]">၂။ ပွဲရှင်အချက်အလက် ဖြည့်သွင်းရန်</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="customerNameInput">သတို့သား နှင့် သတို့သမီး အမည် (သို့) ဆက်သွယ်ရမည့်သူ</label>
+            <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="customerNameInput">သတို့သား နှင့် သတို့သမီး အမည် (သို့) ဆက်သွယ်ရမည့်သူ</label>
             <input id="customerNameInput" type="text" required placeholder="ဥပမာ — မောင်ကျော်ဇင်ထက် & မဆုမြတ်နိုး" class="field-input" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="phoneInput">ဖုန်းနံပါတ် / Viber</label>
+            <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="phoneInput">ဖုန်းနံပါတ် / Viber</label>
             <input id="phoneInput" type="tel" required placeholder="ဥပမာ — 09-790-000-123" class="field-input" />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="themeSelect">ရွေးချယ်လိုသော ဖိတ်စာဒီဇိုင်း</label>
+            <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="themeSelect">ရွေးချယ်လိုသော ဖိတ်စာဒီဇိုင်း</label>
             <select id="themeSelect" class="field-input"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="eventDateInput">မင်္ဂလာပွဲနေ့ရက်</label>
+            <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="eventDateInput">မင်္ဂလာပွဲနေ့ရက်</label>
             <input id="eventDateInput" type="date" required class="field-input" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[#DCE4F4] mb-1.5" for="notesInput">ခန်းမနေရာ နှင့် အခြားမှာကြားလိုသည်များ (Optional)</label>
+          <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="notesInput">ခန်းမနေရာ နှင့် အခြားမှာကြားလိုသည်များ (Optional)</label>
           <textarea id="notesInput" rows="2" placeholder="ဥပမာ — Lotte Hotel Yangon၊ ဓာတ်ပုံ ၆ ပုံ ထည့်ချင်ပါသည်..." class="field-input"></textarea>
         </div>
       </section>
 
       <!-- Step 3: Deposit Payment Box -->
-      <section class="bg-[#10203F] rounded-3xl border-2 border-[#F5D27A]/55 p-5 sm:p-6 space-y-4 shadow-2xl">
+      <section class="bg-[#0A3828] rounded-3xl border-2 border-[#F5D27A]/55 p-5 sm:p-6 space-y-4 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-mm-serif text-base font-bold text-[#F5D27A]">၃။ ကြိုတင်အတည်ပြု စရန်ငွေလွှဲရန်</h2>
           <span class="px-3 py-1 rounded-full bg-[#34D399]/15 border border-[#34D399]/45 text-xs font-bold text-[#34D399]">
@@ -190,16 +190,16 @@
 
         <!-- Price Breakdown -->
         <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="p-3 rounded-2xl bg-[#091326] border border-[#E5B85B]/25">
-            <p class="text-[11px] text-[#9FB0CE]">စုစုပေါင်းဈေး</p>
+          <div class="p-3 rounded-2xl bg-[#052118] border border-[#E5B85B]/25">
+            <p class="text-[11px] text-[#9BC2B2]">စုစုပေါင်းဈေး</p>
             <p id="totalPriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#FFF9EC] mt-0.5">၁၅၀,၀၀၀ ကျပ်</p>
           </div>
-          <div class="p-3 rounded-2xl bg-[#091326] border border-[#34D399]/45">
+          <div class="p-3 rounded-2xl bg-[#052118] border border-[#34D399]/45">
             <p class="text-[11px] text-[#34D399]">ယခုလွှဲရမည့် စရန်</p>
             <p id="depositPriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#34D399] mt-0.5">၅၀,၀၀၀ ကျပ်</p>
           </div>
-          <div class="p-3 rounded-2xl bg-[#091326] border border-[#E5B85B]/25">
-            <p class="text-[11px] text-[#9FB0CE]">ဖိတ်စာပြီးမှ လက်ကျန်</p>
+          <div class="p-3 rounded-2xl bg-[#052118] border border-[#E5B85B]/25">
+            <p class="text-[11px] text-[#9BC2B2]">ဖိတ်စာပြီးမှ လက်ကျန်</p>
             <p id="balancePriceBox" class="font-mm-serif text-sm sm:text-base font-bold text-[#F8DFA0] mt-0.5">၁၀၀,၀၀၀ ကျပ်</p>
           </div>
         </div>
@@ -207,7 +207,7 @@
         <!-- KBZPay Account Card (Single Official Account) -->
         <div class="space-y-2.5">
           <p class="text-xs font-bold text-[#F8DFA0]">💳 KBZPay စရန်ငွေလွှဲ အကောင့် (တရားဝင်အကောင့်)</p>
-          <div class="p-4 rounded-2xl bg-[#091326] border border-[#E5B85B]/45 flex items-center justify-between gap-3">
+          <div class="p-4 rounded-2xl bg-[#052118] border border-[#E5B85B]/45 flex items-center justify-between gap-3">
             <div class="space-y-0.5">
               <p class="text-[11px] font-bold text-[#34D399]">KBZPay Official</p>
               <p class="text-base font-bold text-white">ဦးထက်ထက်ကို (U Htet Htet Ko)</p>
@@ -220,14 +220,14 @@
         </div>
 
         <!-- Slip Upload -->
-        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#091326] p-4 text-center hover:border-[#F5D27A] transition-colors">
+        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#052118] p-4 text-center hover:border-[#F5D27A] transition-colors">
           <div id="slipPreviewWrap" class="hidden mb-2.5">
             <img id="slipPreviewImg" src="" alt="Deposit Slip" class="max-h-52 mx-auto rounded-xl border border-[#34D399]/50" />
           </div>
           <div id="slipPlaceholder" class="space-y-1 py-2">
             <p class="text-xl">🧾</p>
             <p class="text-xs font-bold text-[#F8DFA0]">စရန်ငွေလွှဲပြီးကြောင်း Slip ပုံ (Screenshot) ထည့်ရန် နှိပ်ပါ</p>
-            <p class="text-[11px] text-[#9FB0CE]">ငွေလွှဲ Slip ထည့်ပြီး အော်ဒါပို့ရန် ခလုတ်ကို နှိပ်ပေးပါမယ်</p>
+            <p class="text-[11px] text-[#9BC2B2]">ငွေလွှဲ Slip ထည့်ပြီး အော်ဒါပို့ရန် ခလုတ်ကို နှိပ်ပေးပါမယ်</p>
           </div>
           <input id="slipFileInput" type="file" accept="image/*" class="hidden" required />
         </label>
@@ -239,17 +239,17 @@
     </form>
 
     <!-- Success Confirmation Box -->
-    <section id="orderSuccessBox" class="hidden bg-[#10203F] rounded-3xl border-2 border-[#34D399]/60 p-6 sm:p-8 text-center space-y-4 shadow-2xl">
+    <section id="orderSuccessBox" class="hidden bg-[#0A3828] rounded-3xl border-2 border-[#34D399]/60 p-6 sm:p-8 text-center space-y-4 shadow-2xl">
       <p class="text-4xl">🎉</p>
       <h2 class="font-mm-serif text-xl sm:text-2xl font-bold text-[#34D399]">အော်ဒါအတည်ပြု မှတ်တမ်းတင်ပြီးပါပြီ!</h2>
-      <p class="text-sm text-[#DCE4F4] leading-relaxed max-w-lg mx-auto">
+      <p class="text-sm text-[#DCF0E6] leading-relaxed max-w-lg mx-auto">
         အော်ဒါနံပါတ် <strong id="confirmedOrderId" class="text-[#F5D27A]">SNT-001</strong> ကို လက်ခံရရှိပါပြီ။ ရွှေနေ့သစ် စတူဒီယိုမှ မကြာမီ Viber ဖြင့် ဆက်သွယ်ပြီး ဖိတ်စာစတင်ပြင်ဆင်ပေးပါမည်။
       </p>
       <div class="pt-2 flex flex-wrap justify-center gap-3">
         <a id="viberConfirmBtn" href="#" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">
           💬 Viber မှတစ်ဆင့် အတည်ပြုစာ ပို့မယ်
         </a>
-        <a href="index.html" class="px-6 py-3 rounded-full bg-[#122241] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold">
+        <a href="index.html" class="px-6 py-3 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold">
           ပင်မစာမျက်နှာ ပြန်သွားမယ်
         </a>
       </div>
@@ -432,14 +432,14 @@
     loadThemes().then(() => { const urlTheme = new URLSearchParams(window.location.search).get('theme'); if (urlTheme) { const sel = document.getElementById('themeSelect'); for (const opt of sel.options) { if (opt.value.includes(urlTheme) || opt.text.includes(urlTheme)) { sel.value = opt.value; break; } } } });
   </script>
 
-  <footer class="border-t border-[#E5B85B]/20 bg-[#071021] py-8 mt-10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8C6DF]">
+  <footer class="border-t border-[#E5B85B]/20 bg-[#031811] py-8 mt-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#BDD6CB]">
       <div class="font-mm-serif font-bold text-[#F8DFA0]">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို · Official Channels</div>
       <div class="flex flex-wrap items-center justify-center gap-2">
-        <a href="https://www.facebook.com/1549282808267971" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📘 Facebook Page</a>
-        <a href="https://www.tiktok.com/@shwenaethit.studio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">🎵 TikTok</a>
-        <a href="https://t.me/shwenaethitdigitalstudio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📢 Telegram Channel</a>
-        <a href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#122241] border border-[#34D399]/40 text-[#6EE7B7] hover:border-[#34D399]">🤖 AI Bot</a>
+        <a href="https://www.facebook.com/1549282808267971" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📘 Facebook Page</a>
+        <a href="https://www.tiktok.com/@shwenaethit.studio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">🎵 TikTok</a>
+        <a href="https://t.me/shwenaethitdigitalstudio" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/35 text-[#F8DFA0] hover:border-[#F5D27A]">📢 Telegram Channel</a>
+        <a href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#0B3D2C] border border-[#34D399]/40 text-[#6EE7B7] hover:border-[#34D399]">🤖 AI Bot</a>
       </div>
     </div>
   </footer>
