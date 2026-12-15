@@ -5,7 +5,7 @@
     {
       "key": "w01",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w01 — နန်းတွင်းရွှေတံခါး (Royal Gold)",
+      "label": "w01 — ရွှေပိတောက် (Royal Padauk Gold)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#FAF6EE",
@@ -32,7 +32,7 @@
     {
       "key": "w02",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w02 — မြစိမ်းညနေခင်း (Emerald Twilight)",
+      "label": "w02 — မြစိမ်းဂန္ဓမာ (Emerald Chrysanthemum)",
       "cat": "wedding",
       "particles": "emerald",
       "bg": "#F4F7F4",
@@ -59,7 +59,7 @@
     {
       "key": "w03",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w03 — ညသန်းခေါင် ငွေရောင် (Midnight Silver)",
+      "label": "w03 — ငွေနှင်းဖြူ (Midnight Silver Lily)",
       "cat": "wedding",
       "particles": "midnight",
       "bg": "#0E1525",
@@ -86,7 +86,7 @@
     {
       "key": "w04",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w04 — ဆင်စွယ်နှင့် ရှန်ပိန် (Classic Ivory)",
+      "label": "w04 — စံပယ်ဖြူ (Classic Ivory Jasmine)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FCFBF8",
@@ -113,7 +113,7 @@
     {
       "key": "w05",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w05 — နန်းတွင်း ကြက်သွေးရွှေ (Crimson Lacquer)",
+      "label": "w05 — နှင်းဆီနီရွှေ (Crimson Rose & Gold)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#FAF4F0",
@@ -140,7 +140,7 @@
     {
       "key": "w06",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w06 — ပုဂံနေဝင်ချိန် (Bagan Sunset)",
+      "label": "w06 — အင်ကြင်းရွှေဝါ (Golden Sal Blossom)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#FBF6F0",
@@ -167,7 +167,7 @@
     {
       "key": "w07",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w07 — နှင်းဆီဖျော့ ရိုမန်တစ် (Dusty Rose)",
+      "label": "w07 — နှင်းဆီဖျော့ (Dusty Rose)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FDF7F7",
@@ -194,7 +194,7 @@
     {
       "key": "w08",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w08 — ခရမ်းနု ဥယျာဉ် (Pastel Lavender)",
+      "label": "w08 — လာဗင်ဒါခရမ်းနု (Pastel Lavender)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FAF8FC",
@@ -347,7 +347,7 @@
     {
       "key": "w09",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w09 — ပန်းနုရောင် စုံတွဲဥယျာဉ် (Blush Peony)",
+      "label": "w09 — ပီအိုနီပန်းနု (Blush Peony)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FDF8FA",
@@ -374,7 +374,7 @@
     {
       "key": "w10",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w10 — ချယ်ရီပန်းခင်း မြန်မာစုံတွဲ (Sakura Blossom)",
+      "label": "w10 — ချယ်ရီပန်းနု (Sakura Blossom)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FEF7FA",
@@ -401,7 +401,7 @@
     {
       "key": "w11",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w11 — မြစိမ်းရွှေပန်း ခမ်းနားဟန် (Emerald Floral)",
+      "label": "w11 — မြစိမ်းမက်မွန်ပန်း (Emerald & Peach Rose)",
       "cat": "wedding",
       "particles": "emerald",
       "bg": "#F4F8F6",
@@ -428,7 +428,7 @@
     {
       "key": "w12",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w12 — နှင်းဆီနီ ဇာပန်းဘောင် (Crimson Lace)",
+      "label": "w12 — နှင်းဆီနီဇာပန်း (Crimson Rose Lace)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FDF8F9",
@@ -455,7 +455,7 @@
     {
       "key": "w13",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w13 — စိမ်းနုဖဲကြိုး ချစ်စဖွယ်စုံတွဲ (Sage Chibi)",
+      "label": "w13 — သပြေစိမ်းနု (Sage Blossom)",
       "cat": "wedding",
       "particles": "emerald",
       "bg": "#F8FAF5",
@@ -482,7 +482,7 @@
     {
       "key": "w14",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w14 — ပန်းရောင်နှင်းဆီ နှင့် ဒေစီ (Pink Rose & Daisy)",
+      "label": "w14 — ပန်းရောင်နှင်းဆီနှင့် ဒေစီ (Pink Rose & Daisy)",
       "cat": "wedding",
       "particles": "ivory",
       "bg": "#FFF9FB",
@@ -509,7 +509,7 @@
     {
       "key": "w15",
       "group": "မင်္ဂလာဆောင်",
-      "label": "w15 — နန်းတွင်းကတ္တီပါနီ ရွှေဘောင် (Royal Velvet)",
+      "label": "w15 — ကတ္တီပါနှင်းဆီ (Velvet Rose & Gold)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#FCF9F5",
@@ -644,7 +644,7 @@
     {
       "key": "w16",
       "group": "မင်္ဂလာဆောင် (V-VIP)",
-      "label": "w16 — နန်းတွင်း ကြက်သွေးရွှေ V-VIP (Imperial Burgundy)",
+      "label": "w16 — ပတ္တမြားနှင်းဆီ V-VIP (Imperial Rose)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#FAF5EB",
@@ -671,7 +671,7 @@
     {
       "key": "w17",
       "group": "မင်္ဂလာဆောင် (V-VIP)",
-      "label": "w17 — မြစိမ်းနန်းတော် ရှန်ပိန်ရွှေ V-VIP (Emerald Palace)",
+      "label": "w17 — မြစိမ်းသဇင် V-VIP (Emerald Orchid)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#F4F8F4",
@@ -698,7 +698,7 @@
     {
       "key": "w18",
       "group": "မင်္ဂလာဆောင် (V-VIP)",
-      "label": "w18 — ညနီလာနှင့် နှင်းဆီရွှေ V-VIP (Midnight Sapphire)",
+      "label": "w18 — နီလာပန်း V-VIP (Sapphire Blossom)",
       "cat": "wedding",
       "particles": "royal",
       "bg": "#F9F6F5",
