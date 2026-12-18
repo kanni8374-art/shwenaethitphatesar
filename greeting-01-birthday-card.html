@@ -389,6 +389,26 @@
     }
     .glass-input::placeholder { color: rgba(255,255,255,0.68); }
     .glass-input:focus { outline: none; border-color: rgba(255,255,255,0.82); background: rgba(15, 22, 36, 0.5); }
+
+    /* New Myanmar-friendly birthday themes */
+    .birthday-theme-choice{padding:12px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(15,22,36,.5);color:#fff;font:700 12px 'Padauk',sans-serif;text-align:left;transition:transform .25s,background .25s;}
+    .birthday-theme-choice:focus,.birthday-theme-choice.active{outline:2px solid #ffe8b3;background:linear-gradient(120deg,#fff0c2,#d9a7ff);color:#25142e;}
+    body.bday-neon{background:#080b22!important;}
+    body.bday-neon #realFlowerBackdrop{background-image:radial-gradient(circle at 15% 15%,#512b89 0,transparent 35%),radial-gradient(circle at 85% 80%,#064d70 0,transparent 38%),linear-gradient(135deg,#080b22,#16113c)!important;}
+    body.bday-neon .stationery-card{background:linear-gradient(145deg,rgba(23,18,58,.88),rgba(5,35,55,.78));border:1px solid #8ceaff;box-shadow:0 0 28px #9b5cff88,inset 0 0 25px #22d3ee22;}
+    body.bday-neon .portrait-arch-frame,body.bday-neon .real-flower-lens{background:linear-gradient(135deg,#6fffe9,#a78bfa,#ff65c5);box-shadow:0 0 26px #62eaff99;}
+    body.bday-neon .cake-flame{filter:drop-shadow(0 0 8px #fff36a);}
+    body.bday-neon .loop-scene h2,body.bday-neon .loop-scene p{ text-shadow:0 0 14px #a78bfa,0 2px 7px #000; }
+    body.bday-candy{background:#fff0f5!important;}
+    body.bday-candy #realFlowerBackdrop{background-image:radial-gradient(circle at 20% 20%,#ffd1e5 0,transparent 36%),radial-gradient(circle at 80% 75%,#c8f5ee 0,transparent 36%),linear-gradient(135deg,#fff0f5,#e9e4ff)!important;}
+    body.bday-candy .stationery-card{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,226,240,.82));border:2px solid #fff;box-shadow:0 24px 50px #9d6a9d44,inset 0 1px #fff;}
+    body.bday-candy .loop-scene .glass-text-shadow{text-shadow:0 2px 7px #75466c66;}
+    body.bday-candy .loop-scene h2{color:#7b285c!important;text-shadow:none;}
+    body.bday-candy .loop-scene p{color:#633d60!important;text-shadow:none;}
+    body.bday-candy .portrait-arch-frame,body.bday-candy .real-flower-lens{background:linear-gradient(135deg,#ff8fbd,#b4a0ff,#8be5d7);box-shadow:0 16px 34px #c47ba755;}
+    body.bday-candy .glass-input{background:#fff!important;color:#302033!important;border-color:#d9a6c5!important;}
+    @media(prefers-reduced-motion:reduce){.birthday-theme-choice{transition:none!important;}}
+
   </style>
 </head>
 <body>
@@ -564,7 +584,7 @@
       <div class="relative z-10 text-center space-y-1 glass-text-shadow">
         <span class="inline-block px-3 py-0.5 rounded-full text-[10.5px] font-bold bg-black/35 border border-white/40 text-[#FFE8B3]">🎬 FREE LIQUID GLASS HD VIDEO MAKER</span>
         <h3 class="font-mm-serif text-[17px] font-bold text-white">မွေးနေ့ကတ် ကိုယ်တိုင်ပြင်ပြီး HD ဗီဒီယို Save ယူရန်</h3>
-        <p class="text-[11.5px] text-white/90">ပန်းအစစ်နောက်ခံ၊ iPhone Liquid Glass UI နဲ့ တူရိယာ ၃ မျိုးအသံပါ HD MP4 ဗီဒီယို အခမဲ့ Save ပို့နိုင်ပါတယ်။</p>
+        <p class="text-[11.5px] text-white/90">ပန်းအစစ်နောက်ခံ၊ iPhone Liquid Glass UI နဲ့ တီးလုံး ၈ မျိုးထဲမှ ရွေးချယ်နိုင်သော HD MP4 ဗီဒီယို အခမဲ့ Save ပို့နိုင်ပါတယ်။</p>
       </div>
 
       <!-- 1. 12-Month Real Flower Selector -->
@@ -575,10 +595,19 @@
 
       <!-- 1b. 3 Musical Instruments -->
       <div class="relative z-10 space-y-1.5 rounded-2xl p-3 bg-black/28 border border-white/30">
-        <label class="block text-xs font-bold text-[#FFE8B3]">🎵 Happy Birthday တီးလုံး တူရိယာ (၃ မျိုး)</label>
-        <div id="instrumentGrid" class="grid grid-cols-3 gap-1.5"></div>
+        <label class="block text-xs font-bold text-[#FFE8B3]">🎵 မွေးနေ့တီးလုံး အသစ် ၈ မျိုး — ကြိုက်နှစ်သက်ရာ ရွေးပါ</label>
+        <div id="instrumentGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
       </div>
 
+      
+      <div class="relative z-10 space-y-2 rounded-2xl p-3 bg-black/28 border border-white/30">
+        <label class="block text-xs font-bold text-[#FFE8B3]">🎨 မွေးနေ့ကတ် ဒီဇိုင်းအသစ် ရွေးချယ်ရန်</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" class="birthday-theme-choice" data-btheme="neon">🌃 Neon Party · ညအလင်းရောင်ပါတီ</button>
+          <button type="button" class="birthday-theme-choice" data-btheme="candy">🍬 3D Candy Pop · ချိုမြိန်ပျော်ရွှင်မှု</button>
+          <button type="button" class="birthday-theme-choice" data-btheme="glass">💎 Liquid Glass · မူလဒီဇိုင်း</button>
+        </div>
+      </div>
       <!-- 2. Relationship -->
       <div class="relative z-10 space-y-1.5">
         <label class="block text-xs font-bold text-[#FFE8B3] glass-text-shadow">၂။ မွေးနေ့ရှင်နှင့် တော်စပ်ပုံ</label>
@@ -731,7 +760,7 @@
         photoSrc: document.getElementById('cardPortraitImg').src,
         photoY: 20,
         photoZoom: 100,
-        instrument: (params.get('inst') && ['musicbox','piano','harp'].includes(params.get('inst'))) ? params.get('inst') : 'musicbox'
+        instrument: (params.get('inst') && Object.keys(INSTRUMENTS).includes(params.get('inst'))) ? params.get('inst') : 'musicbox'
       };
 
       function showToast(msg) {
@@ -892,7 +921,8 @@
         [466.16, 0.34], [466.16, 0.22], [440.00, 0.52], [349.23, 0.52], [392.00, 0.52], [349.23, 1.05]
       ];
       function playInstrumentNote(ctx, dest, freq, startTime, dur, vol, instName) {
-        const inst = instName || state.instrument || 'musicbox';
+        const rawInst = instName || state.instrument || 'musicbox';
+        const inst = ({ dreambell:'musicbox', kalimba:'harp', celebration:'piano', lullaby:'harp', sparkle:'musicbox' })[rawInst] || rawInst;
         if (inst === 'piano') {
           const filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
@@ -1585,6 +1615,18 @@
     bind('saveMp4Btn', 'birthday_card_save_video', 'save_mp4_video');
   }
 })();
+
+      // Birthday theme picker: keeps the original Liquid Glass as the default.
+      const birthdayThemeParam = params.get('theme');
+      function setBirthdayTheme(theme){
+        document.body.classList.remove('bday-neon','bday-candy');
+        if(theme==='neon') document.body.classList.add('bday-neon');
+        if(theme==='candy') document.body.classList.add('bday-candy');
+        document.querySelectorAll('.birthday-theme-choice').forEach(b=>b.classList.toggle('active',b.dataset.btheme===theme));
+        const u=new URL(window.location.href); u.searchParams.set('theme',theme); history.replaceState({},'',u);
+      }
+      if(['neon','candy','glass'].includes(birthdayThemeParam)) setBirthdayTheme(birthdayThemeParam);
+      document.querySelectorAll('.birthday-theme-choice').forEach(b=>b.addEventListener('click',()=>{setBirthdayTheme(b.dataset.btheme);showToast('🎨 ဒီဇိုင်းပြောင်းပြီးပါပြီ');}));
 </script>
 
 </body>
