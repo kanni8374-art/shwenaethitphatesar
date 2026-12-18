@@ -539,6 +539,18 @@
     #scene1Relation{line-height:1.8}
     #scene0>div:first-child p+p{line-height:1.9}
     @media(min-width:930px){body.editing .stationery-card{min-height:clamp(577px,70vh,628px)}}
+    #viberDialog{padding:20px;margin:auto;width:min(400px,94vw);max-height:94vh;max-height:94dvh;overscroll-behavior:contain;overflow:auto;border:none;border-radius:23px;background:#fffdfa;color:#28223d;box-shadow:0 16px 72px #10062a55;text-align:center;font:15px/1.8 Padauk,sans-serif}
+    #viberDialog::backdrop{background:#10072db5;backdrop-filter:blur(6px)}
+    .viberHead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}
+    .viberHead h2{font-size:20px;font-weight:bold;color:#462a7b}
+    #closeViber{background:#f1eafa;width:36px;height:36px;border-radius:50%;font:24px/1 sans-serif}
+    #viberSample{margin:0 auto 12px;max-height:30vh;max-width:100%;border-radius:10px;box-shadow:0 4px 12px #21133820}
+    #viberDialog hr{border-top:1px solid #e0dbea;margin:14px 0}
+    #viberDialog a,#sendPicture{cursor:pointer;font-weight:bold;display:block;padding:10px 4px;color:#573d99}
+    #sendPicture,#sendCompact{margin:10px 0 0;width:100%;border-radius:14px;background:#eee8fa}
+    #sendPicture{color:white;background:#6544ac}#sendPicture:disabled{opacity:.5}
+    #urlSample{font:13px/1.6 system-ui;color:#605676;background:#f4f2f8;padding:7px;border-radius:8px;overflow-wrap:anywhere;margin:6px 0;max-height:72px;overflow:auto;user-select:all}
+    #lengthNote{color:#834c21;font-size:14px}
   </style>
 </head>
 <body class="choosing">
@@ -882,6 +894,19 @@
 
   </main>
 
+  <dialog id="viberDialog" aria-labelledby="viberTitle">
+    <div class="viberHead"><h2 id="viberTitle">Viber မှာ ပို့မယ်</h2>
+      <button type="button" id="closeViber" aria-label="ပိတ်ရန်">×</button></div>
+    <img id="viberSample" alt="ပို့မယ့် မွေးနေ့ကတ်ပုံ" hidden>
+    <p role="status" id="viberStatus"></p>
+    <button id="sendPicture" type="button" class="vPrimary" disabled>ကတ်ပုံပို့ရန်</button>
+    <a id="savePicture" download="Happy-Birthday.jpg" hidden>ကတ်ပုံ သိမ်းရန်</a>
+    <hr>
+    <p>သီချင်းနဲ့ စာအိတ်ဖွင့်တဲ့ပုံပါ ကြည့်ချင်ရင် လင့်ခ်ပို့ပါ။ ကိုယ်ပိုင်ဓာတ်ပုံ မပါပါ။</p>
+    <div id="urlSample" dir="ltr"></div>
+    <p id="lengthNote"></p>
+    <a id="sendCompact" class="vSecondary">လင့်ခ်ပို့ရန်</a>
+  </dialog>
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-5 py-2.5 rounded-full text-xs font-bold shadow-xl bg-black/75 backdrop-blur-md border border-white/40 text-white"></div>
 
   <script>
@@ -928,6 +953,71 @@
       const themes = {glass:'Liquid Glass',neon:'Neon Party',candy:'3D Candy Pop'};
       const params = new URLSearchParams(location.search);
       const fragment = new URLSearchParams(location.hash.slice(1));
+      // Version A. Keep each table stable so existing cards can always reopen.
+      const giftThemes = ['glass','neon','candy'];
+      const giftColors = ['pink','sky','choco','lavender','mint','gold','redvelvet','ivory'];
+      const giftSounds = ['musicbox','piano','harp','dreambell','kalimba','celebration','lullaby','sparkle'];
+      const giftRelations = ['ချစ်ရသော သူငယ်ချင်း','ချစ်ရသော အမ','ချစ်ရသော ညီမလေး','လုပ်ဖော်ကိုင်ဖက်','ချစ်ရသော အစ်ကို','ချစ်ရသော မေမေ','ချစ်ရသော ချစ်သူ'];
+      const giftFields = ['to','from','cake','msg','rel'];
+      const giftDefaults = ['မေသူဇာ','မေသဉ္ဇာ နှင့် သူငယ်ချင်းများ','May Thu Zar','မွေးနေ့ရက်မြတ်မှသည် နောင်နှစ်ပေါင်းများစွာတိုင် စိတ်၏ချမ်းသာခြင်း၊ ကိုယ်၏ကျန်းမာခြင်းတို့နှင့် အစဉ်ပြည့်စုံပြီး မျှော်မှန်းထားသမျှ ဆန္ဒအပေါင်း အမြန်ဆုံး ပြည့်ဝပါစေ။'];
+      function linkCheck(bytes) {
+        return bytes.reduce((v,b)=>((v*31)^b)&255,91);
+      }
+      function giftLink() {
+        const rel=giftRelations.indexOf(state.relation);
+        const bytes=[(state.month-1)|(giftThemes.indexOf(state.theme)<<4),
+          giftColors.indexOf(state.cakeColor)|(giftSounds.indexOf(state.instrument)<<3),Math.max(0,rel)];
+        const values=[state.name,state.sender,state.cakeName,state.wish,state.relation];
+        values.forEach((s,i)=>{
+          if (i===4 ? rel>=0 : s===giftDefaults[i]) return;
+          bytes[2]|=1<<(i+3);
+          // One byte per common Myanmar or ASCII character, escape other Unicode.
+          for (const c of s) {
+            const n=c.codePointAt(0);
+            if(n>1 && n<128) bytes.push(n);
+            else if(n>=4096 && n<4224) bytes.push(n-4096+128);
+            else bytes.push(1,n>>>16,(n>>>8)&255,n&255);
+          }
+          bytes.push(0);
+        });
+        bytes.push(linkCheck(bytes));
+        const code=btoa(bytes.map(b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+        return 'https://www.shwenaethit.com/b#A'+code;
+      }
+      function readShortGift(code) {
+        const bytes=Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+        const fail=()=>{throw Error('Incomplete card')};
+        if(bytes.length<4 || bytes.pop()!==linkCheck(bytes))fail();
+        const [a,b,mask]=bytes;
+        if((a&15)>11 || (a>>4)>2 || b>63 || (mask&7)>6) fail();
+        const gift={theme:giftThemes[a>>4],m:String(1+(a&15)),cc:giftColors[b&7],inst:giftSounds[b>>3]};
+        let pos=3;
+        giftFields.forEach((key,i)=>{
+          if(!(mask&(1<<(i+3)))) {
+            gift[key]=i===4?giftRelations[mask&7]:giftDefaults[i];
+            return;
+          }
+          let value='';
+          while(pos<bytes.length && bytes[pos]){
+            const n=bytes[pos++];
+            if(n===1){
+              if(pos+3>bytes.length)fail();
+              value+=String.fromCodePoint(bytes[pos++]*65536+bytes[pos++]*256+bytes[pos++]);
+            }else value+=String.fromCharCode(n<128?n:n+4096-128);
+          }
+          if(bytes[pos++]!==0)fail();
+          gift[key]=value;
+        });
+        if(pos!==bytes.length)fail();
+        return gift;
+      }
+      if(location.hash.startsWith('#A')){
+        try {
+          for(const [key,value] of Object.entries(readShortGift(location.hash.slice(2))))params.set(key,value);
+        } catch {
+          showToast('လင့်ခ် မပြည့်စုံပါ။ လင့်ခ်အပြည့်ကို ပြန်တောင်းပါ။');
+        }
+      }
       if (fragment.has('gift')) {
         try {
           const raw = fragment.get('gift').replace(/-/g,'+').replace(/_/g,'/');
@@ -1341,7 +1431,7 @@
         if(e.target===envScene&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPaperlessEnvelope(false);}
       });
       window.addEventListener('hashchange',()=>{
-        if(location.hash.startsWith('#gift=')||fragment.has('gift')) location.reload();
+        if(location.hash.startsWith('#A')||location.hash.startsWith('#gift=')||fragment.has('gift')||hasGift) location.reload();
       });
 
 
@@ -1683,8 +1773,7 @@
               ctx.save(); ctx.shadowBlur = 0;
               ctx.beginPath(); ctx.arc(W / 2, 412, 146, 0, Math.PI * 2); ctx.closePath();
               ctx.save(); ctx.clip();
-              if (state.theme!=='glass') ctx.drawImage(blurCanvas,0,0);
-            else if (flowerImg) drawCoverImage(ctx, flowerImg, W / 2 - 146, 412 - 146, 292, 292, 50, 108);
+              if (flowerImg) drawCoverImage(ctx, flowerImg, W / 2 - 146, 412 - 146, 292, 292, 50, 108);
               ctx.restore();
               ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 7; ctx.stroke();
               ctx.restore();
@@ -1762,6 +1851,10 @@
       // ===== INTERACTIVE GIFT HTML SAVE =====
       document.getElementById('saveGiftHtmlBtn').addEventListener('click', () => {
         const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelector('#viberDialog').removeAttribute('open');
+        docClone.querySelector('#viberSample').removeAttribute('src');
+        docClone.querySelector('#sendCompact').removeAttribute('href');
+        docClone.querySelector('#urlSample').textContent='';
         const toastEl = docClone.querySelector('#toast'); if (toastEl) toastEl.classList.add('hidden');
         const envEl = docClone.querySelector('#envelopeStage'); if (envEl) envEl.classList.remove('stage-done');
         const sceneEl = docClone.querySelector('#envScene'); if (sceneEl) sceneEl.classList.remove('is-opening');
@@ -1792,13 +1885,6 @@
         showToast('🎁 Interactive Gift ဖိုင် Save ပြီးပါပြီ');
       });
 
-      function giftLink(){
-        const gift={theme:state.theme,m:String(state.month),to:state.name,rel:state.relation,from:state.sender,
-          cake:state.cakeName,cc:state.cakeColor,inst:state.instrument,msg:state.wish};
-        const data=Array.from(new TextEncoder().encode(JSON.stringify(gift)),b=>String.fromCharCode(b)).join('');
-        const payload=btoa(data).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-        return 'https://www.shwenaethit.com/greeting-01-birthday-card?v=3#gift='+payload;
-      }
       async function copyGift(){
         const url=giftLink();
         try{await navigator.clipboard.writeText(url);}
@@ -1813,9 +1899,125 @@
       document.getElementById('shareTelegramBtn').addEventListener('click',()=>{
         window.open('https://t.me/share/url?url='+encodeURIComponent(giftLink())+'&text='+encodeURIComponent(shareTitle),'_blank','noopener,noreferrer');
       });
-      document.getElementById('shareViberBtn').addEventListener('click',()=>{
-        location.href='viber://forward?text='+encodeURIComponent(shareTitle+' '+giftLink());
-        setTimeout(()=>{if(!document.hidden) showToast('Viber မဖွင့်ပါက Gift Link Copy ကို အသုံးပြုပါ။');},1200);
+      // The picture is created in memory on this device. Only the user can send it.
+      async function birthdayPicture(){
+        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+        const W=1080,mid=540;
+        const isPhoto=state.photoSrc.startsWith('data:image/');
+        const picture=new Image();
+        picture.src=isPhoto ? state.photoSrc : MONTHS[state.month].img;
+        const load=new Promise(resolve=>{
+          const timer=setTimeout(()=>resolve(false),5000);
+          picture.onload=()=>{clearTimeout(timer);resolve(true)};
+          picture.onerror=()=>{clearTimeout(timer);resolve(false)};
+          if(picture.complete){clearTimeout(timer);resolve(!!picture.naturalWidth)}
+        });
+        await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]);
+        const ok=await load;
+        if(!ok && isPhoto) throw Error('photo');
+        const serif='"Noto Serif Myanmar",serif',mm='Padauk,"Noto Sans Myanmar",sans-serif';
+        const segment=typeof Intl.Segmenter==='function'?new Intl.Segmenter('my',{granularity:'grapheme'}):null;
+        const lines=[];
+        ctx.font='42px '+mm;
+        for(const part of state.wish.split(/\r?\n/)){
+          let line='';
+          for(const token of (segment?segment.segment(part):part)){
+            const ch=segment?token.segment:token;
+            if(line && ctx.measureText(line+ch).width>830){
+              const space=line.lastIndexOf(' ');
+              if(space>line.length*.58){lines.push(line.slice(0,space));line=line.slice(space+1)}
+              else {lines.push(line);line=''}
+            }
+            line+=ch;
+          }
+          lines.push(line);
+          if(lines.length>41) throw Error('length');
+        }
+        const H=Math.max(1420,1200+lines.length*76);
+        canvas.width=W;canvas.height=H;
+        const [top,end,ink,gold,paper]={
+          glass:['#123a36','#618269','#183831','#906322','#fffcf1'],
+          neon:['#260e4f','#094f72','#fffaff','#8df7ff','#1a1742'],
+          candy:['#ffb0c6','#b7a8ff','#722950','#a63167','#fff1f6']
+        }[state.theme];
+        const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,top);bg.addColorStop(1,end);
+        ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+        if(state.theme==='glass' && ok && !isPhoto)drawCoverImage(ctx,picture,0,0,W,H,50,100);
+        roundRectPath(ctx,48,48,W-96,H-96,58);ctx.fillStyle=paper;ctx.globalAlpha=.96;ctx.fill();ctx.globalAlpha=1;
+        roundRectPath(ctx,68,68,W-136,H-136,44);ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.stroke();
+        ctx.textAlign='center';
+        const write=(text,y,font,color=ink)=>{ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,mid,y,840)};
+        write('✦     S H W E   N A E   T H I T     ✦',140,'bold 24px Georgia,serif',gold);
+        write('Happy Birthday',264,'italic 600 110px "Cormorant Garamond",Georgia,serif');
+        ctx.beginPath();ctx.arc(mid,493,177,0,2*Math.PI);ctx.save();ctx.clip();
+        if(ok)drawCoverImage(ctx,picture,mid-177,316,354,354,isPhoto?state.photoY:50,isPhoto?state.photoZoom:100);
+        else write('♥',548,'150px Georgia,serif',gold);
+        ctx.restore();ctx.strokeStyle=gold;ctx.lineWidth=4;ctx.stroke();
+        for(const side of [-1,1]){
+          for(let i=0;i<5;i++){
+            const x=mid+side*(247+[17,90,27,113,17][i]),y=337+i*76;
+            if(state.theme==='candy'){
+              const rr=16+i%3*9,p=ctx.createRadialGradient(x-rr*.35,y-rr*.45,1,x,y,rr);
+              p.addColorStop(0,'#fff');p.addColorStop(.5,i%2?'#d7b5ff':'#ffadbf');p.addColorStop(1,i%2?'#986cd9':'#d4538a');
+              ctx.fillStyle=p;ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.fill();
+            }else {
+              ctx.save();ctx.fillStyle=gold;ctx.font=(i%2?30:54)+'px Georgia,serif';
+              if(state.theme==='neon'){ctx.shadowColor='#19e0ff';ctx.shadowBlur=19}
+              ctx.fillText('✦',x,y);ctx.restore();
+            }
+          }
+        }
+        write(state.relation,752,'bold 40px '+mm,gold);
+        write(state.name,862,'bold 66px '+serif);
+        const first=984+Math.max(0,H-1200-lines.length*76)/2;
+        lines.forEach((line,i)=>write(line.trim(),first+i*76,'42px '+mm));
+        write('—    ✦    —',H-192,'30px Georgia,serif',gold);
+        write(state.sender,H-123,'bold 38px '+mm,gold);
+        return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('image')),'image/jpeg',.94));
+      }
+      const viber=document.getElementById('viberDialog');
+      const sample=document.getElementById('viberSample'),savePic=document.getElementById('savePicture');
+      const sendPic=document.getElementById('sendPicture'),note=document.getElementById('viberStatus');
+      let fileURL='',revision=0;
+      function clearPicture(){
+        revision++;
+        if(fileURL)URL.revokeObjectURL(fileURL);
+        fileURL='';sample.removeAttribute('src');savePic.removeAttribute('href');
+        sample.hidden=savePic.hidden=true;sendPic.onclick=null;
+      }
+      document.getElementById('closeViber').onclick=()=>viber.close();
+      viber.addEventListener('close',clearPicture);
+      document.getElementById('shareViberBtn').addEventListener('click',async()=>{
+        clearPicture();
+        const id=revision,link=giftLink();
+        document.getElementById('urlSample').textContent=link;
+        document.getElementById('lengthNote').textContent=link.length>100?
+          'စာရှည်လို့ လင့်ခ်လည်း ရှည်နေပါတယ်။ စာတန်းမပါချင်ရင် ကတ်ပုံပဲ ပို့ပါ။':'';
+        document.getElementById('sendCompact').href='viber://forward?text='+encodeURIComponent(link);
+        note.textContent='ကတ်ပုံ ပြင်ဆင်နေပါတယ်…';
+        sendPic.hidden=false;sendPic.disabled=true;sendPic.textContent='ကတ်ပုံပို့ရန်';
+        viber.showModal();viber.scrollTop=0;
+        try{
+          const blob=await birthdayPicture();
+          if(id!==revision||!viber.open)return;
+          fileURL=URL.createObjectURL(blob);sample.src=fileURL;sample.hidden=false;savePic.href=fileURL;
+          const file=new File([blob],'Happy-Birthday.jpg',{type:blob.type});
+          const data={files:[file]};
+          let handoff=false;
+          try{handoff=navigator.share && navigator.canShare?.(data)}catch{}
+          sendPic.disabled=false;savePic.hidden=!handoff;
+          note.textContent=handoff?'လင့်ခ်မပါဘဲ ပုံပဲပို့မယ်။ ပို့ရန်နှိပ်ပြီး Viber ကို ရွေးပါ။':'ပုံကို သိမ်းပြီး Viber မှာ ဓာတ်ပုံအဖြစ် ပို့ပါ။ လင့်ခ်မပါပါ။';
+          sendPic.textContent=handoff?'ကတ်ပုံပဲ ပို့ရန်':'ကတ်ပုံသိမ်းရန် (JPG)';
+          sendPic.onclick=async()=>{
+            if(!handoff){savePic.click();return;}
+            try{await navigator.share(data)}
+            catch(e){if(e.name!=='AbortError')note.textContent='ကတ်ပုံကို သိမ်းပြီး Viber မှာ ဓာတ်ပုံအဖြစ် ပို့ပါ။'}
+          };
+        }catch(e){
+          if(id!==revision)return;
+          sendPic.hidden=true;
+          note.textContent=e.message==='length'?'ကတ်ပုံတစ်ပုံအတွက် စာရှည်လွန်းပါတယ်။ စာကို ချုံ့ပေးပါ။':'ကတ်ပုံ ထုတ်မရသေးပါ။ ဓာတ်ပုံကို ပြန်ရွေးပြီး ထပ်စမ်းပါ။';
+        }
       });
       document.getElementById('shareNativeBtn').addEventListener('click',async()=>{
         if (!navigator.share) return copyGift();
