@@ -59,7 +59,21 @@
       color: #CEE4DA;
       margin: 0;
     }
-  </style>
+  
+    body.studio-navy { background: #102d25; }
+    header, footer { box-shadow: none; }
+    .pkg-card { box-shadow: none !important; transition: border-color .2s, background-color .2s; }
+    .pkg-card:hover { transform: none; box-shadow: none !important; }
+    .pkg-card.active { background-color: #21483d !important; border-color: #c1a372 !important; box-shadow: none !important; }
+    .field-input { background: #f7f4ec !important; border: 1px solid #b7a888 !important; color: #19342d !important; color-scheme: light; }
+    .field-input::placeholder { color: #5d665e; opacity: 1; }
+    .field-input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #dec18a; outline-offset: 3px; }
+    button[type="submit"] { color: #19342d !important; background: #e1c58f !important; box-shadow: none !important; }
+    main section { box-shadow: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+</style>
 </head>
 <body class="studio-navy min-h-screen">
   <!-- Header -->
@@ -139,6 +153,7 @@
               <li>✓ Standard Wedding ပါဝင်မှုအားလုံး</li>
               <li>✓ ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ Live ဓာတ်ပုံတင်နိုင်</li>
               <li>✓ ခန်းမ TV/Projector Instant Slideshow + ပွဲပြီး Google Drive ပုံအားလုံးပြန်ပေး</li>
+              <li>✓ ဓာတ်ပုံ၊ တင်သူအမည်နှင့် ဆုတောင်းစာများကို ကြည့်ရန် ပွဲသီးသန့် Album Link ၁ နှစ်စာ</li>
               <li>✓ ပွဲပြီး (၇) ရက်အတွင်း Forever Keepsake Video အမှတ်တရ ဗီဒီယိုဖန်တီးပေး</li>
               <li class="text-[#F8DFA0] font-bold">✦ စာသား/ဓာတ်ပုံ ပြင်ဆင်မှု အကန့်အသတ်မရှိ (Layout ပြောင်းလဲမှု ၂–၃ ကြိမ်)</li>
             </ul>
@@ -147,6 +162,11 @@
         </div>
       </div>
     </section>
+
+    <div class="flex items-center justify-between flex-wrap gap-3 p-4 rounded-2xl bg-[#052118] border border-[#E5B85B]/25">
+      <p class="text-sm text-[#DCF0E6]">မင်္ဂလာပြန်ကမ်းလက်ဆောင် တွဲမှာယူလိုပါသလား။</p>
+      <a class="text-sm font-bold text-[#F8DFA0] underline underline-offset-4" href="shwe_nae_thit.html">လက်ဆောင် Catalog ကြည့်ရန်</a>
+    </div>
 
     <!-- Step 2 & 3: Order Form + Deposit Transfer -->
     <form id="orderForm" class="space-y-6">
@@ -161,6 +181,12 @@
             <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="phoneInput">ဖုန်းနံပါတ် / Viber</label>
             <input id="phoneInput" type="tel" required placeholder="ဥပမာ — 09-790-000-123" class="field-input" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#DCF0E6] mb-1.5" for="customerEmailInput">အသုံးပြုနေသည့် Email လိပ်စာ *</label>
+          <input id="customerEmailInput" type="email" autocomplete="email" required pattern="[^%&amp;?#,]+@[^%&amp;?#,]+" placeholder="ဥပမာ — yourname@gmail.com" class="field-input" aria-describedby="customerEmailHelp" />
+          <p id="customerEmailHelp" class="mt-1.5 text-xs text-[#DCF0E6]">ဝန်ဆောင်မှုရယူရန် လက်ရှိအသုံးပြုနေသည့် Email အကောင့်တစ်ခု လိုအပ်ပါသည်။ ဖိတ်စာမှ တက်ရောက်မှုအကြောင်းပြန်စာနှင့် ဆုတောင်းစာများကို ဤ Email ဖြင့် လက်ခံရရှိပါမည်။</p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
@@ -395,15 +421,18 @@
       e.preventDefault();
       if (!slipDataUrl) { showToast('စရန်ငွေလွှဲ Slip ပုံ ထည့်ပေးပါ'); return; }
       const p = PACKAGES[selectedPkg];
+      const customerEmail = document.getElementById('customerEmailInput').value.trim();
+      const notes = document.getElementById('notesInput').value.trim();
       const payload = {
         customerName: document.getElementById('customerNameInput').value.trim(),
         phone: document.getElementById('phoneInput').value.trim(),
+        customerEmail,
         packageName: p.name,
         themeLabel: document.getElementById('themeSelect').value,
         eventDate: document.getElementById('eventDateInput').value,
         totalPrice: p.total,
         depositAmount: p.deposit,
-        notes: document.getElementById('notesInput').value.trim(),
+        notes: ['RSVP Email: ' + customerEmail, notes].filter(Boolean).join('\n'),
         slipImage: slipDataUrl
       };
 
@@ -429,7 +458,7 @@
       }
 
       document.getElementById('confirmedOrderId').textContent = orderId;
-      const viberText = `မင်္ဂလာပါ ရွှေနေ့သစ် ✦\nအော်ဒါနံပါတ်: ${orderId}\nအမည်: ${payload.customerName}\nPackage: ${payload.packageName}\nဒီဇိုင်း: ${payload.themeLabel}\nပွဲရက်: ${payload.eventDate}\nစရန်လွှဲပြီး: ${p.depositText}`;
+      const viberText = `မင်္ဂလာပါ ရွှေနေ့သစ် ✦\nအော်ဒါနံပါတ်: ${orderId}\nအမည်: ${payload.customerName}\nRSVP Email: ${customerEmail}\nPackage: ${payload.packageName}\nဒီဇိုင်း: ${payload.themeLabel}\nပွဲရက်: ${payload.eventDate}\nစရန်လွှဲပြီး: ${p.depositText}`;
       document.getElementById('viberConfirmBtn').href = 'viber://forward?text=' + encodeURIComponent(viberText);
 
       document.getElementById('orderForm').classList.add('hidden');

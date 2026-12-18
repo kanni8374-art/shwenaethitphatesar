@@ -569,18 +569,42 @@ a { color: inherit; text-decoration: none; }
   .grid { grid-template-columns: 1fr; }
   .topbar-inner { justify-content: center; text-align: center; }
 }
+
+:root {
+  --bg: #102d25;
+  --surface: #15392f;
+  --surface-2: #23473b;
+  --border: #b9a27155;
+  --border-strong: #b9a271a1;
+  --gold: #dfc28d;
+  --gold-bright: #efdbad;
+  --gold-deep: #bd9a5d;
+  --ivory: #fff9eb;
+  --muted: #d1dfd3;
+}
+body { background: var(--bg); }
+.topbar, .footer { background: #112b24; }
+.btn-gold { background: #e1c58f; color: #19342d; box-shadow: none; }
+.card, .card:hover, .btn-gold:hover { box-shadow: none; }
+.search-input, .qty-input { background: #f7f4ec; color: #19342d; border-color: #b7a888; color-scheme: light; }
+.search-input::placeholder { color: #526357; opacity: 1; }
+:focus-visible { outline: 2px solid #e5cb9c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="https://www.shwenaethit.com/" target="_blank" rel="noopener noreferrer">
+    <a class="brand" href="index.html">
       <span class="brand-en">Shwe Nae Thit Studio</span>
       <span class="brand-mm">ရွှေနေ့သစ် · မင်္ဂလာပြန်ကမ်းလက်ဆောင်များ</span>
     </a>
     <div class="nav-actions">
-      <a class="btn-outline" href="https://www.shwenaethit.com/" target="_blank" rel="noopener noreferrer">ဖိတ်စာစာမျက်နှာသို့</a>
+      <a class="btn-outline" href="index.html">ဖိတ်စာစာမျက်နှာသို့</a>
       <a class="btn-gold" href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener noreferrer">Telegram ဖြင့်မှာယူရန်</a>
     </div>
   </div>
@@ -616,11 +640,12 @@ a { color: inherit; text-decoration: none; }
 <footer class="footer">
   <div class="container">
     <h2>ရွှေနေ့သစ် ဒစ်ဂျစ်တယ်ဖိတ်စာ + ပြန်ကမ်းလက်ဆောင် တွဲဖက်ဝန်ဆောင်မှု</h2>
-    <p>လက်ဆောင်တိုင်းတွင် ရွှေနေ့သစ်၏ Live Photo Wall QR ပါဝင်သော ကျေးဇူးတင်ကတ်ပြား (Thank-You Tag) တွဲဖက်ထည့်သွင်းပေးနိုင်ပါသည်။</p>
+    <p>ပြန်ကမ်းလက်ဆောင်တွင် ကျေးဇူးတင်ကတ်ပြား (Thank-You Tag) တွဲထည့်နိုင်ပါသည်။ Royal Complete နှင့် တွဲမှာယူပါက ဧည့်သည်များ ပုံနှင့်ဆုတောင်းစာတင်ရန် ပွဲသီးသန့် Photo Wall QR ကို ကတ်ပေါ် ထည့်ပေးနိုင်ပါသည်။ ပွဲရှင်တို့က အမည်၊ ပုံနှင့် ဆုတောင်းစာများကို တစ်နှစ်စာ အမှတ်တရ Album Link တွင် ပြန်ကြည့်နိုင်ပါသည်။</p>
+    <p>ဒစ်ဂျစ်တယ်ဖိတ်စာပါ တွဲမှာယူရန် လက်ရှိအသုံးပြုနေသည့် Email အကောင့်တစ်ခု လိုအပ်ပါသည်။</p>
     <div class="footer-contacts">
       <button type="button" class="btn-outline" id="copyPhoneBtn">ဖုန်း / Viber: ၀၉-၂၅၉၉၀၆၉၀၂ (ကူးယူရန်)</button>
       <a class="btn-gold" href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener noreferrer">Telegram: @shwenaethit_bot</a>
-      <a class="btn-outline" href="https://www.shwenaethit.com/" target="_blank" rel="noopener noreferrer">www.shwenaethit.com</a>
+      <a class="btn-outline" href="order.html?pkg=royal">ဖိတ်စာ + Photo Wall မှာယူရန်</a>
     </div>
   </div>
 </footer>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>မင်္ဂလာပွဲ အမှတ်တရ Album · ရွှေနေ့သစ်</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Pyidaungsu", "Myanmar Text", "Noto Sans Myanmar", sans-serif; color: #fff6e5; background: #061c16; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.7; }
+    main { max-width: 1080px; padding: 22px clamp(16px, 4vw, 40px) 60px; margin: 0 auto; }
+    header { padding: clamp(26px, 7vw, 72px) 20px; text-align: center; border: 1px solid #9b793d; border-radius: 24px; background: radial-gradient(ellipse at top, #265b46, #0a2a20 70%); }
+    h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+    h1 { font-family: "Noto Serif Myanmar", "Pyidaungsu", Georgia, serif; font-size: clamp(1.35rem, 4.2vw, 2.7rem); color: #ffe3a3; }
+    #albumLabel { font-size: .9rem; color: #f5d595; margin-bottom: 10px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 15px; }
+    .search { display: grid; gap: 4px; margin: 18px 0 0; font-size: .9rem; }
+    .search input { width: min(100%, 400px); padding: 8px 12px; border: 1px solid #9b793d; border-radius: 9px; color: #fff6e5; background: #0d2d23; font: inherit; }
+    #status { color: #d8e8de; font-size: .9rem; }
+    button { background: #15392b; color: #ffe3a3; font: inherit; border: 1px solid #9b793d; border-radius: 9px; padding: 6px 12px; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    button:focus-visible { outline: 2px solid #ffdd89; outline-offset: 3px; }
+    #gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); }
+    article { min-width: 0; background: #0d2d23; border: 1px solid #66552f; border-radius: 16px; overflow: hidden; }
+    .photo { display: block; width: 100%; border-radius: 0; border: 0; padding: 0; background: #081e17; }
+    .photo img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; }
+    .entry { padding: 15px; }
+    .entry h2 { font-size: 1rem; color: #ffe3a3; margin-bottom: 5px; }
+    .entry p, dialog p { font-size: .92rem; white-space: pre-wrap; color: #e4eee8; }
+    dialog { width: min(780px, calc(100% - 24px)); max-height: 94vh; padding: 16px; border: 1px solid #9b793d; border-radius: 16px; background: #0b291f; color: #fff6e5; }
+    dialog::backdrop { background: rgb(0 0 0 / .8); }
+    dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    dialog img { display: block; width: 100%; max-height: 63vh; object-fit: contain; }
+    dialog h2 { font-size: 1rem; color: #ffe3a3; margin-top: 10px; }
+  
+    :root { color-scheme: light; color: #19342d; background: #f7f4ec; }
+    header { background: #163c31; border-color: #a88c56; }
+    #status { color: #4c5b50; }
+    .search input, button, article, dialog { background: #fffdf7; border-color: #b7a888; color: #19342d; }
+    article { border-color: #d9ceba; }
+    .entry h2, dialog h2 { color: #5d461f; }
+    .entry p, dialog p { color: #4c5b50; }
+    .photo { background: #efe6d4; }
+    button:focus-visible, input:focus-visible { outline-color: #82602d; }
+
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <p id="albumLabel">မင်္ဂလာပွဲ အမှတ်တရ Album</p>
+      <h1 id="couple">ရွှေနေ့သစ်</h1>
+    </header>
+    <label class="search" for="guestSearch">ဧည့်သည်အမည်ဖြင့် ရှာရန်
+      <input id="guestSearch" type="search" autocomplete="off">
+    </label>
+    <div class="bar">
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="refresh" type="button">ပြန်ဖတ်မည်</button>
+    </div>
+    <section id="gallery" aria-label="ဧည့်သည်များ၏ ဓာတ်ပုံနှင့် ဆုတောင်းစာများ"></section>
+  </main>
+  <dialog id="photoDialog" aria-labelledby="photoName">
+    <form method="dialog"><button type="submit">ပိတ်မည်</button></form>
+    <img id="fullPhoto" alt="">
+    <h2 id="photoName"></h2>
+    <p id="photoWish"></p>
+  </dialog>
+  <script>
+    'use strict';
+
+    const photoWallEndpoint = 'https://script.google.com/macros/s/AKfycbyoU6MiPQJlfTYmHl-RT8heumVuvW2cHOkHiVQ6yJWZSenPNen8bfTtNvWifzOQO8MB2A/exec';
+    const params = new URLSearchParams(location.search);
+    const eventCode = params.get('event') || '';
+    const coupleName = (params.get('couple') || '').trim();
+    const validEvent = /^[a-z0-9_-]+$/i.test(eventCode) && !['wedding-event', 'demo-wedding'].includes(eventCode.toLowerCase());
+    const byId = id => document.getElementById(id);
+    const gallery = byId('gallery');
+    const status = byId('status');
+    const refresh = byId('refresh');
+    const guestSearch = byId('guestSearch');
+    let memories = [];
+    const photoDialog = byId('photoDialog');
+
+    function imageSource(value) {
+      if (typeof value !== 'string') return '';
+      if (/^data:image\/(jpeg|png|webp|gif);base64,/i.test(value)) return value;
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' ? url.href : '';
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function renderMemories(records) {
+      const cards = document.createDocumentFragment();
+      const query = guestSearch.value.trim().toLocaleLowerCase();
+      let count = 0;
+      for (const item of records) {
+        if (!item || item.isSample) continue;
+        const name = String(item.name || '').trim() || 'ဧည့်သည်';
+        if (query && !name.toLocaleLowerCase().includes(query)) continue;
+        const wish = String(item.wish || '').trim();
+        const src = imageSource(item.src);
+        if (!wish && !src) continue;
+
+        const card = document.createElement('article');
+        if (src) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'photo';
+          button.setAttribute('aria-label', name + ' ပေးပို့ထားသည့်ပုံ ဖွင့်ရန်');
+          const photo = document.createElement('img');
+          photo.src = src;
+          photo.alt = name + ' ပေးပို့ထားသည့်ပုံ';
+          photo.loading = 'lazy';
+          photo.decoding = 'async';
+          button.appendChild(photo);
+          button.addEventListener('click', () => {
+            const full = byId('fullPhoto');
+            full.src = src;
+            full.alt = photo.alt;
+            byId('photoName').textContent = name;
+            byId('photoWish').textContent = wish;
+            photoDialog.showModal();
+          });
+          card.appendChild(button);
+        }
+        const details = document.createElement('div');
+        details.className = 'entry';
+        const heading = document.createElement('h2');
+        heading.textContent = name;
+        details.appendChild(heading);
+        if (wish) {
+          const message = document.createElement('p');
+          message.textContent = wish;
+          details.appendChild(message);
+        }
+        card.appendChild(details);
+        cards.appendChild(card);
+        count++;
+      }
+      gallery.replaceChildren(cards);
+      status.textContent = count
+        ? 'အမှတ်တရ ' + count.toLocaleString('my-MM') + ' ခု'
+        : (query ? 'ဤအမည်ဖြင့် တင်ထားသည့် အမှတ်တရ မတွေ့ပါ။' : 'ဤပွဲအတွက် ဓာတ်ပုံနှင့် ဆုတောင်းစာ မရှိသေးပါ။');
+    }
+
+    async function loadMemories() {
+      if (!validEvent) {
+        status.textContent = 'ပွဲအတွက် သီးသန့် Album Link ကို အသုံးပြုပါ။';
+        refresh.disabled = true;
+        return;
+      }
+      refresh.disabled = true;
+      status.textContent = 'အမှတ်တရများ ရယူနေပါသည်…';
+      try {
+        const url = new URL(photoWallEndpoint);
+        url.searchParams.set('event', eventCode);
+        const response = await fetch(url, {cache: 'no-store'});
+        const data = await response.json();
+        if (!response.ok || !data?.ok || !Array.isArray(data.photos)) throw new Error('Album response unavailable');
+        memories = data.photos;
+        renderMemories(memories);
+      } catch (err) {
+        status.textContent = 'အမှတ်တရများကို ယခု ဖတ်မရသေးပါ။ အင်တာနက်ချိတ်ဆက်မှု စစ်ပြီး ထပ်စမ်းပါ။';
+      } finally {
+        refresh.disabled = false;
+      }
+    }
+
+    if (coupleName) {
+      byId('couple').textContent = coupleName;
+      document.title = coupleName + ' · မင်္ဂလာပွဲ အမှတ်တရ Album';
+    }
+    refresh.addEventListener('click', loadMemories);
+    guestSearch.addEventListener('input', () => {
+      if (validEvent && !refresh.disabled && memories.length) renderMemories(memories);
+    });
+    loadMemories();
+  </script>
+</body>
+</html>
