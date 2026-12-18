@@ -1,6 +1,6 @@
 {
   "studio": "ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "themes": [
     {
       "key": "w01",
@@ -721,6 +721,9 @@
         "assets/img/gallery/w08_pastel_lavender_gal2.webp"
       ],
       "video": "w18_vvip_sapphire_video.mp4"
-    }
+    },
+    {"key":"w19","bg":"#e9e5dc","card":"#fdfaf3","primary":"#22211e","accent":"#655644","soft":"#b8ad9a","ink":"#2d2924","muted":"#5f584e","particles":"ivory","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w19 — ဆင်စွယ် ခေတ်မီဟန် (Ivory Editorial)","hero":"assets/img/editions/w19.webp","og":"assets/img/editions/w19-og.jpg","gallery":[]},
+    {"key":"w20","bg":"#e8eee1","card":"#f9fbf2","primary":"#28432e","accent":"#465e3c","soft":"#9faf91","ink":"#26332a","muted":"#4f614c","particles":"emerald","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w20 — သစ်ခွစိမ်း ဥယျာဉ် (Tropical Orchid)","hero":"assets/img/editions/w20.webp","og":"assets/img/editions/w20-og.jpg","gallery":[]},
+    {"key":"w21","bg":"#f2e6d9","card":"#fff7e9","primary":"#572333","accent":"#755520","soft":"#b89459","ink":"#39272b","muted":"#694c4f","particles":"royal","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w21 — ချိတ်ပိုး ရွှေမျှင် (Acheik Heritage)","hero":"assets/img/editions/w21.webp","og":"assets/img/editions/w21-og.jpg","gallery":[]}
   ]
 }
