@@ -682,6 +682,7 @@
           </div>
         </div>
 
+        <div class="rounded-2xl border border-white/35 bg-black/25 p-3 space-y-2"><p class="text-center text-xs font-bold text-[#FFE8B3]">📲 Facebook · Viber · Telegram မှာ မျှဝေပါ</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><button id="shareNativeBtn" type="button" class="liquid-pill rounded-xl py-2.5 text-xs font-bold">📤 Share</button><button id="shareFacebookBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#1877F2] text-white">Facebook</button><button id="shareViberBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#7360F2] text-white">Viber</button><button id="shareTelegramBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#229ED9] text-white">Telegram</button></div><p class="text-[10px] text-white/75 text-center">ကိုယ်ပိုင်အမည်နှင့် ဆုတောင်းစာပါသော Link ကို မျှဝေပေးပါမည်။</p></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="saveGiftHtmlBtn" type="button" class="liquid-pill py-2.5 px-3 rounded-xl text-xs font-bold">🎁 Interactive Gift Save</button>
           <button id="copyGiftLinkBtn" type="button" class="liquid-pill py-2.5 px-3 rounded-xl text-xs font-bold">🔗 Gift Link Copy</button>
@@ -1632,6 +1633,17 @@
       }
       if(['neon','candy','glass'].includes(birthdayThemeParam)) setBirthdayTheme(birthdayThemeParam);
       document.querySelectorAll('.birthday-theme-choice').forEach(b=>b.addEventListener('click',()=>{setBirthdayTheme(b.dataset.btheme);showToast('🎨 ဒီဇိုင်းပြောင်းပြီးပါပြီ');}));
+
+function getBirthdaySharePayload(){
+ const base=window.location.origin+window.location.pathname;
+ const qs=new URLSearchParams({m:String(state.month),to:state.name,rel:state.relation,from:state.sender,cake:state.cakeName,cc:state.cakeColor,inst:state.instrument,msg:state.wish});
+ return {url:base+'?'+qs.toString(),text:'🎉 '+state.relation+' '+state.name+' အတွက် မွေးနေ့ဆုတောင်းကတ်လေး ပို့ပေးလိုက်ပါတယ် 🎂',title:'ရွှေနေ့သစ် · မွေးနေ့ဆုတောင်းကတ်'};
+}
+function openShareWindow(url){window.open(url,'_blank','noopener,noreferrer,width=720,height=640');}
+document.getElementById('shareFacebookBtn')?.addEventListener('click',()=>{const p=getBirthdaySharePayload();openShareWindow('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(p.url));});
+document.getElementById('shareTelegramBtn')?.addEventListener('click',()=>{const p=getBirthdaySharePayload();openShareWindow('https://t.me/share/url?url='+encodeURIComponent(p.url)+'&text='+encodeURIComponent(p.text));});
+document.getElementById('shareViberBtn')?.addEventListener('click',()=>{const p=getBirthdaySharePayload();window.location.href='viber://forward?text='+encodeURIComponent(p.text+' '+p.url);setTimeout(()=>{if(document.visibilityState==='visible')showToast('Viber မဖွင့်ပါက Gift Link Copy ကို အသုံးပြုပါ။');},1200);});
+document.getElementById('shareNativeBtn')?.addEventListener('click',async()=>{const p=getBirthdaySharePayload();try{if(navigator.share){await navigator.share({title:p.title,text:p.text,url:p.url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(p.text+' '+p.url);showToast('✓ Share Link Copy ကူးပြီးပါပြီ');}else{showToast('Gift Link Copy ကို အသုံးပြုပါ။');}}catch(e){if(e.name!=='AbortError')showToast('Share မအောင်မြင်ပါ။ Link ကို Copy လုပ်ပါ။');}});
 </script>
 
 </body>
