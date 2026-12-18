@@ -460,7 +460,7 @@
     .design h2{font:600 clamp(24px,2.3vw,32px)/1.1 'Cormorant Garamond',Georgia,serif}
     .design-info p{font-size:14px;color:#68665f;margin:6px 0 18px}
     .design-actions{display:flex;align-items:center;gap:10px;justify-content:space-between}
-    .design-actions button,.return-designs,#previewJump,#shareJump{font:bold 14px/1.7 Padauk,sans-serif;cursor:pointer}
+    .design-actions button,.return-designs,#previewJump,#downloadJump{font:bold 14px/1.7 Padauk,sans-serif;cursor:pointer}
     .choose{border-radius:40px;background:var(--ink);color:white;padding:10px 18px;flex:1;max-width:180px}
     .choose:after{content:'';position:absolute;inset:0}
     .sample{position:relative;z-index:1;padding:10px 6px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#0003}
@@ -491,16 +491,13 @@
     body.bday-candy .portrait-arch-frame{animation-name:bob}
     @keyframes glow{to{box-shadow:0 0 42px #c15bffb3,0 0 20px #4efcffb5}}
     @keyframes bob{to{transform:translateY(-6px) rotate(2deg)}}
-    .return-designs,#previewJump,#shareJump{border-radius:40px;padding:8px 15px;background:#172c38cc;color:#fff;border:1px solid #fff6}
+    .return-designs,#previewJump,#downloadJump{border-radius:40px;padding:8px 15px;background:#172c38cc;color:#fff;border:1px solid #fff6}
     .creatorNav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
     .creatorNav button{font-size:12px!important;padding:7px 11px!important}
     #creatorPanel{background:#213d36eb;scroll-margin:12px}
     body.bday-neon #creatorPanel{background:#1e164aef}
     body.bday-candy #creatorPanel{background:#663055ee}
     #creatorPanel .glass-input{font-size:16px;line-height:1.8;background:white;color:#292037}
-    #shareBlock{scroll-margin:40px}
-    #shareBlock button{color:white;font-size:14px}
-    #shareFacebookBtn{background:#155dc2}#shareTelegramBtn{background:#087ba9}#shareViberBtn{background:#6654ce}
     #toast{z-index:90;max-width:92vw;width:max-content;text-align:center;background:#111d}
     #mainStage .previewColumn>*+*{margin-top:14px}
     .previewColumn{min-width:0}
@@ -539,18 +536,23 @@
     #scene1Relation{line-height:1.8}
     #scene0>div:first-child p+p{line-height:1.9}
     @media(min-width:930px){body.editing .stationery-card{min-height:clamp(577px,70vh,628px)}}
-    #viberDialog{padding:20px;margin:auto;width:min(400px,94vw);max-height:94vh;max-height:94dvh;overscroll-behavior:contain;overflow:auto;border:none;border-radius:23px;background:#fffdfa;color:#28223d;box-shadow:0 16px 72px #10062a55;text-align:center;font:15px/1.8 Padauk,sans-serif}
-    #viberDialog::backdrop{background:#10072db5;backdrop-filter:blur(6px)}
-    .viberHead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}
-    .viberHead h2{font-size:20px;font-weight:bold;color:#462a7b}
-    #closeViber{background:#f1eafa;width:36px;height:36px;border-radius:50%;font:24px/1 sans-serif}
-    #viberSample{margin:0 auto 12px;max-height:30vh;max-width:100%;border-radius:10px;box-shadow:0 4px 12px #21133820}
-    #viberDialog hr{border-top:1px solid #e0dbea;margin:14px 0}
-    #viberDialog a,#sendPicture{cursor:pointer;font-weight:bold;display:block;padding:10px 4px;color:#573d99}
-    #sendPicture,#sendCompact{margin:10px 0 0;width:100%;border-radius:14px;background:#eee8fa}
-    #sendPicture{color:white;background:#6544ac}#sendPicture:disabled{opacity:.5}
-    #urlSample{font:13px/1.6 system-ui;color:#605676;background:#f4f2f8;padding:7px;border-radius:8px;overflow-wrap:anywhere;margin:6px 0;max-height:72px;overflow:auto;user-select:all}
-    #lengthNote{color:#834c21;font-size:14px}
+    #downloads{position:relative;z-index:2;border-top:1px solid #ffffff3b;padding-top:16px;text-align:center;scroll-margin:24px}
+    .downloadRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .downloadRow button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:16px 4px;border:1px solid #ffffff66;border-radius:16px;background:#ffffff1a;color:white;font:600 14px/1.3 system-ui,sans-serif}
+    .downloadRow button:hover{filter:brightness(1.09)}
+    .downloadRow button:active{transform:scale(.98)}
+    .downloadRow button:disabled{opacity:.65;cursor:wait}
+    .downloadRow svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #previewFinal{grid-column:1/-1;flex-direction:row;padding:11px;gap:10px;background:#11182a42}
+    #saveMp4Btn{color:#34210c;background:linear-gradient(125deg,#fff4cf,#eab964)}
+    .downloadRow small{font:normal 12px/1.7 Padauk,sans-serif}
+    #downloads p,#videoProgressLabel{font:normal 14px/1.8 Padauk,sans-serif}
+    #downloads p{margin-top:12px;color:#fffc}
+    #videoProgressWrap{margin-top:12px;text-align:left}
+    #retryDownload{display:block;color:#ffecbf;text-decoration:underline;text-underline-offset:4px;font-weight:bold;margin-top:10px}
+    #videoProgressBar{background:linear-gradient(90deg,#ffe8b3,#e6ba5e)}
+    #videoProgressWrap[hidden],#retryDownload[hidden]{display:none}
+    @media(max-width:360px){.downloadRow button{font-size:12px}.downloadRow{gap:7px}}
   </style>
 </head>
 <body class="choosing">
@@ -768,7 +770,7 @@
       <div class="relative z-10 text-center space-y-1 glass-text-shadow">
         <h3 class="font-mm-serif text-[17px] font-bold text-white"><span data-theme-name></span> · ကတ်ပြင်ရန်</h3>
       </div>
-      <div class="creatorNav"><button type="button" class="return-designs">← ဒီဇိုင်းရွေးရန်</button><button id="previewJump" type="button">▷ နမူနာကြည့်ရန်</button><button id="shareJump" type="button">မျှဝေရန် ↗</button></div>
+      <div class="creatorNav"><button type="button" class="return-designs">← ဒီဇိုင်းရွေးရန်</button><button id="previewJump" type="button">▷ နမူနာကြည့်ရန်</button><button id="downloadJump" type="button">Download ↓</button></div>
       
       <!-- 1. 12-Month Real Flower Selector -->
       <div class="relative z-10 space-y-1.5">
@@ -806,7 +808,7 @@
             <input id="inpName" type="text" value="မေသူဇာ" class="glass-input w-full px-3.5 py-2 rounded-xl text-xs" />
           </div>
           <div class="space-y-1">
-            <label class="block text-xs font-bold text-[#FFE8B3]">၄။ မွေးနေ့ရှင် ဓာတ်ပုံ (HD)</label>
+            <label class="block text-xs font-bold text-[#FFE8B3]">၄။ ဓာတ်ပုံ (မရွေးရင် မွေးလပန်း ထည့်ပေးမယ်)</label>
             <label class="flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl text-xs font-bold bg-white/20 border border-dashed border-white/70 text-white cursor-pointer hover:bg-white/30">
               <span>📷 ဓာတ်ပုံ ရွေးမယ်</span>
               <input id="inpPhoto" type="file" accept="image/*" class="hidden" />
@@ -847,28 +849,31 @@
         <input id="inpSender" type="text" value="မေသဉ္ဇာ နှင့် သူငယ်ချင်းများ" class="glass-input w-full px-3.5 py-2 rounded-xl text-xs" />
       </div>
 
-      <!-- EXPORT HD MP4 VIDEO + GIFT LINK -->
-      <div class="relative z-10 pt-2 border-t border-white/25 space-y-2.5">
-        <button id="saveMp4Btn" type="button"
-                class="w-full py-3 px-4 rounded-xl text-xs font-bold shadow-xl flex items-center justify-center gap-2 border border-white/75 text-[#1F1507] transition-transform active:scale-95"
-                style="background: linear-gradient(135deg, #FFF1C6 0%, #E6BA5E 100%);">
-          🎬 အသံပါ HD ဗီဒီယို (MP4) အဖြစ် Save မယ်
-        </button>
-
-        <div id="videoProgressWrap" class="hidden space-y-1.5 rounded-xl p-3 bg-black/45 border border-white/35">
-          <div class="flex items-center justify-between text-[11px] font-bold text-white">
-            <span id="videoProgressLabel">🎬 HD ဗီဒီယို + တေးဂီတ ဖန်တီးနေပါတယ်...</span>
-            <span id="videoProgressPct">0%</span>
+      <div id="downloads">
+        <div class="downloadRow">
+          <button type="button" id="previewFinal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4Z"/></svg>
+            Preview <small>နမူနာကြည့်ရန်</small>
+          </button>
+          <button type="button" id="saveMp4Btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>
+            Download Video <small>သီချင်းနဲ့ ဗီဒီယို</small>
+          </button>
+          <button type="button" id="savePhotoBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 18l5-5 3 3 4-5 5 6"/></svg>
+            Download Photo <small>ကတ်ပုံ (JPG)</small>
+          </button>
+        </div>
+        <p>ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပြီး ပို့ချင်တဲ့ အက်ပ်ထဲမှာ ပုံ သို့မဟုတ် ဗီဒီယိုအဖြစ် ရွေးပို့ပါ။</p>
+        <div id="videoProgressWrap" hidden class="rounded-xl p-3 bg-black/45 border border-white/35">
+          <div class="flex items-center justify-between gap-2">
+            <span role="status" id="videoProgressLabel"></span>
+            <span id="videoProgressPct"></span>
           </div>
           <div class="w-full h-2 rounded-full overflow-hidden bg-white/20">
-            <div id="videoProgressBar" class="h-full rounded-full transition-all duration-150" style="width: 0%; background: linear-gradient(90deg, #FFE8B3, #E6BA5E);"></div>
+            <div id="videoProgressBar" class="h-full rounded-full"></div>
           </div>
-        </div>
-
-        <div id="shareBlock" class="rounded-2xl border border-white/35 bg-black/25 p-3 space-y-2"><p class="text-center text-xs font-bold text-[#FFE8B3]">📲 Facebook · Viber · Telegram မှာ မျှဝေပါ</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><button id="shareNativeBtn" type="button" class="liquid-pill rounded-xl py-2.5 text-xs font-bold">📤 Share</button><button id="shareFacebookBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#1877F2] text-white">Facebook</button><button id="shareViberBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#7360F2] text-white">Viber</button><button id="shareTelegramBtn" type="button" class="rounded-xl py-2.5 text-xs font-bold bg-[#229ED9] text-white">Telegram</button></div><p class="text-white/90 text-center" style="font-size:13px">လင့်ခ်မှာ အမည်နဲ့ ဆုတောင်းစာ ပါမယ်။ ကိုယ်ပိုင်ပုံပါ ပို့ချင်ရင် ဗီဒီယို သို့မဟုတ် Interactive Gift ဖိုင်ကို ပို့ပါ။</p></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button id="saveGiftHtmlBtn" type="button" class="liquid-pill py-2.5 px-3 rounded-xl text-xs font-bold">🎁 Interactive Gift Save</button>
-          <button id="copyGiftLinkBtn" type="button" class="liquid-pill py-2.5 px-3 rounded-xl text-xs font-bold">🔗 Gift Link Copy</button>
+          <a id="retryDownload" hidden download>ဖိုင်မကျလာရင် ဒီမှာနှိပ်ပြီး သိမ်းပါ</a>
         </div>
       </div>
     </section>
@@ -894,19 +899,6 @@
 
   </main>
 
-  <dialog id="viberDialog" aria-labelledby="viberTitle">
-    <div class="viberHead"><h2 id="viberTitle">Viber မှာ ပို့မယ်</h2>
-      <button type="button" id="closeViber" aria-label="ပိတ်ရန်">×</button></div>
-    <img id="viberSample" alt="ပို့မယ့် မွေးနေ့ကတ်ပုံ" hidden>
-    <p role="status" id="viberStatus"></p>
-    <button id="sendPicture" type="button" class="vPrimary" disabled>ကတ်ပုံပို့ရန်</button>
-    <a id="savePicture" download="Happy-Birthday.jpg" hidden>ကတ်ပုံ သိမ်းရန်</a>
-    <hr>
-    <p>သီချင်းနဲ့ စာအိတ်ဖွင့်တဲ့ပုံပါ ကြည့်ချင်ရင် လင့်ခ်ပို့ပါ။ ကိုယ်ပိုင်ဓာတ်ပုံ မပါပါ။</p>
-    <div id="urlSample" dir="ltr"></div>
-    <p id="lengthNote"></p>
-    <a id="sendCompact" class="vSecondary">လင့်ခ်ပို့ရန်</a>
-  </dialog>
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-5 py-2.5 rounded-full text-xs font-bold shadow-xl bg-black/75 backdrop-blur-md border border-white/40 text-white"></div>
 
   <script>
@@ -963,27 +955,6 @@
       function linkCheck(bytes) {
         return bytes.reduce((v,b)=>((v*31)^b)&255,91);
       }
-      function giftLink() {
-        const rel=giftRelations.indexOf(state.relation);
-        const bytes=[(state.month-1)|(giftThemes.indexOf(state.theme)<<4),
-          giftColors.indexOf(state.cakeColor)|(giftSounds.indexOf(state.instrument)<<3),Math.max(0,rel)];
-        const values=[state.name,state.sender,state.cakeName,state.wish,state.relation];
-        values.forEach((s,i)=>{
-          if (i===4 ? rel>=0 : s===giftDefaults[i]) return;
-          bytes[2]|=1<<(i+3);
-          // One byte per common Myanmar or ASCII character, escape other Unicode.
-          for (const c of s) {
-            const n=c.codePointAt(0);
-            if(n>1 && n<128) bytes.push(n);
-            else if(n>=4096 && n<4224) bytes.push(n-4096+128);
-            else bytes.push(1,n>>>16,(n>>>8)&255,n&255);
-          }
-          bytes.push(0);
-        });
-        bytes.push(linkCheck(bytes));
-        const code=btoa(bytes.map(b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-        return 'https://www.shwenaethit.com/b#A'+code;
-      }
       function readShortGift(code) {
         const bytes=Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
         const fail=()=>{throw Error('Incomplete card')};
@@ -1027,7 +998,7 @@
           }
         } catch { showToast('လင့်ခ်မပြည့်စုံပါ။ လင့်ခ်အပြည့်အစုံ ပြန်ကူးပါ။'); }
       }
-      const hasGift = !!window.__SAVED_GIFT__ || ['to','msg','cake','from','rel','cc','m','inst'].some(key=>params.has(key));
+      const hasGift = ['to','msg','cake','from','rel','cc','m','inst'].some(key=>params.has(key));
       const initialTheme = Object.keys(themes).includes(params.get('theme')) ? params.get('theme') : 'glass';
       const state = {
         theme: initialTheme,
@@ -1077,6 +1048,7 @@
       }
 
       function applyStateToUI() {
+        if(fileURL){releaseFile();pWrap.hidden=true}
         const theme=state.theme;
         document.body.classList.toggle('bday-neon',theme==='neon');
         document.body.classList.toggle('bday-candy',theme==='candy');
@@ -1116,6 +1088,7 @@
         document.getElementById('scene1Relation').textContent = state.relation;
         document.getElementById('scene1Name').textContent = state.name;
 
+        if((!hasGift || document.body.classList.contains("editing")) && !state.photoSrc.startsWith('data:image/'))state.photoSrc=new URL(t.img,document.baseURI).href;
         const pImg = document.getElementById('cardPortraitImg');
         if (pImg.src !== state.photoSrc) pImg.src = state.photoSrc;
         pImg.style.objectPosition = `50% ${state.photoY}%`;
@@ -1396,7 +1369,7 @@
       }
       function editCard(){
         clearTimeout(previewTimer); clearTimeout(openingTimer);clearTimeout(burstTimer);
-        setView('edit');
+        setView('edit');applyStateToUI();
         isOpened=true;
         envStage.classList.add('stage-done');
         envStage.inert=true;mainStage.inert=false;
@@ -1426,7 +1399,6 @@
         showToast('✓ '+themes[state.theme]);
       }));
       document.getElementById('previewJump').addEventListener('click',()=>enter(state.theme,'preview'));
-      document.getElementById('shareJump').addEventListener('click',()=>document.getElementById('shareBlock').scrollIntoView({block:'center'}));
       envScene.addEventListener('keydown',e=>{
         if(e.target===envScene&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPaperlessEnvelope(false);}
       });
@@ -1493,10 +1465,15 @@
       document.getElementById('inpPhoto').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        photoLoading=true;
+        const failed=()=>{photoLoading=false;showToast('ဓာတ်ပုံ ဖွင့်မရပါ။ တခြားပုံ ပြန်ရွေးပါ။')};
         const reader = new FileReader();
+        reader.onerror=failed;reader.onabort=failed;
         reader.onload = ev => {
           const img = new Image();
+          img.onerror=failed;
           img.onload = () => {
+            photoLoading=false;
             const maxDim = 1080;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -1536,15 +1513,22 @@
         ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
       }
 
-      function wrapLines(ctx, text, maxW) {
-        const words = text.split(/\s+/), lines = [];
-        let cur = '';
-        words.forEach(w => {
-          const test = cur ? cur + ' ' + w : w;
-          if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
-          else cur = test;
-        });
-        if (cur) lines.push(cur);
+      function wrapLines(ctx,text,width){
+        const lines=[];
+        const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('my',{granularity:'grapheme'}):null;
+        for(const part of text.split(/\r?\n/)){
+          let current='';
+          for(const token of (seg?seg.segment(part):part)){
+            const ch=seg?token.segment:token;
+            if(current && ctx.measureText(current+ch).width>width){
+              const pos=current.lastIndexOf(' ');
+              if(pos>current.length*.58){lines.push(current.slice(0,pos));current=current.slice(pos+1)}
+              else{lines.push(current);current=''}
+            }
+            current+=ch;
+          }
+          lines.push(current);
+        }
         return lines;
       }
 
@@ -1557,37 +1541,97 @@
         ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
       }
 
-      document.getElementById('saveMp4Btn').addEventListener('click', async () => {
-        if (typeof MediaRecorder === 'undefined') {
-          showToast('⚠️ ဤ Browser သည် ဗီဒီယို Record မပံ့ပိုးပါ — Interactive Gift Save ကို သုံးပါ');
-          return;
+      const dlPanel=document.getElementById('downloads');
+      const pWrap=document.getElementById('videoProgressWrap');
+      const pBar=document.getElementById('videoProgressBar');
+      const pPct=document.getElementById('videoProgressPct');
+      const pLbl=document.getElementById('videoProgressLabel');
+      const retry=document.getElementById('retryDownload');
+      let fileURL='', photoLoading=false;
+      function releaseFile(){
+        if(fileURL) URL.revokeObjectURL(fileURL);
+        fileURL='';retry.hidden=true;retry.removeAttribute('href');
+      }
+      function markBusy(busy){
+        dlPanel.querySelectorAll('button').forEach(b=>b.disabled=busy);
+        document.getElementById('inpPhoto').disabled=busy;
+        document.getElementById('creatorPanel').setAttribute('aria-busy',String(busy));
+      }
+      function startFile(message){
+        if(photoLoading){showToast('ဓာတ်ပုံ ထည့်နေပါတယ်။ ခဏစောင့်ပါ။');return false}
+        releaseFile();markBusy(true);stopMusic();
+        pWrap.hidden=false;pBar.style.width='0%';pPct.textContent='';pLbl.textContent=message;
+        dlPanel.scrollIntoView({block:'nearest'});
+        return true;
+      }
+      function saveFile(blob,ext,card){
+        if(!blob?.size) throw Error('Empty media');
+        if(Object.keys(card).some(key=>card[key]!==state[key])){
+          pLbl.textContent='ကတ်ကို ပြင်ထားလို့ ဒေါင်းလုဒ် ထပ်နှိပ်ပေးပါ။';return;
         }
-        const btn = document.getElementById('saveMp4Btn');
-        const pWrap = document.getElementById('videoProgressWrap');
-        const pBar = document.getElementById('videoProgressBar');
-        const pPct = document.getElementById('videoProgressPct');
-        const pLbl = document.getElementById('videoProgressLabel');
+        fileURL=URL.createObjectURL(blob);
+        retry.href=fileURL;
+        const name=card.name.replace(/[^\w\u1000-\u109F]+/g,'_').slice(0,48);
+        retry.download='HappyBirthday_'+name+'_'+card.theme+'.'+ext;
+        retry.hidden=false;
+        pPct.textContent='100%';pBar.style.width='100%';
+        pLbl.textContent='✓ '+ext.toUpperCase()+' ဖိုင် အသင့်ဖြစ်ပါပြီ။';
+        retry.click();
+      }
+      function fileError(err){
+        pPct.textContent='';pBar.style.width='0%';
+        pLbl.textContent=err.message==='length'?'ဆုတောင်းစာ ရှည်လွန်းလို့ အနည်းငယ် ချုံ့ပြီး ထပ်စမ်းပါ။':
+          err.message==='photo'?'ပုံမပေါ်သေးပါ။ ပုံပြန်ရွေးပြီး ထပ်စမ်းပါ။':
+          err.message==='hidden'?'ဗီဒီယိုထုတ်နေစဉ် ဒီစာမျက်နှာကို ဖွင့်ထားပေးပါ။ ထပ်စမ်းနိုင်ပါတယ်။':
+          err.message==='jpg'?'ကတ်ပုံထုတ်မရသေးပါ။ ဓာတ်ပုံပြန်ရွေးပြီး ထပ်စမ်းပါ။':
+          'ဒီဘရောက်ဇာမှာ ဗီဒီယိုမထုတ်နိုင်ပါ။ Chrome သို့မဟုတ် Edge မှာ ထပ်စမ်းပါ။ ကတ်ပုံလည်း သိမ်းနိုင်ပါတယ်။';
+      }
+      document.getElementById('savePhotoBtn').addEventListener('click',async()=>{
+        if(!startFile('ကတ်ပုံ ပြင်ဆင်နေပါတယ်…'))return;
+        const card={...state};
+        try{saveFile(await birthdayPicture(card),'jpg',card)}
+        catch(e){fileError(['length','photo'].includes(e.message)?e:Error('jpg'))}
+        finally{markBusy(false)}
+      });
+      document.getElementById('previewFinal').addEventListener('click',()=>enter(state.theme,'preview'));
+      document.getElementById('downloadJump').addEventListener('click',()=>dlPanel.scrollIntoView({block:'center',behavior:'smooth'}));
 
-        btn.disabled = true;
-        pWrap.classList.remove('hidden');
-        pBar.style.width = '2%'; pPct.textContent = '2%';
-        pLbl.textContent = `🎬 HD ${themes[state.theme]} ဗီဒီယို + ${INSTRUMENTS[state.instrument].label} ဖန်တီးနေပါတယ်...`;
-        stopMusic();
-
+      document.getElementById('saveMp4Btn').addEventListener('click',async()=>{
+        if(!startFile('ဗီဒီယို ဖန်တီးနေပါတယ်။ ဒီစာမျက်နှာကို ဖွင့်ထားပေးပါ။'))return;
+        const card={...state};
+        let recAudioCtx,combined,recorder,frame,watchdog,interrupt;
         try {
+          if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)throw Error('unsupported');
+          recAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+          await recAudioCtx.resume();
+          if(document.hidden)throw Error('hidden');
+          const INTRO=2.85;
           const W = 720, H = 960;
           const canvas = document.createElement('canvas');
           canvas.width = W; canvas.height = H;
           const ctx = canvas.getContext('2d');
-          const t = MONTHS[state.month] || MONTHS[12];
-          const cp = CAKE_PALETTES[state.cakeColor] || CAKE_PALETTES.pink;
+          const t = MONTHS[card.month] || MONTHS[12];
+          const cp = CAKE_PALETTES[card.cakeColor] || CAKE_PALETTES.pink;
 
           const loadImg = (src) => new Promise(res => {
             const im = new Image(); im.crossOrigin = 'anonymous';
-            im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+            const timeout=setTimeout(()=>res(null),12000);
+            im.onload = () => {clearTimeout(timeout);res(im)}; im.onerror = () => {clearTimeout(timeout);res(null)}; im.src = src;
           });
-          const [portrait, flowerImg] = await Promise.all([loadImg(state.photoSrc), loadImg(t.img)]);
+          const [portrait, flowerImg] = await Promise.all([loadImg(card.photoSrc), loadImg(t.img)]);
 
+          if(!portrait || !flowerImg)throw Error('photo');
+          await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]);
+          let wishSize=25, wishLines;
+          do {
+            ctx.font=wishSize+'px Padauk,sans-serif';
+            wishLines=wrapLines(ctx,card.wish,488);
+            if(wishLines.length*wishSize*1.8<=313)break;
+            wishSize--;
+          }while(wishSize>=17);
+          if(wishSize<17)throw Error('length');
+          ctx.font='24px Padauk,sans-serif';
+          const flowerLines=wrapLines(ctx,t.meaning,W-180);
           // Pre-render blurred real flower layer once for ultra-fast 30fps Liquid Glass refraction!
           const blurCanvas = document.createElement('canvas');
           blurCanvas.width = W; blurCanvas.height = H;
@@ -1598,37 +1642,22 @@
             bCtx.filter = 'none';
           }
 
-          if(state.theme!=='glass'){
+          if(card.theme!=='glass'){
             const g=bCtx.createLinearGradient(0,0,W,H);
-            const colors=state.theme==='neon'?['#171237','#572292','#004b78']:['#e287a7','#b77099','#866abb'];
+            const colors=card.theme==='neon'?['#171237','#572292','#004b78']:['#e287a7','#b77099','#866abb'];
             colors.forEach((v,i)=>g.addColorStop(i/2,v));
             bCtx.fillStyle=g;bCtx.fillRect(0,0,W,H);
           }
-          const recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const audioDest = recAudioCtx.createMediaStreamDestination();
-          const startAudioAt = recAudioCtx.currentTime + 0.15;
-          let cursor = startAudioAt;
-          for (let pass = 0; pass < 2; pass++) {
-            HAPPY_BDAY_MELODY.forEach(([freq, dur]) => {
-              if (cursor - startAudioAt < 12.6) {
-                playInstrumentNote(recAudioCtx, audioDest, freq, cursor, dur * 1.1, 0.22, state.instrument);
-              }
-              cursor += dur * 0.92;
-            });
-          }
-
-          const combined = new MediaStream([
-            ...canvas.captureStream(30).getVideoTracks(),
-            ...audioDest.stream.getAudioTracks()
-          ]);
+          const audioDest=recAudioCtx.createMediaStreamDestination();
+          combined=new MediaStream([...canvas.captureStream(30).getVideoTracks(),...audioDest.stream.getAudioTracks()]);
           const mimeCandidates = [
             'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=h264,aac', 'video/mp4',
             'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'
           ];
-          const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
-          const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+          const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+
           const chunks = [];
-          const recorder = new MediaRecorder(combined, {
+          recorder = new MediaRecorder(combined, {
             ...(chosenMime ? { mimeType: chosenMime } : {}),
             videoBitsPerSecond: 4400000, audioBitsPerSecond: 128000
           });
@@ -1677,16 +1706,84 @@
             ctx.restore();
           }
 
-          const TOTAL_SEC = 12.6;
-          let startTime = performance.now();
-          const finishedPromise = new Promise(resolve => { recorder.onstop = () => resolve(); });
-
+          const TOTAL_SEC = INTRO + 12.6;
+          const smooth=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
+          const [paper,side,shade,ink,seal,foil]={
+            glass:['#fff6de','#f5dfb4','#c9a774','#724617','#ac731d','#ffefc3'],
+            neon:['#642ba9','#513cd4','#272074','#ffffff','#8935ff','#7ffbff'],
+            candy:['#fff0f4','#ffb8cb','#ee799d','#812448','#e64079','#ffefec']
+          }[card.theme];
+          function opening(time){
+            const fold=smooth((time-.58)/.91),rise=smooth((time-1.25)/.94),fade=smooth((time-2.22)/.40);
+            ctx.save();
+            ctx.globalAlpha=1-fade;
+            ctx.fillStyle='rgba(16,10,30,.32)';ctx.fillRect(0,0,W,H);
+            ctx.textAlign='center';
+            ctx.save();
+            ctx.globalAlpha*=1-smooth((time-.76)/.39);
+            ctx.shadowColor='#190c2977';ctx.shadowBlur=6;
+            ctx.fillStyle='#fff';ctx.font='600 19px Georgia,serif';
+            ctx.fillText('S H W E   N A E   T H I T',360,136);
+            ctx.font='italic 600 64px "Cormorant Garamond",Georgia,serif';
+            ctx.fillText('Happy Birthday',360,224);ctx.restore();
+            ctx.shadowBlur=0;
+            ctx.translate(360,356+rise*53+Math.sin(time*3)*4);
+            const scale=.965+.035*smooth(time/.65)+fade*.18;
+            ctx.scale(scale,scale);
+            const tri=(x,y,u,v,a,b,c1,c2)=>{
+              const fill=ctx.createLinearGradient(x,y,a,b);fill.addColorStop(0,c1);fill.addColorStop(1,c2);
+              ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineTo(a,b);ctx.closePath();
+              ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=foil;ctx.stroke();
+            };
+            ctx.save();ctx.shadowBlur=35;ctx.shadowOffsetY=20;ctx.shadowColor='#1e0c275e';
+            roundRectPath(ctx,-264,0,528,352,16);ctx.fillStyle=shade;ctx.fill();ctx.restore();
+            const angle=fold*Math.PI;
+            const tip=208*Math.cos(angle)/(1-.19*Math.sin(angle));
+            if(tip<0)tri(-264,0,264,0,0,tip,shade,side);
+            ctx.save();roundRectPath(ctx,-264,0,528,352,16);ctx.clip();
+            ctx.fillStyle=shade;ctx.fillRect(-264,0,528,352);ctx.restore();
+            if(fold>.48){
+              ctx.save();ctx.translate(0,17-169*rise);
+              ctx.shadowColor='#0004';ctx.shadowBlur=18;
+              roundRectPath(ctx,-232,0,464,315,14);ctx.fillStyle=paper;ctx.fill();ctx.shadowBlur=0;
+              roundRectPath(ctx,-218,13,436,289,10);ctx.strokeStyle=foil;ctx.lineWidth=3;ctx.stroke();
+              ctx.fillStyle=ink;ctx.font='italic 600 45px "Cormorant Garamond",Georgia,serif';
+              ctx.fillText('Happy Birthday',0,82);
+              ctx.font='bold 31px "Noto Serif Myanmar",serif';ctx.fillText(card.name,0,146,395);
+              ctx.restore();
+            }
+            ctx.save();roundRectPath(ctx,-264,0,528,352,16);ctx.clip();
+            tri(-264,0,-264,352,28,207,side,shade);
+            tri(264,0,264,352,-28,207,side,shade);
+            tri(-284,366,284,366,0,148,side,paper);
+            if(tip>=0)tri(-264,0,264,0,0,tip,paper,side);
+            ctx.fillStyle=ink;ctx.font='bold 23px Padauk,sans-serif';ctx.fillText(card.relation,0,265,310);
+            ctx.font='bold 32px "Noto Serif Myanmar",serif';ctx.fillText(card.name,0,315,400);
+            ctx.restore();
+            roundRectPath(ctx,-264,0,528,352,16);ctx.strokeStyle=foil;ctx.lineWidth=2;ctx.stroke();
+            if(fold<.32){
+              ctx.save();ctx.translate(0,188);const k=(1-smooth(fold/.32))*(1+.05*Math.sin(time*9));ctx.scale(k,k);
+              const wax=ctx.createRadialGradient(-14,-16,1,0,0,47);
+              wax.addColorStop(0,foil);wax.addColorStop(.7,seal);wax.addColorStop(1,shade);
+              ctx.shadowBlur=18;ctx.shadowColor=seal;ctx.beginPath();ctx.arc(0,0,46,0,2*Math.PI);ctx.fillStyle=wax;ctx.fill();ctx.stroke();
+              ctx.fillStyle='#fff';ctx.font='42px Georgia,serif';ctx.fillText('♥',0,15);ctx.restore();
+            }
+            for(let i=0;i<16;i++){
+              const q=(time-1.12-i%5*.105)/1.23;
+              if(q<=0||q>=1)continue;
+              ctx.save();ctx.globalAlpha*=(1-smooth((q-.63)/.37))*smooth(q*9);
+              ctx.translate((i%2?1:-1)*(88+q*(150+i%6*21)+16*Math.sin(i+q*6)),36-q*(165+i%4*60));
+              ctx.rotate(Math.sin(q*6+i)*.5);ctx.fillStyle=['#ff719f',foil,'#fff'][i%3];
+              ctx.font=(19+i%5*6)+'px Georgia,serif';ctx.fillText('♥',0,0);ctx.restore();
+            }
+            ctx.restore();
+          }
           function renderFrameAt(sec) {
             const pct = Math.min(100, Math.round((sec / TOTAL_SEC) * 100));
             pBar.style.width = pct + '%'; pPct.textContent = pct + '%';
 
             // 1. Sharp Full-Bleed Real Flower Photograph Backdrop
-            if (state.theme!=='glass') ctx.drawImage(blurCanvas,0,0);
+            if (card.theme!=='glass') ctx.drawImage(blurCanvas,0,0);
             else if (flowerImg) drawCoverImage(ctx, flowerImg, 0, 0, W, H, 50, 102);
             else { ctx.fillStyle = '#182234'; ctx.fillRect(0, 0, W, H); }
 
@@ -1707,6 +1804,11 @@
             roundRectPath(ctx, 42, 42, W - 84, H - 84, 42);
             ctx.strokeStyle = 'rgba(255,255,255,0.68)'; ctx.lineWidth = 3; ctx.stroke();
 
+            const elapsed=sec;
+            if(elapsed<INTRO){opening(elapsed);if(elapsed<INTRO-.61)return}
+            sec=Math.max(0,elapsed-INTRO);
+            ctx.save();
+            ctx.globalAlpha=smooth((elapsed-INTRO+.35)/.35);
             // 3. Floating Balloons
             bColors.forEach(([c1, c2, bx], i) => {
               const by = H + 70 - (((sec * 92 + i * 175) % (H + 220)));
@@ -1723,7 +1825,7 @@
 
             if (sec < 4.4) {
               const enter = 1, exit = sec > 3.85 ? Math.max(0, 1 - (sec - 3.85) / 0.55) : 1;
-              ctx.save(); ctx.globalAlpha = enter * exit; ctx.translate(0, -(1 - exit) * 45);
+              ctx.save(); ctx.globalAlpha *= enter * exit; ctx.translate(0, -(1 - exit) * 45);
               ctx.fillStyle = '#FFFFFF'; ctx.font = 'italic 700 62px "Cormorant Garamond", Georgia, serif';
               ctx.fillText('Happy Birthday', W / 2, 134);
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'bold 24px "Noto Serif Myanmar", Padauk, serif';
@@ -1736,22 +1838,22 @@
               ctx.quadraticCurveTo(px + pw, py + ph, px + pw - 28, py + ph); ctx.lineTo(px + 28, py + ph);
               ctx.quadraticCurveTo(px, py + ph, px, py + ph - 28); ctx.closePath();
               ctx.save(); ctx.clip();
-              if (portrait) drawCoverImage(ctx, portrait, px, py, pw, ph, state.photoY, state.photoZoom);
+              if (portrait) drawCoverImage(ctx, portrait, px, py, pw, ph, card.photoY, card.photoZoom);
               ctx.restore();
               ctx.strokeStyle = 'rgba(255,255,255,0.88)'; ctx.lineWidth = 6; ctx.stroke();
               ctx.restore();
 
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'bold 22px Padauk, sans-serif';
-              ctx.fillText(state.relation, W / 2, 608);
+              ctx.fillText(card.relation, W / 2, 608, 548);
               ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 40px "Noto Serif Myanmar", Padauk, serif';
-              ctx.fillText(state.name, W / 2, 660);
+              ctx.fillText(card.name, W / 2, 660, 548);
 
               ctx.save(); ctx.shadowBlur = 0;
               ctx.fillStyle = cp.t1; ctx.fillRect(W / 2 - 96, 766, 192, 62);
               ctx.fillStyle = cp.icing; ctx.fillRect(W / 2 - 96, 766, 192, 12);
               ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(W / 2 - 78, 786, 156, 30);
               ctx.fillStyle = cp.text; ctx.font = 'italic 600 22px "Great Vibes", Georgia, cursive';
-              ctx.fillText(state.cakeName || 'Happy Birthday', W / 2, 808);
+              ctx.fillText(card.cakeName || 'Happy Birthday', W / 2, 808, 148);
               ctx.fillStyle = cp.t2; ctx.fillRect(W / 2 - 62, 728, 124, 38);
               ctx.fillStyle = '#E5C068'; ctx.fillRect(W / 2 - 110, 828, 220, 10);
               [-32, 0, 32].forEach((dx, idx) => {
@@ -1763,7 +1865,7 @@
               ctx.restore(); ctx.restore();
             } else if (sec < 8.4) {
               const lt = sec - 4.4, enter = Math.min(1, lt / 0.75), exit = lt > 3.45 ? Math.max(0, 1 - (lt - 3.45) / 0.55) : 1;
-              ctx.save(); ctx.globalAlpha = enter * exit; ctx.translate(0, (1 - enter) * 55 - (1 - exit) * 55);
+              ctx.save(); ctx.globalAlpha *= enter * exit; ctx.translate(0, (1 - enter) * 55 - (1 - exit) * 55);
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
               ctx.fillText('BIRTH MONTH FLOWER', W / 2, 170);
               ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 30px "Noto Serif Myanmar", Padauk, serif';
@@ -1781,7 +1883,7 @@
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'bold 32px "Noto Serif Myanmar", Padauk, serif';
               ctx.fillText(t.flower, W / 2, 620);
               ctx.fillStyle = '#FFFFFF'; ctx.font = '24px Padauk, sans-serif';
-              wrapLines(ctx, t.meaning, W - 180).forEach((ln, idx) => ctx.fillText(ln, W / 2, 682 + idx * 42));
+              flowerLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, 682 + idx * 42));
               ctx.restore();
             } else {
               const lt = sec - 8.4, enter = Math.min(1, lt / 0.75);
@@ -1789,7 +1891,7 @@
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
               ctx.fillText('HEARTFELT BIRTHDAY WISH', W / 2, 185);
               ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px "Noto Serif Myanmar", Padauk, serif';
-              ctx.fillText(`${state.relation} ${state.name} ရေ —`, W / 2, 255);
+              ctx.fillText(`${card.relation} ${card.name} ရေ —`, W / 2, 255, 548);
 
               ctx.save(); ctx.shadowBlur = 0;
               roundRectPath(ctx, 88, 300, W - 176, 336, 26);
@@ -1797,13 +1899,13 @@
               ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2; ctx.stroke();
               ctx.restore();
 
-              ctx.fillStyle = '#FFFFFF'; ctx.font = '25px Padauk, sans-serif';
-              wrapLines(ctx, state.wish, W - 230).slice(0, 7).forEach((ln, idx) => ctx.fillText(ln, W / 2, 366 + idx * 44));
+              ctx.fillStyle='#FFFFFF'; ctx.font=wishSize+'px Padauk,sans-serif';
+              wishLines.forEach((ln,idx)=>ctx.fillText(ln,360,474+(idx-(wishLines.length-1)/2)*wishSize*1.8,494));
 
               ctx.fillStyle = '#FFE8B3'; ctx.font = 'italic 24px Padauk, sans-serif';
               ctx.fillText('ချစ်ခင်စွာဖြင့် ပေးပို့သူ', W / 2, 725);
               ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px "Noto Serif Myanmar", Padauk, serif';
-              ctx.fillText(state.sender, W / 2, 778);
+              ctx.fillText(card.sender, W / 2, 778, 548);
               ctx.restore();
             }
 
@@ -1811,96 +1913,58 @@
             drawBurst(burst1, sec - 0.15);
             drawBurst(burst2, sec - 4.45);
             ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '18px Padauk, sans-serif';
-            ctx.fillText('✦ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို ✦', W / 2, H - 64);
+            ctx.fillText('✦ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို ✦', W / 2, H - 81);
+            ctx.restore();
 
           }
 
-          // Paint crisp Frame 0 ("Happy Birthday" + portrait + name + cake) BEFORE starting recorder so Messenger/Viber thumbnail shows immediately!
+          // Render the cover before recording. Audio and frames use the same clock.
           renderFrameAt(0);
-          startTime = performance.now();
-          recorder.start(250);
-
-          function renderLoop(now) {
-            const sec = (now - startTime) / 1000;
-            renderFrameAt(sec);
-            if (sec < TOTAL_SEC) requestAnimationFrame(renderLoop);
-            else { recorder.stop(); recAudioCtx.close().catch(() => {}); }
+          const startTime=recAudioCtx.currentTime;
+          const output=recAudioCtx.createGain();
+          output.connect(audioDest);
+          output.gain.setValueAtTime(1,startTime);
+          output.gain.setValueAtTime(1,startTime+TOTAL_SEC-.85);
+          output.gain.linearRampToValueAtTime(0,startTime+TOTAL_SEC);
+          let cursor=startTime+.06;
+          while(cursor<startTime+TOTAL_SEC-.2){
+            for(const [freq,dur] of HAPPY_BDAY_MELODY){
+              if(cursor>=startTime+TOTAL_SEC-.2)break;
+              playInstrumentNote(recAudioCtx,output,freq,cursor,dur*1.1,.21,card.instrument);
+              cursor+=dur*1.08;
+            }
           }
-
-          requestAnimationFrame(renderLoop);
-          await finishedPromise;
-
-          const blob = new Blob(chunks, { type: chosenMime || 'video/mp4' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          const safeName = state.name.replace(/[^\w\u1000-\u109F]+/g, '_');
-          a.download = `HappyBirthday_${safeName}_${state.theme}.${ext}`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-          pLbl.textContent = `✓ အသံပါ HD ဗီဒီယို (.${ext.toUpperCase()}) Download ပြီးပါပြီ!`;
-          showToast(`🎬 HD ${themes[state.theme]} ဗီဒီယို Save ပြီးပါပြီ`);
-        } catch (err) {
-          pLbl.textContent = '⚠️ ဗီဒီယိုထုတ်ရာတွင် အခက်အခဲရှိပါသည် — Interactive Gift Save ကို သုံးနိုင်ပါသည်။';
-        } finally {
-          btn.disabled = false;
+          await new Promise((resolve,reject)=>{
+            recorder.onstop=resolve;
+            recorder.onerror=e=>reject(e.error||Error('record'));
+            interrupt=()=>{if(document.hidden)reject(Error('hidden'))};
+            document.addEventListener('visibilitychange',interrupt);
+            watchdog=setTimeout(()=>reject(Error('timeout')),(TOTAL_SEC+16)*1000);
+            function renderLoop(){
+              try{
+                const seconds=recAudioCtx.currentTime-startTime;
+                renderFrameAt(seconds);
+                if(seconds<TOTAL_SEC)frame=requestAnimationFrame(renderLoop);
+                else recorder.stop();
+              }catch(e){reject(e)}
+            }
+            recorder.start();
+            frame=requestAnimationFrame(renderLoop);
+          });
+          const mime=recorder.mimeType||chunks[0]?.type||chosenMime;
+          saveFile(new Blob(chunks,{type:mime}),mime.includes('mp4')?'mp4':'webm',card);
+        }catch(err){fileError(err)}
+        finally{
+          cancelAnimationFrame(frame);clearTimeout(watchdog);
+          if(interrupt)document.removeEventListener('visibilitychange',interrupt);
+          if(recorder && recorder.state!=='inactive')recorder.stop();
+          combined?.getTracks().forEach(track=>track.stop());
+          if(recAudioCtx)recAudioCtx.close().catch(()=>{});
+          markBusy(false);
         }
       });
 
-      // ===== INTERACTIVE GIFT HTML SAVE =====
-      document.getElementById('saveGiftHtmlBtn').addEventListener('click', () => {
-        const docClone = document.documentElement.cloneNode(true);
-        docClone.querySelector('#viberDialog').removeAttribute('open');
-        docClone.querySelector('#viberSample').removeAttribute('src');
-        docClone.querySelector('#sendCompact').removeAttribute('href');
-        docClone.querySelector('#urlSample').textContent='';
-        const toastEl = docClone.querySelector('#toast'); if (toastEl) toastEl.classList.add('hidden');
-        const envEl = docClone.querySelector('#envelopeStage'); if (envEl) envEl.classList.remove('stage-done');
-        const sceneEl = docClone.querySelector('#envScene'); if (sceneEl) sceneEl.classList.remove('is-opening');
-        const mainEl = docClone.querySelector('#mainStage'); if (mainEl) mainEl.classList.add('opacity-0', 'translate-y-4');
-        const imgEl = docClone.querySelector('#cardPortraitImg'); if (imgEl) imgEl.setAttribute('src', state.photoSrc);
-
-        const injectScript = document.createElement('script');
-        docClone.querySelector('#savedState')?.remove();
-        docClone.querySelector('body').className = 'choosing';
-        docClone.querySelector('#collection').hidden = false;
-        docClone.querySelector('#envelopeStage').removeAttribute('inert');
-        if (!docClone.querySelector('base')) {
-          const base=document.createElement('base');
-          base.href='https://www.shwenaethit.com/';
-          docClone.querySelector('head').prepend(base);
-        }
-        injectScript.id='savedState';
-        injectScript.textContent = 'window.__SAVED_GIFT__ = '+JSON.stringify(state).replace(/</g,'\\u003c')+';';
-        docClone.querySelector('head').appendChild(injectScript);
-
-        const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        const safeName = state.name.replace(/[^\w\u1000-\u109F]+/g, '_');
-        a.download = `HappyBirthday_${safeName}_${state.theme}_Gift.html`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        showToast('🎁 Interactive Gift ဖိုင် Save ပြီးပါပြီ');
-      });
-
-      async function copyGift(){
-        const url=giftLink();
-        try{await navigator.clipboard.writeText(url);}
-        catch{window.prompt('လင့်ခ်ကို ကူးယူပါ',url);return;}
-        showToast('✓ လင့်ခ်ကူးပြီးပါပြီ');
-      }
-      const shareTitle='မွေးနေ့ဆုတောင်းကတ် 🎂';
-      document.getElementById('copyGiftLinkBtn').addEventListener('click',copyGift);
-      document.getElementById('shareFacebookBtn').addEventListener('click',()=>{
-        window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(giftLink()),'_blank','noopener,noreferrer');
-      });
-      document.getElementById('shareTelegramBtn').addEventListener('click',()=>{
-        window.open('https://t.me/share/url?url='+encodeURIComponent(giftLink())+'&text='+encodeURIComponent(shareTitle),'_blank','noopener,noreferrer');
-      });
-      // The picture is created in memory on this device. Only the user can send it.
-      async function birthdayPicture(){
+      async function birthdayPicture(state){
         const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
         const W=1080,mid=540;
         const isPhoto=state.photoSrc.startsWith('data:image/');
@@ -1914,25 +1978,11 @@
         });
         await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]);
         const ok=await load;
-        if(!ok && isPhoto) throw Error('photo');
+        if(!ok) throw Error('photo');
         const serif='"Noto Serif Myanmar",serif',mm='Padauk,"Noto Sans Myanmar",sans-serif';
-        const segment=typeof Intl.Segmenter==='function'?new Intl.Segmenter('my',{granularity:'grapheme'}):null;
-        const lines=[];
         ctx.font='42px '+mm;
-        for(const part of state.wish.split(/\r?\n/)){
-          let line='';
-          for(const token of (segment?segment.segment(part):part)){
-            const ch=segment?token.segment:token;
-            if(line && ctx.measureText(line+ch).width>830){
-              const space=line.lastIndexOf(' ');
-              if(space>line.length*.58){lines.push(line.slice(0,space));line=line.slice(space+1)}
-              else {lines.push(line);line=''}
-            }
-            line+=ch;
-          }
-          lines.push(line);
-          if(lines.length>41) throw Error('length');
-        }
+        const lines=wrapLines(ctx,state.wish,830);
+        if(lines.length>41)throw Error('length');
         const H=Math.max(1420,1200+lines.length*76);
         canvas.width=W;canvas.height=H;
         const [top,end,ink,gold,paper]={
@@ -1974,59 +2024,6 @@
         write('—    ✦    —',H-192,'30px Georgia,serif',gold);
         write(state.sender,H-123,'bold 38px '+mm,gold);
         return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('image')),'image/jpeg',.94));
-      }
-      const viber=document.getElementById('viberDialog');
-      const sample=document.getElementById('viberSample'),savePic=document.getElementById('savePicture');
-      const sendPic=document.getElementById('sendPicture'),note=document.getElementById('viberStatus');
-      let fileURL='',revision=0;
-      function clearPicture(){
-        revision++;
-        if(fileURL)URL.revokeObjectURL(fileURL);
-        fileURL='';sample.removeAttribute('src');savePic.removeAttribute('href');
-        sample.hidden=savePic.hidden=true;sendPic.onclick=null;
-      }
-      document.getElementById('closeViber').onclick=()=>viber.close();
-      viber.addEventListener('close',clearPicture);
-      document.getElementById('shareViberBtn').addEventListener('click',async()=>{
-        clearPicture();
-        const id=revision,link=giftLink();
-        document.getElementById('urlSample').textContent=link;
-        document.getElementById('lengthNote').textContent=link.length>100?
-          'စာရှည်လို့ လင့်ခ်လည်း ရှည်နေပါတယ်။ စာတန်းမပါချင်ရင် ကတ်ပုံပဲ ပို့ပါ။':'';
-        document.getElementById('sendCompact').href='viber://forward?text='+encodeURIComponent(link);
-        note.textContent='ကတ်ပုံ ပြင်ဆင်နေပါတယ်…';
-        sendPic.hidden=false;sendPic.disabled=true;sendPic.textContent='ကတ်ပုံပို့ရန်';
-        viber.showModal();viber.scrollTop=0;
-        try{
-          const blob=await birthdayPicture();
-          if(id!==revision||!viber.open)return;
-          fileURL=URL.createObjectURL(blob);sample.src=fileURL;sample.hidden=false;savePic.href=fileURL;
-          const file=new File([blob],'Happy-Birthday.jpg',{type:blob.type});
-          const data={files:[file]};
-          let handoff=false;
-          try{handoff=navigator.share && navigator.canShare?.(data)}catch{}
-          sendPic.disabled=false;savePic.hidden=!handoff;
-          note.textContent=handoff?'လင့်ခ်မပါဘဲ ပုံပဲပို့မယ်။ ပို့ရန်နှိပ်ပြီး Viber ကို ရွေးပါ။':'ပုံကို သိမ်းပြီး Viber မှာ ဓာတ်ပုံအဖြစ် ပို့ပါ။ လင့်ခ်မပါပါ။';
-          sendPic.textContent=handoff?'ကတ်ပုံပဲ ပို့ရန်':'ကတ်ပုံသိမ်းရန် (JPG)';
-          sendPic.onclick=async()=>{
-            if(!handoff){savePic.click();return;}
-            try{await navigator.share(data)}
-            catch(e){if(e.name!=='AbortError')note.textContent='ကတ်ပုံကို သိမ်းပြီး Viber မှာ ဓာတ်ပုံအဖြစ် ပို့ပါ။'}
-          };
-        }catch(e){
-          if(id!==revision)return;
-          sendPic.hidden=true;
-          note.textContent=e.message==='length'?'ကတ်ပုံတစ်ပုံအတွက် စာရှည်လွန်းပါတယ်။ စာကို ချုံ့ပေးပါ။':'ကတ်ပုံ ထုတ်မရသေးပါ။ ဓာတ်ပုံကို ပြန်ရွေးပြီး ထပ်စမ်းပါ။';
-        }
-      });
-      document.getElementById('shareNativeBtn').addEventListener('click',async()=>{
-        if (!navigator.share) return copyGift();
-        try{await navigator.share({title:shareTitle,url:giftLink()});}
-        catch(e){if(e.name!=='AbortError') await copyGift();}
-      });
-
-      if (window.__SAVED_GIFT__) {
-        Object.assign(state, window.__SAVED_GIFT__);
       }
       if (hasGift) {
         document.getElementById('inpRelation').value = state.relation;
