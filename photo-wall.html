@@ -36,7 +36,25 @@
       to { opacity: 1; transform: scale(1); }
     }
     .slide-fade { animation: slideFadeIn 0.75s ease forwards; }
+    #photoFileInput {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    #photoPicker:focus-within { outline: 2px solid #f3d28b; outline-offset: 3px; }
+    #uploadPreviewWrap { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+    #uploadPreviewWrap[hidden] { display: none; }
+    .queued-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #052118; }
+    .queued-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .queued-photo button {
+      position: absolute; inset: 3px 3px auto auto; width: 28px; height: 28px;
+      border-radius: 20px; color: #fff; background: #13251df0; border: 1px solid #fff9e3; font-size: 20px; line-height: 1;
+    }
+    #uploadPhotoStatus { min-height: 1.25em; color: #fff6e0; }
   </style>
+  <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
 </head>
 <body class="studio-navy min-h-screen">
   <!-- Header -->
@@ -132,32 +150,29 @@
       </div>
 
       <form id="uploadForm" class="space-y-3.5">
-        <label for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#052118] p-5 text-center hover:border-[#F5D27A] transition-colors">
-          <div id="uploadPreviewWrap" class="hidden mb-3">
-            <img id="uploadPreviewImg" src="" alt="Preview" class="w-full max-h-56 object-cover rounded-xl border border-[#E5B85B]/35" />
-          </div>
-          <div id="uploadPlaceholder" class="space-y-1.5 py-3">
-            <p class="text-2xl">📷</p>
-            <p class="text-xs font-bold text-[#F8DFA0]">ဖုန်းကင်မရာ (သို့) Gallery မှ ပုံရွေးရန် နှိပ်ပါ</p>
-            <p class="text-[11px] text-[#9BC2B2]">JPG / PNG / WebP — App မလိုဘဲ ချက်ချင်းတင်နိုင်သည်</p>
-          </div>
-          <input id="photoFileInput" type="file" accept="image/*" class="hidden" required />
+        <label id="photoPicker" for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#052118] p-4 text-center">
+          <input id="photoFileInput" type="file" accept="image/*" multiple />
+          <span class="block text-sm font-bold text-[#F8DFA0]">ဓာတ်ပုံများ ရွေးရန်</span>
+          <span class="block text-xs text-[#DCF0E6]">တစ်ကြိမ် ၁ ပုံမှ ၅ ပုံအထိ ရွေးနိုင်ပါသည်။</span>
         </label>
+        <p id="uploadPhotoCount" class="text-xs text-[#FFF9EC]" aria-live="polite"></p>
+        <div id="uploadPreviewWrap" hidden></div>
+        <p id="uploadPhotoStatus" class="text-xs" role="status"></p>
 
         <div>
-          <label class="block text-xs font-bold text-[#DCF0E6] mb-1">ဧည့်သည်အမည်</label>
-          <input id="guestNameInput" type="text" required placeholder="ဥပမာ — ကိုကျော်ဇင် နှင့် မသီတာ"
+          <label for="guestNameInput" class="block text-xs font-bold text-[#DCF0E6] mb-1">ဧည့်သည်အမည်</label>
+          <input id="guestNameInput" type="text" autocomplete="name" maxlength="100" required placeholder="ဥပမာ — ကိုကျော်ဇင် နှင့် မသီတာ"
                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[#DCF0E6] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
-          <textarea id="guestWishInput" rows="2" required placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်း ရေးပေးပါ..."
+          <label for="guestWishInput" class="block text-xs font-bold text-[#DCF0E6] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
+          <textarea id="guestWishInput" rows="2" maxlength="450" placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်း ရေးပေးပါ..."
                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
         </div>
 
         <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg disabled:opacity-60">
-          ✦ Photo Wall ပေါ် တင်မယ်
+          ရွေးထားသော ဓာတ်ပုံများ တင်မယ်
         </button>
       </form>
     </div>
@@ -291,8 +306,11 @@
       try { return JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '[]'); } catch (e) { return []; }
     }
     function saveDemoPhotos(arr) {
-      try { localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {
-        showToast('Storage ပြည့်နေပါပြီ — ပုံအဟောင်းအချို့ ဖျက်ပေးပါ');
+      try {
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(arr));
+        return true;
+      } catch {
+        return false;
       }
     }
 
@@ -361,7 +379,10 @@
         btn.addEventListener('click', async () => {
           const id = btn.dataset.delId;
           if (!CLOUD_API_URL) {
-            saveDemoPhotos(loadDemoPhotos().filter(x => x.id !== id));
+            if (!saveDemoPhotos(loadDemoPhotos().filter(x => x.id !== id))) {
+              showToast('သိမ်းဆည်းရာတွင် အမှားဖြစ်နေပါသည်။');
+              return;
+            }
             renderWall();
             showToast('✓ ဓာတ်ပုံ ဖျက်ပြီးပါပြီ');
             return;
@@ -388,79 +409,158 @@
       });
     }
 
-    // Compress uploaded image via Canvas (1080px JPEG) so mobile upload is fast & crisp
-    let pendingDataUrl = '';
-    document.getElementById('photoFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1080;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          pendingDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          document.getElementById('uploadPreviewImg').src = pendingDataUrl;
-          document.getElementById('uploadPreviewWrap').classList.remove('hidden');
-          document.getElementById('uploadPlaceholder').classList.add('hidden');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+    const MAX_PHOTOS = 5;
+    const photoInput = document.getElementById('photoFileInput');
+    const photoForm = document.getElementById('uploadForm');
+    const submitPhotos = document.getElementById('submitPhotoBtn');
+    const photoPreview = document.getElementById('uploadPreviewWrap');
+    const photoStatus = document.getElementById('uploadPhotoStatus');
+    const photoCount = document.getElementById('uploadPhotoCount');
+    const photoSubmitLabel = submitPhotos.textContent.trim();
+    const pendingPhotos = [];
+    let preparingPhotos = false;
+    let sendingPhotos = false;
+
+    function renderPhotoQueue() {
+      photoPreview.replaceChildren();
+      photoPreview.hidden = !pendingPhotos.length;
+      photoCount.textContent = `${toMM(pendingPhotos.length)} / ${toMM(MAX_PHOTOS)} ပုံ`;
+      photoInput.disabled = preparingPhotos || sendingPhotos;
+      submitPhotos.disabled = preparingPhotos || sendingPhotos || !pendingPhotos.length;
+
+      for (const [index, photo] of pendingPhotos.entries()) {
+        const item = document.createElement('div');
+        item.className = 'queued-photo';
+        const image = document.createElement('img');
+        image.src = photo.src;
+        image.alt = `ရွေးထားသည့် ဓာတ်ပုံ ${toMM(index + 1)}`;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.disabled = preparingPhotos || sendingPhotos;
+        remove.setAttribute('aria-label', `ဓာတ်ပုံ ${toMM(index + 1)} ဖယ်ရန်`);
+        remove.addEventListener('click', () => {
+          pendingPhotos.splice(index, 1);
+          photoStatus.textContent = '';
+          renderPhotoQueue();
+        });
+        item.append(image, remove);
+        photoPreview.append(item);
+      }
+    }
+
+    async function preparePhoto(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const ratio = Math.min(1, 1080 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.82);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    photoInput.addEventListener('change', async () => {
+      const chosen = Array.from(photoInput.files);
+      photoInput.value = '';
+      if (!chosen.length || preparingPhotos || sendingPhotos) return;
+      preparingPhotos = true;
+      renderPhotoQueue();
+      photoStatus.textContent = 'ရွေးထားသောပုံများ ပြင်ဆင်နေပါသည်…';
+      let unreadable = 0;
+      let skipped = 0;
+      for (const file of chosen) {
+        const key = `${file.name}:${file.size}:${file.lastModified}`;
+        if (pendingPhotos.some(photo => photo.key === key)) continue;
+        if (pendingPhotos.length >= MAX_PHOTOS) {
+          skipped++;
+          continue;
+        }
+        try {
+          pendingPhotos.push({key, src: await preparePhoto(file)});
+        } catch {
+          unreadable++;
+        }
+      }
+      preparingPhotos = false;
+      photoStatus.textContent = [
+        skipped ? 'တစ်ကြိမ်လျှင် ၅ ပုံအထိ တင်နိုင်ပါသည်။' : '',
+        unreadable ? 'ဖတ်မရသောပုံရှိပါသည်။ JPG၊ PNG သို့မဟုတ် WebP ပုံ ပြန်ရွေးပါ။' : ''
+      ].filter(Boolean).join(' ');
+      renderPhotoQueue();
     });
 
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!pendingDataUrl) { showToast('ဓာတ်ပုံတစ်ပုံ ရွေးပေးပါ'); return; }
+    photoForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!pendingPhotos.length || preparingPhotos || sendingPhotos) return;
       const name = document.getElementById('guestNameInput').value.trim();
       const wish = document.getElementById('guestWishInput').value.trim();
-      const now = new Date();
-      const timeStr = `${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2, '0'))}`;
-      const btn = document.getElementById('submitPhotoBtn');
-
-      if (CLOUD_API_URL) {
-        btn.disabled = true;
-        btn.textContent = '⏳ Google Drive ပေါ် တင်နေပါသည်...';
-        try {
-          const res = await fetch(CLOUD_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'upload', event: EVENT_ID, image: pendingDataUrl, name, wish, time: timeStr })
-          });
-          const data = await res.json();
-          if (!data || !data.ok) throw new Error((data && data.error) || 'Upload failed');
-          livePhotos.unshift(data.item);
-          showToast('✦ ဓာတ်ပုံနှင့် ဆုတောင်းစာ Live တင်ပြီးပါပြီ!');
-        } catch (err) {
-          showToast('တင်မရသေးပါ — အင်တာနက် (သို့) Cloud URL ပြန်စစ်ပေးပါ');
-          btn.disabled = false;
-          btn.textContent = '✦ Photo Wall ပေါ် တင်မယ်';
-          return;
-        }
-        btn.disabled = false;
-        btn.textContent = '✦ Photo Wall ပေါ် တင်မယ်';
-      } else {
-        const userPhotos = loadDemoPhotos();
-        userPhotos.unshift({ id: 'u_' + Date.now(), src: pendingDataUrl, name, wish, time: timeStr + ' · ယခု', isSample: false });
-        saveDemoPhotos(userPhotos);
-        showToast('✦ Demo Photo Wall ပေါ် တင်ပြီးပါပြီ');
+      if (!name) {
+        photoStatus.textContent = 'ဧည့်သည်အမည် ဖြည့်ပါ။';
+        document.getElementById('guestNameInput').focus();
+        return;
       }
-
-      pendingDataUrl = '';
-      e.target.reset();
-      document.getElementById('uploadPreviewWrap').classList.add('hidden');
-      document.getElementById('uploadPlaceholder').classList.remove('hidden');
-      document.getElementById('uploadModal').classList.add('hidden');
-      document.getElementById('uploadModal').classList.remove('flex');
-      renderWall();
+      const now = new Date();
+      const time = `${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2, '0'))}`;
+      const total = pendingPhotos.length;
+      sendingPhotos = true;
+      renderPhotoQueue();
+      let sent = 0;
+      try {
+        if (CLOUD_API_URL) {
+          // Keep each upload compatible with the current Drive web app.
+          while (pendingPhotos.length) {
+            photoStatus.textContent = `ပုံ ${toMM(sent + 1)} / ${toMM(total)} တင်နေပါသည်…`;
+            const res = await fetch(CLOUD_API_URL, {
+              method: 'POST',
+              headers: {'Content-Type': 'text/plain;charset=utf-8'},
+              body: JSON.stringify({action:'upload', event:EVENT_ID, image:pendingPhotos[0].src, name, wish, time}),
+              signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(30000) : undefined
+            });
+            const data = await res.json();
+            if (!res.ok || !data?.ok) throw new Error('Upload failed');
+            pendingPhotos.shift();
+            sent++;
+            if (data.item && !livePhotos.some(photo => photo.id === data.item.id)) livePhotos.unshift(data.item);
+            renderPhotoQueue();
+            renderWall();
+          }
+        } else {
+          const batch = pendingPhotos.map((photo, index) => ({
+            id: `u_${now.getTime()}_${index}`, src: photo.src, name, wish, time, isSample:false
+          }));
+          if (!saveDemoPhotos([...batch, ...loadDemoPhotos()])) throw new Error('Storage full');
+          sent = batch.length;
+          pendingPhotos.length = 0;
+          renderWall();
+        }
+        photoForm.reset();
+        photoStatus.textContent = '';
+        const modal = document.getElementById('uploadModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast(CLOUD_API_URL ? `${toMM(sent)} ပုံ Photo Wall ပေါ် တင်ပြီးပါပြီ။` : `စမ်းသပ်ပုံ ${toMM(sent)} ပုံ သိမ်းပြီးပါပြီ။`);
+        if (CLOUD_API_URL) fetchCloudPhotos(true);
+      } catch {
+        photoStatus.textContent = sent
+          ? `${toMM(sent)} ပုံတင်ပြီးပါပြီ။ ကျန် ${toMM(pendingPhotos.length)} ပုံကို ပြန်တင်နိုင်ပါတယ်။`
+          : 'ပုံတင်မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်တင်ပါ။';
+      } finally {
+        sendingPhotos = false;
+        renderPhotoQueue();
+      }
     });
+
+    renderPhotoQueue();
 
     // Modals
     document.getElementById('openUploadBtn').addEventListener('click', () => {

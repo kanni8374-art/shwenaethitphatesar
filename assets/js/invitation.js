@@ -613,32 +613,206 @@
     lastThumbnail = null; scheduleWeddingAutoScrollResume();
   });
 
-  const rsvpForm = document.getElementById('rsvpForm');
-  const rsvpEmail = typeof cfg.rsvpEmail === 'string' ? cfg.rsvpEmail.trim() : '';
-  if (rsvpForm) {
-    const notice = document.createElement('p');
+  function initRsvp() {
+    const form = document.getElementById('rsvpForm');
+    if (!form) return;
+    const nameInput = document.getElementById('rsvpName');
+    const statusInput = document.getElementById('rsvpStatus');
+    const countInput = document.getElementById('rsvpCount');
+    const wishInput = document.getElementById('rsvpWish');
+    const reply = form.querySelector('button[type="submit"]');
+    if (!nameInput || !statusInput || !countInput || !wishInput || !reply) return;
+
+    const params = new URLSearchParams(location.search);
+    const host = params.get('host') === '1';
+    const slug = location.pathname.replace(/\/$/, '').split('/').pop().replace(/\.html$/i, '').toLowerCase();
+    const demo = cfg.demo === true || !/^[a-z0-9_-]{1,100}$/.test(slug) || !/^https?:$/.test(location.protocol);
+    const eventId = 'snt-rsvp-' + slug;
+    const service = "https://script.google.com/macros/s/AKfycbyoU6MiPQJlfTYmHl-RT8heumVuvW2cHOkHiVQ6yJWZSenPNen8bfTtNvWifzOQO8MB2A/exec";
+    const receiptImage = "data:image/jpeg;base64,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";
+    const labels = {yes:'တက်ရောက်မည်', no:'မတက်ရောက်နိုင်ပါ', wish:'ဆုတောင်းစာ'};
+    const yes = 'တက်ရောက်မည်';
+    const no = 'မတက်ရောက်နိုင်ပါ';
+
+    function node(tag, text, id) {
+      const el = document.createElement(tag);
+      if (text) el.textContent = text;
+      if (id) el.id = id;
+      return el;
+    }
+
+    const notice = node('p', demo
+      ? 'စမ်းသပ်နမူနာဖြစ်၍ ဖြည့်ထားသည့်စာကို သိမ်းဆည်းမည်မဟုတ်ပါ။'
+      : 'အကြောင်းပြန်စာကို ဒီဖိတ်စာထဲမှ ပေးပို့နိုင်ပါတယ်။ ပွဲလင့်ရှိသူများက ပွဲရှင် Mode မှာ စာရင်းကြည့်နိုင်ပါတယ်။');
     notice.className = 'rsvp-notice';
-    notice.textContent = cfg.demo
-      ? 'စမ်းသပ်နမူနာဖြစ်၍ ပွဲရှင်ထံ အကြောင်းပြန်စာ မပို့ပါ။'
-      : 'အီးမေးလ်ဖွင့်လာပါက ပွဲရှင်ထံ ပေးပို့ရန် Send ကို နှိပ်ပါ။';
-    if (!cfg.demo && !rsvpEmail) notice.textContent = 'အကြောင်းပြန်ရန် ပွဲရှင်၏ ဆက်သွယ်ရန်အချက်အလက် လိုအပ်ပါသည်။';
-    rsvpForm.before(notice);
-    rsvpForm.hidden = !cfg.demo && !rsvpEmail;
-    rsvpForm.querySelector('textarea')?.removeAttribute('required');
-    rsvpForm.addEventListener('submit', event => {
+    form.before(notice);
+    form.hidden = false;
+
+    const statusOptions = [['','တက်ရောက်မှု ရွေးပါ'],[yes,yes],[no,no]];
+    statusInput.replaceChildren(...statusOptions.map(([value,text]) => new Option(text,value)));
+    statusInput.setAttribute('aria-label','တက်ရောက်မှု');
+    countInput.setAttribute('aria-label','ဧည့်သည်အရေအတွက်');
+    const nameFromLink = (params.get('to') || params.get('guest') || '').replace(/_/g,' ').replace(/ထံသို့$/, '').trim();
+    nameInput.value ||= nameFromLink.slice(0,100);
+    nameInput.maxLength = 100;
+    nameInput.autocomplete = 'name';
+    nameInput.setAttribute('aria-label','ဧည့်သည်အမည်');
+    wishInput.maxLength = 450;
+    wishInput.removeAttribute('required');
+    wishInput.setAttribute('aria-label','ဆုတောင်းစာ');
+    function updateCount() {
+      countInput.disabled = statusInput.value !== yes;
+      if (!countInput.disabled && !countInput.value) countInput.selectedIndex = 0;
+    }
+    statusInput.addEventListener('change',updateCount);
+    updateCount();
+
+    const controls = node('div');
+    controls.className = 'rsvp-actions';
+    form.insertBefore(controls,reply);
+    reply.textContent = 'တက်ရောက်မှု ပို့မယ်';
+    const wishOnly = node('button','ဆုတောင်းစာပဲ ပို့မယ်');
+    wishOnly.className = 'rsvp-wish-only';
+    wishOnly.type = 'submit';
+    controls.append(reply,wishOnly);
+
+    const feedback = node('p','','rsvpFeedback');
+    feedback.setAttribute('role','status');
+    form.after(feedback);
+    const confirmation = node('p','','rsvpReceipt');
+    confirmation.hidden = true;
+    confirmation.setAttribute('aria-live','polite');
+    feedback.after(confirmation);
+
+    if (host && !demo) {
+      const results = node('section','','rsvpHostResults');
+      const heading = node('h4','ရောက်ရှိထားသော RSVP နှင့် ဆုတောင်းစာများ');
+      const reload = node('button','စာရင်း ပြန်ဖွင့်ရန်');
+      reload.type = 'button';
+      const summary = node('p');
+      summary.setAttribute('role','status');
+      const responses = node('ul');
+      results.append(heading,reload,summary,responses);
+      confirmation.after(results);
+      reload.addEventListener('click',refreshResponses);
+      refreshResponses();
+      if (params.get('view') === 'rsvp') {
+        document.getElementById('invEnvelopeOverlay')?.classList.add('opened','hidden');
+        document.getElementById('invContent')?.classList.remove('hidden');
+        results.tabIndex = -1;
+        requestAnimationFrame(() => {
+          results.scrollIntoView({block:'start'});
+          results.focus({preventScroll:true});
+        });
+      }
+
+      async function refreshResponses() {
+        if (reload.disabled) return;
+        reload.disabled = true;
+        summary.textContent = 'စာရင်း ယူနေပါသည်…';
+        try {
+          const url = new URL(service);
+          url.searchParams.set('event',eventId);
+          const response = await fetch(url,{cache:'no-store'});
+          const data = await response.json();
+          if (!response.ok || !data?.ok || !Array.isArray(data.photos)) throw new Error('Read failed');
+          const entries = [];
+          const seen = new Set();
+          for (const item of data.photos) {
+            const [header,...lines] = String(item.wish || '').split('\n');
+            const m = /^SNT-RSVP-1\|(yes|no|wish)\|(0|1|2|3|4|5)\|([a-z0-9-]+)$/.exec(header);
+            if (!m || seen.has(m[3])) continue;
+            seen.add(m[3]);
+            entries.push({name:item.name || '',status:m[1],count:Number(m[2]),wish:lines.join('\n')});
+          }
+          summary.textContent = entries.length
+            ? `တက်ရောက်မည် ${toMM(entries.filter(e=>e.status==='yes').length)} စောင် · မတက်ရောက်နိုင်ပါ ${toMM(entries.filter(e=>e.status==='no').length)} စောင် · ဆုတောင်းစာ ${toMM(entries.filter(e=>e.wish).length)} စောင်`
+            : 'အကြောင်းပြန်စာ မရှိသေးပါ။';
+          responses.replaceChildren(...entries.map(entry => {
+            const item = node('li');
+            item.append(node('strong',entry.name));
+            item.append(node('p',labels[entry.status] + (entry.count ? ' · ' + toMM(entry.count) + ' ဦး' + (entry.count === 3 ? '+' : '') : '')));
+            if (entry.wish) item.append(node('p',entry.wish));
+            return item;
+          }));
+        } catch {
+          summary.textContent = 'စာရင်း မယူနိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ပြန်ဖွင့်ပါ။';
+        } finally {
+          reload.disabled = false;
+        }
+      }
+    }
+
+    let sending = false;
+    let attempt = null;
+    form.addEventListener('submit',async event => {
       event.preventDefault();
-      if (cfg.demo) {
-        showToast('နမူနာ အကြောင်းပြန်စာ စစ်ဆေးပြီးပါပြီ။');
+      if (sending) return;
+      const name = nameInput.value.trim();
+      const wish = wishInput.value.trim();
+      const status = event.submitter === wishOnly ? 'wish'
+        : statusInput.value === yes ? 'yes' : statusInput.value === no ? 'no' : '';
+      confirmation.hidden = true;
+      feedback.textContent = '';
+      if (!name || !status || (status === 'wish' && !wish)) {
+        feedback.textContent = !name ? 'ဧည့်သည်အမည် ဖြည့်ပါ။'
+          : !status ? 'တက်ရောက်မည် သို့မဟုတ် မတက်ရောက်နိုင်ပါ ရွေးပါ။' : 'ဆုတောင်းစာ ရေးပေးပါ။';
+        (!name ? nameInput : !status ? statusInput : wishInput).focus();
         return;
       }
-      if (!/^[^\s@?&#]+@[^\s@?&#]+$/.test(rsvpEmail)) return;
-      const body = ['rsvpName', 'rsvpStatus', 'rsvpCount', 'rsvpWish']
-        .map(id => document.getElementById(id)?.value.trim() || '').join('\n');
-      location.href = 'mailto:' + rsvpEmail + '?subject=' + encodeURIComponent(document.title)
-        + '&body=' + encodeURIComponent(body);
+      const count = status === 'yes'
+        ? Number(countInput.value.replace(/[၀-၉]/g,d=>'၀၁၂၃၄၅၆၇၈၉'.indexOf(d)).match(/[1-5]/)?.[0] || 1) : 0;
+      if (demo) {
+        confirmation.textContent = 'စမ်းသပ် အကြောင်းပြန်စာ ပေးပို့ပုံ အောင်မြင်ပါသည်။';
+        confirmation.hidden = false;
+        return;
+      }
+      const fingerprint = JSON.stringify([name,status,count,wish]);
+      if (attempt?.fingerprint !== fingerprint) {
+        const id = Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+        attempt = {fingerprint,id};
+      }
+
+      sending = true;
+      reply.disabled = wishOnly.disabled = true;
+      feedback.textContent = 'အကြောင်းပြန်စာ ပို့နေပါသည်…';
+      try {
+        const response = await fetch(service,{
+          method:'POST',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({
+            action:'upload',
+            event:eventId,
+            image:receiptImage,
+            name,
+            wish:`SNT-RSVP-1|${status}|${count}|${attempt.id}\n${wish}`,
+            time:new Date().toLocaleTimeString('my-MM',{hour:'2-digit',minute:'2-digit'})
+          }),
+          signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(28000) : undefined
+        });
+        const data = await response.json();
+        if (!response.ok || !data?.ok) throw new Error('Send failed');
+        attempt = null;
+        confirmation.textContent = status === 'wish' ? 'ဆုတောင်းစာ ရောက်ပါပြီ။ ကျေးဇူးတင်ပါတယ်။'
+          : `${labels[status]}${count ? ' · ' + toMM(count) + ' ဦး' + (count === 3 ? '+' : '') : ''} အကြောင်းပြန်ပြီးပါပြီ။`;
+        confirmation.hidden = false;
+        feedback.textContent = '';
+        if (wishInput.value.trim() === wish) wishInput.value = '';
+        if (status !== 'wish') {
+          statusInput.value = '';
+          updateCount();
+        }
+      } catch {
+        feedback.textContent = 'ပို့ပြီးကြောင်း အတည်မပြုနိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ထပ်နှိပ်ပါ။';
+      } finally {
+        sending = false;
+        reply.disabled = wishOnly.disabled = false;
+      }
     });
+
+    document.getElementById('wishesList')?.remove();
   }
-  document.getElementById('wishesList')?.remove();
+  initRsvp();
 
   // Built-in Host Mode (?host=1): lets the bride/groom/host type guest names directly inside their own invitation link and share clean ?to= links!
   function initHostMode() {

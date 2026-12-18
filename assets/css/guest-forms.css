@@ -1,0 +1,49 @@
+/* The controls have a light surface even when the invitation theme is dark. */
+#rsvpForm :is(input, select, textarea),
+#uploadForm :is(#guestNameInput, #guestWishInput),
+#orderForm :is(input, select, textarea):not([type="file"]) {
+  color: #17291f !important;
+  -webkit-text-fill-color: #17291f !important;
+  background-color: #fffaf1 !important;
+  border-color: #a69a83 !important;
+  color-scheme: light;
+  caret-color: #193f30;
+  font-size: 16px;
+}
+#rsvpForm :is(input, textarea)::placeholder,
+#uploadForm :is(#guestNameInput, #guestWishInput)::placeholder,
+#orderForm :is(input, textarea)::placeholder {
+  color: #536056 !important;
+  -webkit-text-fill-color: #536056 !important;
+  opacity: 1;
+}
+#rsvpForm :is(input, select, textarea):focus,
+#uploadForm :is(#guestNameInput, #guestWishInput):focus,
+#orderForm :is(input, select, textarea):not([type="file"]):focus {
+  outline: 2px solid #26624d;
+  outline-offset: 2px;
+}
+#rsvpForm option, #orderForm option {
+  color: #17291f;
+  background-color: #fffaf1;
+}
+#rsvpFeedback:empty { display: none; }
+#rsvpFeedback, #rsvpReceipt, #rsvpHostResults {
+  margin-block: .65rem;
+  padding: .6rem .8rem;
+  background: #fffaf1;
+  color: #17291f;
+  border: 1px solid #b3a88f;
+  border-radius: 9px;
+  font-size: .94rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#rsvpHostResults :is(ul, li) { margin-block: .5rem; }
+#rsvpHostResults li { padding-block: .5rem; border-bottom: 1px solid #ddd3c3; }
+#rsvpHostResults strong { display: block; }
+#rsvpHostResults p { white-space: pre-wrap; }
+#rsvpForm .rsvp-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+#rsvpForm .rsvp-actions button { flex: 1 1 132px; min-height: 42px; padding: .55rem .8rem; border-radius: 24px; }
+#rsvpForm .rsvp-wish-only { color: #183528; background: #eee6d2; border: 1px solid #a1967f; }
+#rsvpForm button:disabled { opacity: .65; }
