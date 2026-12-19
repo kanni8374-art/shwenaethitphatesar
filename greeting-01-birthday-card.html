@@ -858,14 +858,15 @@
           </button>
           <button type="button" id="saveMp4Btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>
-            Download Video <small>သီချင်းနဲ့ ဗီဒီယို</small>
+            Download Video <small>MP4 · Viber / Messenger</small>
           </button>
           <button type="button" id="savePhotoBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 18l5-5 3 3 4-5 5 6"/></svg>
             Download Photo <small>ကတ်ပုံ (JPG)</small>
           </button>
         </div>
-        <p>ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပြီး ပို့ချင်တဲ့ အက်ပ်ထဲမှာ ပုံ သို့မဟုတ် ဗီဒီယိုအဖြစ် ရွေးပို့ပါ။</p>
+        <p>MP4 ကို Viber ရဲ့ ဓာတ်ပုံ/ဗီဒီယို အဖြစ် ရွေးပြီးပို့ပါ။ File/Document အဖြစ် ပို့လျှင် ချတ်ထဲမှာ ဗီဒီယိုပုံ မပေါ်နိုင်ပါ။</p>
+        <button type="button" id="webmFallback" hidden class="liquid-pill px-4 py-2 rounded-full text-xs font-bold">Download WebM (အစားထိုး ဗီဒီယို)</button>
         <div id="videoProgressWrap" hidden class="rounded-xl p-3 bg-black/45 border border-white/35">
           <div class="flex items-center justify-between gap-2">
             <span role="status" id="videoProgressLabel"></span>
@@ -1601,6 +1602,7 @@
           err.message==='photo'?'ပုံမပေါ်သေးပါ။ ပုံပြန်ရွေးပြီး ထပ်စမ်းပါ။':
           err.message==='hidden'?'ဗီဒီယိုထုတ်နေစဉ် ဒီစာမျက်နှာကို ဖွင့်ထားပေးပါ။ ထပ်စမ်းနိုင်ပါတယ်။':
           err.message==='incomplete'?'ဆုတောင်းစာပါဝင်မှုကို စစ်ဆေးမရလို့ ဗီဒီယိုကို မသိမ်းထားပါ။ ထပ်စမ်းပါ သို့မဟုတ် ကတ်ပုံကို သိမ်းပါ။':
+          ['codec','mp4'].includes(err.message)?'ဒီဘရောက်ဇာက Viber အတွက် သင့်တော်တဲ့ H.264/AAC MP4 မထုတ်ပေးနိုင်သေးပါ။ Chrome သို့မဟုတ် Edge အသစ်ဖြင့် စမ်းပါ။ WebM အစားထိုးဖိုင်လည်း သိမ်းနိုင်ပါတယ်။':
           err.message==='jpg'?'ကတ်ပုံထုတ်မရသေးပါ။ ဓာတ်ပုံပြန်ရွေးပြီး ထပ်စမ်းပါ။':
           'ဒီဘရောက်ဇာမှာ ဗီဒီယိုမထုတ်နိုင်ပါ။ Chrome သို့မဟုတ် Edge မှာ ထပ်စမ်းပါ။ ကတ်ပုံလည်း သိမ်းနိုင်ပါတယ်။';
       }
@@ -1657,15 +1659,209 @@
         }
       }
 
-      document.getElementById('saveMp4Btn').addEventListener('click',()=>exportBirthday(false));
-      async function exportBirthday(retryMode){
+      // Convert a locally recorded fragmented AVC/AAC MP4 into a regular MP4.
+      // Preserve the compressed samples, sample descriptions, and their time scales.
+      // No video or personal information is sent to a server.
+      async function normalizeChatMp4(blob, minVideoSeconds) {
+        const src=new Uint8Array(await blob.arrayBuffer()), dv=new DataView(src.buffer);
+        const num=p=>dv.getUint32(p), signed=p=>dv.getInt32(p);
+        const long=p=>{const n=Number(dv.getBigUint64(p));if(!Number.isSafeInteger(n))throw Error('mp4');return n};
+        const str=(p,n)=>String.fromCharCode(...src.subarray(p,p+n));
+        function boxes(start,end){
+          const out=[];
+          for(let p=start;p<end;){
+            if(p+8>end)throw Error('mp4');
+            let size=num(p),header=8;
+            if(size===1){size=long(p+8);header=16}
+            if(!size)size=end-p;
+            if(size<header||p+size>end)throw Error('mp4');
+            out.push({start:p,end:p+size,data:p+header,type:str(p+4,4)});p+=size;
+          }
+          return out;
+        }
+        const children=b=>boxes(b.data,b.end), find=(a,t)=>{const v=a.find(b=>b.type===t);if(!v)throw Error('mp4');return v};
+        const raw=b=>src.slice(b.start,b.end);
+        const root=boxes(0,src.length),moov=find(root,'moov'),m=children(moov),mvhd=find(m,'mvhd');
+        const scale=b=>num(b.data+(src[b.data]===1?20:12));
+        const movieScale=scale(mvhd);if(!movieScale)throw Error('mp4');
+        const tracks=m.filter(b=>b.type==='trak').map(trak=>{
+          const a=children(trak),tkhd=find(a,'tkhd'),id=num(tkhd.data+(src[tkhd.data]===1?20:12));
+          const mdia=find(a,'mdia'),d=children(mdia),mdhd=find(d,'mdhd'),hdlr=find(d,'hdlr');
+          const type=str(hdlr.data+8,4),minf=find(d,'minf'),mi=children(minf),stbl=find(mi,'stbl');
+          const stsd=find(children(stbl),'stsd'),codec=str(stsd.data+12,4);
+          if(!((type==='vide'&&codec==='avc1')||(type==='soun'&&codec==='mp4a')))throw Error('codec');
+          if(type==='soun'){
+            const entry=stsd.data+8, fields=boxes(entry+36,entry+num(entry));
+            const esds=fields.find(b=>b.type==='esds');
+            if(!esds)throw Error('codec');
+            // ES descriptor (0x03), followed by MPEG-4 decoder config (0x04).
+            const desc=(p,max)=>{
+              const tag=src[p++];let n=0,b;
+              do{b=src[p++];n=n*128+(b&127);if(p>max)throw Error('codec')}while(b&128);
+              if(p+n>max)throw Error('codec');
+              return {tag,p,end:p+n};
+            };
+            let es=desc(esds.data+4,esds.end);
+            if(es.tag!==3)throw Error('codec');
+            let p=es.p+3,flags=src[es.p+2];
+            if(flags&128)p+=2;if(flags&64)p+=1+src[p];if(flags&32)p+=2;
+            const dc=desc(p,es.end);
+            if(dc.tag!==4||src[dc.p]!==0x40)throw Error('codec');
+          }
+          return {id,type,codec,trak,a,tkhd,mdia,d,mdhd,minf,mi,stbl,stsd,scale:scale(mdhd),samples:[]};
+        });
+        if(tracks.length!==2||!tracks.some(t=>t.type==='vide')||!tracks.some(t=>t.type==='soun'))throw Error('codec');
+        const fragments=root.filter(b=>b.type==='moof');
+        // A browser may already produce conventional MP4. Inspect durations and codecs.
+        if(!fragments.length){
+          const video=tracks.find(t=>t.type==='vide');
+          const duration=src[video.mdhd.data]===1?long(video.mdhd.data+24):num(video.mdhd.data+16);
+          if(duration/video.scale<minVideoSeconds)throw Error('incomplete');
+          return new Blob([src],{type:'video/mp4'});
+        }
+        const trex=children(find(m,'mvex')).filter(b=>b.type==='trex');
+        for(const moof of fragments){
+          let implicitBase=moof.start;
+          for(const traf of children(moof).filter(b=>b.type==='traf')){
+            const a=children(traf),tfhd=find(a,'tfhd'),f=num(tfhd.data)&0xffffff;
+            const t=tracks.find(t=>t.id===num(tfhd.data+4));if(!t)throw Error('mp4');
+            const def=trex.find(b=>num(b.data+4)===t.id);if(!def)throw Error('mp4');
+            let p=tfhd.data+8,base=f&1?long(p):(f&0x20000?moof.start:implicitBase);
+            if(f&1)p+=8;
+            const description=f&2?num(p):num(def.data+8);if(f&2)p+=4;
+            if(description!==1)throw Error('mp4');
+            const dd=f&8?num(p):num(def.data+12);if(f&8)p+=4;
+            const ds=f&16?num(p):num(def.data+16);if(f&16)p+=4;
+            const df=f&32?num(p):num(def.data+20);
+            const td=a.find(b=>b.type==='tfdt');
+            const last=t.samples.at(-1);
+            let dts=td?(src[td.data]?long(td.data+4):num(td.data+4)):(last?last.dts+last.duration:0),offset=base;
+            for(const trun of a.filter(b=>b.type==='trun')){
+              const flags=num(trun.data)&0xffffff,v=src[trun.data],n=num(trun.data+4);
+              let q=trun.data+8,firstFlags=null;
+              if(flags&1){offset=base+signed(q);q+=4}
+              if(flags&4){firstFlags=num(q);q+=4}
+              for(let i=0;i<n;i++){
+                const duration=flags&0x100?num(q):dd;if(flags&0x100)q+=4;
+                const size=flags&0x200?num(q):ds;if(flags&0x200)q+=4;
+                const sampleFlags=flags&0x400?num(q):(i===0&&firstFlags!==null?firstFlags:df);if(flags&0x400)q+=4;
+                const cto=flags&0x800?(v?signed(q):num(q)):0;if(flags&0x800)q+=4;
+                if(!duration||!size||offset<0||offset+size>src.length||q>trun.end)throw Error('mp4');
+                t.samples.push({dts,duration,size,offset,cto,sync:!(sampleFlags&0x10000)});
+                dts+=duration;offset+=size;
+              }
+            }
+            implicitBase=offset;
+          }
+        }
+        // Each track has its own clock. Preserve first timestamp and fragment gaps.
+        for(const t of tracks){
+          if(!t.scale||!t.samples.length)throw Error('mp4');
+          for(let i=1;i<t.samples.length;i++){
+            const dur=t.samples[i].dts-t.samples[i-1].dts;
+            if(dur<=0||dur/t.scale>5)throw Error('mp4');
+            t.samples[i-1].duration=dur;
+          }
+          t.start=t.samples[0].dts;
+          const end=t.samples.at(-1);
+          t.duration=end.dts+end.duration-t.start;
+          t.total=Math.ceil((t.start+t.duration)*movieScale/t.scale);
+          if(t.type==='vide'&&(t.duration/t.scale<minVideoSeconds||!t.samples[0].sync))throw Error('incomplete');
+        }
+        const u32=n=>{const a=new Uint8Array(4);new DataView(a.buffer).setUint32(0,n);return a};
+        const u16=n=>{const a=new Uint8Array(2);new DataView(a.buffer).setUint16(0,n);return a};
+        const join=(...parts)=>{const a=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let off=0;for(const p of parts){a.set(p,off);off+=p.length}return a};
+        const ascii=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+        const box=(name,...parts)=>join(u32(parts.reduce((n,p)=>n+p.length,8)),ascii(name),...parts);
+        const full=(name,version,...parts)=>box(name,u32(version<<24),...parts);
+        const arr=(...values)=>join(...values.map(u32));
+        const runs=(samples,field)=>{
+          const rows=[];for(const s of samples){const v=s[field],prev=rows.at(-1);if(prev&&prev[1]===v)prev[0]++;else rows.push([1,v])}
+          return [u32(rows.length),...rows.map(r=>arr(...r))];
+        };
+        // Group nearby samples into interleaved chunks for sequential/fast-start playback.
+        const chunks=[];
+        for(const t of tracks){
+          t.chunks=[];
+          for(let i=0;i<t.samples.length;){
+            const start=i,sec=t.samples[i].dts/t.scale;
+            do{i++}while(i<t.samples.length&&t.samples[i].dts/t.scale-sec<.5);
+            const c={t,sec,items:t.samples.slice(start,i),offset:0};
+            chunks.push(c);t.chunks.push(c);
+          }
+        }
+        chunks.sort((a,b)=>a.sec-b.sec|| (a.t.type==='vide'?-1:1));
+        // Reuse each original codec description and header; update all durations.
+        function header(b,kind,duration){
+          const a=raw(b),v=new DataView(a.buffer),p=b.data-b.start,version=a[p];
+          const off=kind==='tkhd'?(version?28:20):(version?24:16);
+          if(version)v.setBigUint64(p+off,BigInt(duration));else v.setUint32(p+off,duration);
+          return a;
+        }
+        function buildMoov(){
+          const movieDuration=Math.max(...tracks.map(t=>t.total));
+          const ordered=[...tracks].sort((a,b)=>a.type==='vide'?-1:1);
+          const ts=ordered.map(t=>{
+            const stsc=[];for(let i=0;i<t.chunks.length;i++){const n=t.chunks[i].items.length;if(!i||n!==t.chunks[i-1].items.length)stsc.push(arr(i+1,n,1))}
+            const key=t.samples.map((s,i)=>s.sync?i+1:0).filter(Boolean);
+            const tables=[
+              raw(t.stsd),full('stts',0,...runs(t.samples,'duration')),
+              full('stsc',0,u32(stsc.length),...stsc),
+              full('stsz',0,arr(0,t.samples.length),...t.samples.map(s=>u32(s.size))),
+              full('stco',0,u32(t.chunks.length),...t.chunks.map(c=>u32(c.offset)))
+            ];
+            if(t.type==='vide')tables.push(full('stss',0,u32(key.length),...key.map(u32)));
+            if(t.samples.some(s=>s.cto))tables.push(full('ctts',t.samples.some(s=>s.cto<0)?1:0,...runs(t.samples,'cto')));
+            const stbl=box('stbl',...tables);
+            const minf=box('minf',...t.mi.map(b=>b.type==='stbl'?stbl:raw(b)));
+            const mdia=box('mdia',...t.d.map(b=>b.type==='minf'?minf:b.type==='mdhd'?header(b,'mdhd',t.duration):raw(b)));
+            // A nonzero decode start is represented by a leading empty edit.
+            const edit=t.start?box('edts',full('elst',0,arr(2,Math.round(t.start*movieScale/t.scale),0xffffffff),u16(1),u16(0),
+              arr(Math.ceil(t.duration*movieScale/t.scale),0),u16(1),u16(0))):null;
+            return box('trak',header(t.tkhd,'tkhd',t.total),...(edit?[edit]:[]),mdia);
+          });
+          return box('moov',header(mvhd,'mvhd',movieDuration),...ts);
+        }
+        const ftyp=box('ftyp',ascii('isom'),u32(512),ascii('isomiso2avc1mp41'));
+        let meta=buildMoov(),pos=ftyp.length+meta.length+8;
+        const data=[];
+        for(const c of chunks){
+          c.offset=pos;
+          for(const s of c.items){data.push(src.subarray(s.offset,s.offset+s.size));pos+=s.size}
+        }
+        const mediaSize=pos-ftyp.length-meta.length;
+        meta=buildMoov();
+        return new Blob([ftyp,meta,u32(mediaSize),ascii('mdat'),...data],{type:'video/mp4'});
+      }
+      
+      const webmFallback=document.getElementById('webmFallback');
+      document.getElementById('saveMp4Btn').addEventListener('click',()=>exportBirthday(false,false));
+      webmFallback.addEventListener('click',()=>exportBirthday(false,true));
+      async function exportBirthday(retryMode,useWebm){
         if(!startFile('ဗီဒီယို ဖန်တီးနေပါတယ်။ ဒီစာမျက်နှာကို ဖွင့်ထားပေးပါ။'))return;
+        if(!useWebm)webmFallback.hidden=true;
         if(retryMode)pLbl.textContent='ဆုတောင်းစာအဆုံးထိ ပါအောင် ထပ်မံဖန်တီးနေပါတယ်…';
         const card={...state};
         let retryNeeded=false;
         let recAudioCtx,combined,recorder,frame,watchdog,interrupt;
         try {
           if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)throw Error('unsupported');
+          const h264Candidates=[
+            'video/mp4;codecs=avc1.42001f,mp4a.40.2',
+            'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
+            'video/mp4;codecs=avc1.4d001f,mp4a.40.2',
+            'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+            'video/mp4;codecs=h264,aac',
+            'video/mp4;codecs=avc1,mp4a.40.2'
+          ];
+          // A generic MP4 recorder can silently select VP9/Opus. Never offer
+          // that as a chat-compatible MP4; confirm the real sample types.
+          const mimeCandidates=useWebm?
+            ['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm']:
+            [...h264Candidates,'video/mp4'];
+          const chosenMime=mimeCandidates.find(m=>MediaRecorder.isTypeSupported?.(m));
+          if(!chosenMime)throw Error(useWebm?'unsupported':'codec');
+
           recAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
           await recAudioCtx.resume();
           if(document.hidden)throw Error('hidden');
@@ -1717,17 +1913,12 @@
           const stream=canvas.captureStream(fps);
           const [videoTrack]=stream.getVideoTracks();
           combined=new MediaStream([videoTrack,...audioDest.stream.getAudioTracks()]);
-          const mimeCandidates = [
-            'video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=h264,aac', 'video/mp4',
-            'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'
-          ];
-          const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
 
           const chunks = [];
           recorder = new MediaRecorder(combined, {
             ...(chosenMime ? { mimeType: chosenMime } : {}),
             videoKeyFrameIntervalDuration: 1000,
-            videoBitsPerSecond: retryMode?1400000:1950000, audioBitsPerSecond: 128000
+            videoBitsPerSecond: retryMode?1150000:1650000, audioBitsPerSecond: 128000
           });
           recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
@@ -2029,16 +2220,21 @@
             frame=requestAnimationFrame(renderLoop);
           });
           const mime=recorder.mimeType||chunks[0]?.type||chosenMime;
-          const blob=new Blob(chunks,{type:mime});
-          pLbl.textContent='ဆုတောင်းစာနဲ့ ပေးပို့သူအမည် ပါမပါ စစ်နေပါတယ်…';
+          const recorded=new Blob(chunks,{type:mime});
+          pLbl.textContent='ဗီဒီယိုဖိုင် စစ်ဆေးနေပါတယ်…';
+          const blob=useWebm?recorded:await normalizeChatMp4(recorded,TOTAL_SEC-.6);
           await checkEnding(blob,canvas,TOTAL_SEC);
-          saveFile(blob,mime.includes('mp4')?'mp4':'webm',card);
+          saveFile(blob,useWebm?'webm':'mp4',card);
+          if(useWebm)pLbl.textContent='✓ WebM ဖိုင် အသင့်ဖြစ်ပါပြီ။ Viber တွင် ဖိုင်အဖြစ်သာ ပေါ်နိုင်ပါတယ်။';
         }catch(err){
           const retryable=['incomplete','record'].includes(err.message) ||
             ['EncodingError','NotSupportedError'].includes(err.name);
           if(!retryMode && !document.hidden && retryable
               && Object.keys(card).every(key=>card[key]===state[key]))retryNeeded=true;
-          else fileError(err);
+          else{
+            fileError(err);
+            if(!useWebm)webmFallback.hidden=false;
+          }
         }
         finally{
           cancelAnimationFrame(frame);clearTimeout(watchdog);
@@ -2048,7 +2244,7 @@
           if(recAudioCtx)recAudioCtx.close().catch(()=>{});
           markBusy(false);
         }
-        if(retryNeeded)return exportBirthday(true);
+        if(retryNeeded)return exportBirthday(true,useWebm);
       }
 
       async function birthdayPicture(state){
