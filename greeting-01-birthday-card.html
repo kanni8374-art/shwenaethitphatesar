@@ -1669,7 +1669,7 @@
           recAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
           await recAudioCtx.resume();
           if(document.hidden)throw Error('hidden');
-          const COVER_HOLD=2.15, INTRO=COVER_HOLD+2.27, WISH_START=8.4;
+          const INTRO=2.85, WISH_START=8.4;
           const fps=retryMode?15:24;
           const W = 720, H = 960;
           const canvas = document.createElement('canvas');
@@ -1697,7 +1697,7 @@
           if(wishSize<17)throw Error('length');
           ctx.font='24px Padauk,sans-serif';
           const flowerLines=wrapLines(ctx,t.meaning,W-180);
-          // Cache the refracted background for the card.
+          // Pre-render blurred real flower layer once for ultra-fast 30fps Liquid Glass refraction!
           const blurCanvas = document.createElement('canvas');
           blurCanvas.width = W; blurCanvas.height = H;
           const bCtx = blurCanvas.getContext('2d');
@@ -1718,17 +1718,16 @@
           const [videoTrack]=stream.getVideoTracks();
           combined=new MediaStream([videoTrack,...audioDest.stream.getAudioTracks()]);
           const mimeCandidates = [
-            'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=h264,aac', 'video/mp4',
+            'video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=h264,aac', 'video/mp4',
             'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'
           ];
-          const choices=retryMode?['video/webm;codecs=vp8,opus',...mimeCandidates]:mimeCandidates;
-          const chosenMime = choices.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+          const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
 
           const chunks = [];
           recorder = new MediaRecorder(combined, {
             ...(chosenMime ? { mimeType: chosenMime } : {}),
             videoKeyFrameIntervalDuration: 1000,
-            videoBitsPerSecond: retryMode?1800000:3200000, audioBitsPerSecond: 128000
+            videoBitsPerSecond: retryMode?1400000:1950000, audioBitsPerSecond: 128000
           });
           recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
@@ -1777,110 +1776,68 @@
 
           const TOTAL_SEC = INTRO + WISH_START + Math.max(SCENE_DURATIONS[2]/1000, wishLines.length*1.2);
           const smooth=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
-          const glass=card.theme==='glass', neon=card.theme==='neon';
           const [paper,side,shade,ink,seal,foil]={
-            glass:['#ffffff50','#ffffff25','#28223d35','#ffffff','#d49e40','#fffbecb8'],
-            neon:['#673cb8dc','#405ad5c9','#281e76b8','#ffffff','#972df2','#8efaff'],
-            candy:['#fff1f5ee','#ffacc9c9','#ee729fb5','#79224c','#ed4088','#fffcf6']
+            glass:['#fff6de','#f5dfb4','#c9a774','#724617','#ac731d','#ffefc3'],
+            neon:['#642ba9','#513cd4','#272074','#ffffff','#8935ff','#7ffbff'],
+            candy:['#fff0f4','#ffb8cb','#ee799d','#812448','#e64079','#ffefec']
           }[card.theme];
-          // Cache the translucent envelope backing separately from the moving folds.
-          const liner=document.createElement('canvas');
-          liner.width=528;liner.height=352;
-          const lc=liner.getContext('2d');
-          lc.filter='blur(17px) saturate(155%)';
-          drawCoverImage(lc,flowerImg,-38,-38,604,428,50,112);
-          lc.filter='none';
-          const sheen=lc.createLinearGradient(0,0,480,352);
-          sheen.addColorStop(0,'#ffffff85');sheen.addColorStop(.38,'#ffffff13');
-          sheen.addColorStop(.7,'#ffffff00');sheen.addColorStop(1,'#ffffff54');
-          lc.fillStyle=sheen;lc.fillRect(0,0,528,352);
-          function opening(elapsed){
-            const time=elapsed-COVER_HOLD;
-            const fold=smooth(time/.91),rise=smooth((time-.67)/.94),fade=smooth((time-1.64)/.40);
+          function opening(time){
+            const fold=smooth((time-.58)/.91),rise=smooth((time-1.25)/.94),fade=smooth((time-2.22)/.40);
             ctx.save();
             ctx.globalAlpha=1-fade;
-            ctx.fillStyle='rgba(16,10,30,.29)';ctx.fillRect(0,0,W,H);
+            ctx.fillStyle='rgba(16,10,30,.32)';ctx.fillRect(0,0,W,H);
             ctx.textAlign='center';
             ctx.save();
-            ctx.globalAlpha*=1-smooth((time-.18)/.39);
-            ctx.shadowColor='#190c2999';ctx.shadowBlur=7;
-            ctx.fillStyle='#ffedc7';ctx.font='600 19px Georgia,serif';
-            ctx.fillText('S H W E   N A E   T H I T',360,166);
-            ctx.fillStyle='#fff';ctx.font='bold 26px "Noto Serif Myanmar",Padauk,serif';
-            ctx.fillText('မွေးနေ့ဆုတောင်း စာအိတ်လေး ရောက်ရှိလာပါပြီ',360,230,554);
-            ctx.restore();
-            ctx.translate(360,328+rise*69+Math.sin(elapsed*2.6)*4);
-            const scale=1+fade*.16;
+            ctx.globalAlpha*=1-smooth((time-.76)/.39);
+            ctx.shadowColor='#190c2977';ctx.shadowBlur=6;
+            ctx.fillStyle='#fff';ctx.font='600 19px Georgia,serif';
+            ctx.fillText('S H W E   N A E   T H I T',360,136);
+            ctx.font='italic 600 64px "Cormorant Garamond",Georgia,serif';
+            ctx.fillText('Happy Birthday',360,224);ctx.restore();
+            ctx.shadowBlur=0;
+            ctx.translate(360,356+rise*53+Math.sin(time*3)*4);
+            const scale=.965+.035*smooth(time/.65)+fade*.18;
             ctx.scale(scale,scale);
             const tri=(x,y,u,v,a,b,c1,c2)=>{
               const fill=ctx.createLinearGradient(x,y,a,b);fill.addColorStop(0,c1);fill.addColorStop(1,c2);
               ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineTo(a,b);ctx.closePath();
               ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=foil;ctx.stroke();
             };
-            ctx.save();ctx.shadowBlur=neon?32:38;ctx.shadowOffsetY=neon?0:20;
-            ctx.shadowColor=neon?'#28ddff9e':'#1e0c2788';
-            roundRectPath(ctx,-264,0,528,352,21);ctx.fillStyle=shade;ctx.fill();ctx.restore();
+            ctx.save();ctx.shadowBlur=35;ctx.shadowOffsetY=20;ctx.shadowColor='#1e0c275e';
+            roundRectPath(ctx,-264,0,528,352,16);ctx.fillStyle=shade;ctx.fill();ctx.restore();
             const angle=fold*Math.PI;
-            const tip=204*Math.cos(angle)/(1-.19*Math.sin(angle));
+            const tip=208*Math.cos(angle)/(1-.19*Math.sin(angle));
             if(tip<0)tri(-264,0,264,0,0,tip,shade,side);
-            ctx.save();roundRectPath(ctx,-264,0,528,352,21);ctx.clip();
-            ctx.globalAlpha*=glass ? .85 : .38;
-            ctx.drawImage(liner,-264,0);
-            ctx.restore();
-            ctx.save();
-            ctx.translate(0,18-180*rise);
-            roundRectPath(ctx,-242,0,484,318,15);
-            ctx.fillStyle=glass?'#ffffff21':neon?'#4d2c8b82':'#fff0f790';ctx.fill();
-            if(rise>0){
-              ctx.save();ctx.globalAlpha*=rise;
-              ctx.fillStyle=glass?'#68374a70':neon?'#502a96ee':'#ffe0eeed';ctx.fill();ctx.restore();
-            }
-            ctx.lineWidth=2;ctx.strokeStyle=foil;ctx.stroke();
+            ctx.save();roundRectPath(ctx,-264,0,528,352,16);ctx.clip();
+            ctx.fillStyle=shade;ctx.fillRect(-264,0,528,352);ctx.restore();
             if(fold>.48){
-              ctx.globalAlpha*=smooth((fold-.48)/.4);
-              ctx.shadowColor=glass?'#28142d':'#0006';ctx.shadowBlur=8;
+              ctx.save();ctx.translate(0,17-169*rise);
+              ctx.shadowColor='#0004';ctx.shadowBlur=18;
+              roundRectPath(ctx,-232,0,464,315,14);ctx.fillStyle=paper;ctx.fill();ctx.shadowBlur=0;
+              roundRectPath(ctx,-218,13,436,289,10);ctx.strokeStyle=foil;ctx.lineWidth=3;ctx.stroke();
               ctx.fillStyle=ink;ctx.font='italic 600 45px "Cormorant Garamond",Georgia,serif';
-              ctx.fillText('Happy Birthday',0,73);
-              ctx.font='bold 31px "Noto Serif Myanmar",serif';ctx.fillText(card.name,0,133,395);
-            }
-            ctx.restore();
-            ctx.save();roundRectPath(ctx,-264,0,528,352,21);ctx.clip();
-            tri(-264,0,-264,352,0,181,side,shade);
-            tri(264,0,264,352,0,181,side,shade);
-            tri(-275,360,275,360,0,161,side,paper);
-            if(tip>=0){
-              tri(-264,0,264,0,0,tip,paper,side);
-              ctx.save();
-              ctx.globalAlpha*=1-smooth(fold/.38);
-              ctx.fillStyle=ink;ctx.shadowColor=neon?'#60eaff':'#391526ce';ctx.shadowBlur=9;
-              ctx.font='italic 600 47px "Cormorant Garamond",Georgia,serif';
-              ctx.fillText('Happy Birthday',0,74,326);
-              ctx.shadowBlur=0;
-              roundRectPath(ctx,185,16,61,72,9);
-              ctx.fillStyle='#ffffff51';ctx.fill();ctx.strokeStyle=foil;ctx.stroke();
-              ctx.save();ctx.beginPath();ctx.arc(215.5,40,17,0,2*Math.PI);ctx.clip();
-              drawCoverImage(ctx,flowerImg,198.5,23,34,34,50,105);ctx.restore();
-              ctx.font='bold 15px Georgia,serif';ctx.fillStyle=neon?'#ffffff':'#50233c';
-              ctx.fillText(t.en,215.5,78);
+              ctx.fillText('Happy Birthday',0,82);
+              ctx.font='bold 31px "Noto Serif Myanmar",serif';ctx.fillText(card.name,0,146,395);
               ctx.restore();
             }
-            ctx.save();ctx.shadowColor=glass?'#241728':'#17042785';ctx.shadowBlur=8;ctx.shadowOffsetY=2;
-            const named=card.relation.endsWith(card.name);
-            ctx.fillStyle=ink;ctx.font='bold 22px Padauk,sans-serif';
-            if(!named)ctx.fillText(card.relation,0,268,385);
-            ctx.font='bold 31px "Noto Serif Myanmar",serif';ctx.fillText(card.name+' ထံသို့',0,named?301:317,440);
-            ctx.restore();ctx.restore();
-            roundRectPath(ctx,-264,0,528,352,21);ctx.strokeStyle=foil;ctx.lineWidth=2;ctx.stroke();
+            ctx.save();roundRectPath(ctx,-264,0,528,352,16);ctx.clip();
+            tri(-264,0,-264,352,28,207,side,shade);
+            tri(264,0,264,352,-28,207,side,shade);
+            tri(-284,366,284,366,0,148,side,paper);
+            if(tip>=0)tri(-264,0,264,0,0,tip,paper,side);
+            ctx.fillStyle=ink;ctx.font='bold 23px Padauk,sans-serif';ctx.fillText(card.relation,0,265,310);
+            ctx.font='bold 32px "Noto Serif Myanmar",serif';ctx.fillText(card.name,0,315,400);
+            ctx.restore();
+            roundRectPath(ctx,-264,0,528,352,16);ctx.strokeStyle=foil;ctx.lineWidth=2;ctx.stroke();
             if(fold<.32){
-              ctx.save();ctx.translate(0,195);const k=(1-smooth(fold/.32))*(1+.035*Math.sin(elapsed*5));ctx.scale(k,k);
-              const wax=ctx.createRadialGradient(-15,-19,1,0,0,47);
-              wax.addColorStop(0,neon?'#f89bff':'#fff5df');wax.addColorStop(.68,seal);
-              wax.addColorStop(1,glass?'#a07122':neon?'#5826ac':'#bf316c');
+              ctx.save();ctx.translate(0,188);const k=(1-smooth(fold/.32))*(1+.05*Math.sin(time*9));ctx.scale(k,k);
+              const wax=ctx.createRadialGradient(-14,-16,1,0,0,47);
+              wax.addColorStop(0,foil);wax.addColorStop(.7,seal);wax.addColorStop(1,shade);
               ctx.shadowBlur=18;ctx.shadowColor=seal;ctx.beginPath();ctx.arc(0,0,46,0,2*Math.PI);ctx.fillStyle=wax;ctx.fill();ctx.stroke();
-              ctx.fillStyle='#fff';ctx.font='40px Georgia,serif';ctx.fillText(neon?'✦':'♥',0,14);ctx.restore();
+              ctx.fillStyle='#fff';ctx.font='42px Georgia,serif';ctx.fillText('♥',0,15);ctx.restore();
             }
             for(let i=0;i<16;i++){
-              const q=(time-.54-i%5*.105)/1.23;
+              const q=(time-1.12-i%5*.105)/1.23;
               if(q<=0||q>=1)continue;
               ctx.save();ctx.globalAlpha*=(1-smooth((q-.63)/.37))*smooth(q*9);
               ctx.translate((i%2?1:-1)*(88+q*(150+i%6*21)+16*Math.sin(i+q*6)),36-q*(165+i%4*60));
@@ -2066,7 +2023,9 @@
                 else recorder.stop();
               }catch(e){reject(e)}
             }
-            recorder.start(1000);
+            // A timeslice makes Chromium emit the MP4 header before it knows
+            // the movie duration. Finalize once so chat apps can read it.
+            recorder.start();
             frame=requestAnimationFrame(renderLoop);
           });
           const mime=recorder.mimeType||chunks[0]?.type||chosenMime;
