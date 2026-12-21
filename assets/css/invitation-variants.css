@@ -1,0 +1,161 @@
+.variant-page {
+  margin: 0;
+  font: 400 1rem/1.85 "Noto Sans Myanmar", Padauk, sans-serif;
+  color: var(--inv-ink);
+  background: var(--inv-bg);
+}
+.variant-page [hidden], .variant-page .hidden, .variant-cover.hidden { display: none !important; }
+.variant-page .flex { display: flex; }
+.variant-page * { box-sizing: border-box; }
+.variant-page h1, .variant-page h2, .variant-cover h1 {
+  margin: 0;
+  color: var(--inv-primary);
+  font-family: "Noto Serif Myanmar", TharLon, Padauk, serif;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.variant-page h1 { font-size: clamp(1.8rem, 7.6vw, 2.75rem); }
+.variant-page h2 { font-size: clamp(1.25rem, 5.2vw, 1.7rem); }
+.variant-page p { margin: 0; }
+.variant-page button:not(.gallery-thumb), .variant-action {
+  font: inherit;
+  padding: .56rem 1rem;
+  border: 1px solid var(--inv-accent);
+  border-radius: 4px;
+  line-height: 1.7;
+  text-decoration: none;
+  color: var(--inv-primary);
+  background: var(--inv-card);
+  cursor: pointer;
+}
+.variant-page :focus-visible, .variant-cover :focus-visible { outline: 3px solid var(--inv-accent); outline-offset: 4px; }
+.variant-page .variant-primary, .variant-cover .variant-primary {
+  color: white; background: var(--inv-primary); border-color: var(--inv-primary);
+}
+.variant-cover {
+  position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: grid;
+  place-items: center; isolation: isolate; padding: 20px 12px;
+  background: color-mix(in srgb, var(--inv-bg), var(--inv-primary) 12%);
+}
+.variant-cover-stage {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center;
+  min-height: min(740px, max(570px, calc(100svh - 40px))); width: min(100%, 440px);
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--inv-bg); box-shadow: 0 22px 65px #18140935;
+  border: 1px solid color-mix(in srgb, var(--inv-primary), transparent 73%);
+}
+.variant-cover-art, .variant-reveal-flap {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; z-index: -2; pointer-events: none;
+}
+.variant-reveal-flap { z-index: -1; clip-path: polygon(0 25%, 100% 25%, 50% 54%); transform-origin: 50% 25%; }
+.variant-cover-copy {
+  margin: 0; padding: 1.38rem 1rem 2rem;
+  background: linear-gradient(var(--inv-bg), color-mix(in srgb, var(--inv-bg), transparent 27%), transparent);
+}
+.variant-cover-copy h1 { font-size: clamp(1.45rem, 6.8vw, 2.15rem); }
+.variant-cover-copy p, .variant-cover-actions p { margin: 0; }
+.variant-cover-actions {
+  display: grid; justify-items: center; gap: .45rem; padding: 2.45rem 1rem 1.15rem;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--inv-bg), transparent 12%) 35%, var(--inv-bg));
+}
+.variant-cover button.variant-action { font: inherit; cursor: pointer; }
+.ribbon .variant-cover-stage, .ribbon .variant-action, .ribbon button:not(.gallery-thumb) { border-radius: 22px; }
+.ribbon .variant-cover-stage { border-radius: 24px 24px 8px 8px; }
+.variant-open-hotspot {
+  position: relative; grid-row: 2; align-self: stretch; background: transparent !important;
+  border: 0 !important; color: inherit; cursor: pointer;
+}
+.variant-open-hotspot #sealStage { position: absolute; inset: 50% auto auto 50%; }
+.variant-cover.opened { opacity: 0; transition: opacity .29s ease .12s; pointer-events: none; }
+.variant-cover.opened .variant-reveal-flap { animation: variant-flap .42s ease-out both; }
+@keyframes variant-flap { to { transform: perspective(500px) rotateX(135deg); opacity: .15; } }
+.variant-card {
+  width: min(100%, 576px); margin: 0 auto; overflow: clip;
+  min-height: 100vh; background: var(--inv-card); box-shadow: 0 10px 70px #2619091f;
+}
+.variant-detail, .variant-family-picker { padding: clamp(1.4rem, 6vw, 2.4rem); text-align: center; }
+.variant-detail + .variant-detail { border-top: 1px solid var(--hairline); }
+.variant-detail h2 { margin-bottom: .82rem; }
+.variant-detail p + p { margin-top: .7rem; }
+.variant-detail .variant-action { display: inline-block; margin-top: .9rem; }
+.variant-kicker { font-weight: 700; font-size: .83rem; color: var(--inv-accent); }
+.variant-content-title { display: grid; gap: .55rem; align-content: center; }
+.variant-hero { width: 100%; aspect-ratio: 4/5; display: block; object-fit: cover; object-position: 50% 39%; }
+.variant-crest {
+  position: relative; display: grid; place-items: center; width: min(100% - 28px, 395px);
+  min-height: 290px; margin: 18px auto 0; padding: 38px 32px;
+  border: 1px solid var(--inv-accent-soft); border-radius: 50% 50% 42% 42% / 46% 46% 54% 54%;
+  background: radial-gradient(ellipse at 10% 90%, color-mix(in srgb, var(--inv-accent-soft), transparent 68%), transparent 46%),
+    radial-gradient(ellipse at 98% 15%, color-mix(in srgb, var(--inv-accent-soft), transparent 63%), transparent 42%), var(--inv-card);
+  text-align: center;
+}
+.variant-ornament { color: var(--inv-accent); font-size: 1.15rem; letter-spacing: .15em; }
+.variant-ampersand { display: block; font-size: .5em; margin: .32rem; }
+.variant-titlebar { padding: 1.45rem 1rem; text-align: center; background: var(--inv-bg); }
+.variant-timegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .36rem; margin: 1rem 0; }
+.variant-timegrid > div { padding: .65rem .2rem; border: 1px solid var(--hairline); background: var(--inv-bg); font-size: .75rem; }
+.variant-timegrid strong { display: block; font-size: 1.25rem; color: var(--inv-primary); }
+.variant-gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(76%, 280px); gap: .7rem;
+  overflow-x: auto; padding: .3rem .35rem .85rem; scroll-snap-type: x mandatory;
+}
+.variant-gallery .gallery-thumb { display: block; padding: 0; background: var(--inv-bg); border: 1px solid var(--hairline); scroll-snap-align: center; border-radius: 16px; overflow: hidden; cursor: zoom-in; }
+.variant-gallery img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.variant-form { display: grid; gap: .7rem; text-align: start; }
+.variant-form label { display: grid; }
+.variant-form input, .variant-form select, .variant-form textarea {
+  font: inherit; width: 100%; border: 1px solid var(--inv-accent-soft); border-radius: 6px;
+  color: var(--inv-ink); background: #fff; padding: .55rem .65rem;
+}
+.variant-form textarea { resize: vertical; }
+.variant-giftbox > summary { cursor: pointer; color: var(--inv-primary); font-weight: 700; }
+.variant-giftbox[open] p { animation: variant-gift .32s ease both; padding-top: .6rem; }
+@keyframes variant-gift { from { opacity: 0; transform: translateY(.4rem); } }
+.variant-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
+.variant-links a { color: var(--inv-primary); }
+.variant-links a[aria-current] { text-decoration-thickness: 2px; font-weight: 700; }
+.variant-footer { padding: 1.75rem; text-align: center; background: var(--inv-bg); }
+.variant-lightbox {
+  position: fixed; inset: 0; z-index: 50; flex-direction: column; gap: .8rem;
+  padding: 1rem; align-items: center; justify-content: center; background: #15120ee8;
+}
+.variant-lightbox img { max-width: 100%; max-height: 78svh; object-fit: contain; }
+.variant-toast { position: fixed; z-index: 65; bottom: 16px; left: 50%; translate: -50%; padding: .65rem 1rem; border-radius: 6px; color: #fff; background: var(--inv-primary); }
+@media (prefers-reduced-motion: reduce) {
+  .variant-cover.opened { transition: none; }
+  .variant-cover.opened .variant-reveal-flap, .variant-giftbox[open] p { animation: none; }
+}
+.seal .variant-content-title { position: relative; }
+.seal .variant-content-title .variant-titlebar {
+  z-index: 1; position: absolute; inset: auto 0 0; padding: 3rem 1rem 1.8rem;
+  background: linear-gradient(transparent, #18131be0 45%);
+}
+.seal .variant-titlebar h1, .seal .variant-titlebar .variant-kicker {
+  color: #fffaf0; text-shadow: 0 2px 8px #1a1110;
+}
+.seal .variant-titlebar h1 { font-size: clamp(1.4rem, 6.1vw, 2.2rem); }
+@media (max-width: 600px) {
+  .variant-cover { padding: 0; place-items: start stretch; }
+  .variant-cover .variant-cover-stage {
+    width: 100%; min-height: 100vh; min-height: 100svh;
+    border: 0; border-radius: 0; box-shadow: none;
+  }
+  .variant-cover-actions {
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom, 0px));
+  }
+  .variant-cover-copy {
+    padding-top: max(1.4rem, env(safe-area-inset-top, 0px));
+  }
+  .variant-card { width: 100%; box-shadow: none; }
+  .variant-content-title { min-height: 100vh; min-height: 100svh; }
+  .seal .variant-hero {
+    width: 100%; height: 100vh; height: 100svh; min-height: 0;
+    aspect-ratio: auto; object-position: 50% 42%;
+  }
+  .ribbon .variant-crest { min-height: min(360px, 88vw); margin-top: 0; }
+  .variant-page .seal .variant-cover-stage { border-radius: 0; }
+  .hub-variant-hero {
+    min-height: 100vh !important; min-height: 100svh !important; max-height: none !important;
+  }
+}

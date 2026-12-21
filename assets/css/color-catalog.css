@@ -1,0 +1,24 @@
+#new-colors {
+  display: grid; gap: 1rem; margin-bottom: 2.5rem; scroll-margin-top: 5rem;
+  font-family: "Noto Sans Myanmar", Padauk, sans-serif;
+}
+#new-colors h2, #new-colors h3 { line-height: 1.65; margin: 0; }
+#new-colors h2 { font-size: 1.35rem; color: #fff9ec; font-weight: 700; }
+#new-colors h3 { font-size: 1rem; font-weight: 700; color: #ffe7b6; }
+.color-family {
+  display: grid; gap: .75rem; border: 1px solid #e5b85b46; padding: clamp(.8rem, 3vw, 1.25rem);
+  border-radius: 18px; background: #082b22;
+}
+.color-family-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem; }
+.color-design-card { overflow: hidden; border-radius: 12px; border: 1px solid #e5b85b46; background: #061e18; }
+.color-design-image { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; }
+.color-design-image img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 42%; display: block; }
+.color-design-body { padding: .85rem; display: grid; gap: .55rem; }
+.color-design-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.color-design-links a {
+  display: inline-flex; align-items: center; min-height: 39px; padding: .24rem .6rem; border-radius: 8px;
+  border: 1px solid #e5b85b65; text-decoration: none; color: #ffe7b6; font-size: .89rem;
+}
+.color-design-links a:first-child { background: #efd08c; color: #26180c; }
+#new-colors a:focus-visible { outline: 3px solid #f5d27a; outline-offset: -3px; }
+@media(max-width: 710px) { .color-family-grid { grid-template-columns: 1fr; } .color-design-image img { aspect-ratio: 5/4; } }
