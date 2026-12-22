@@ -898,3 +898,144 @@
   setInterval(updateCountdown, 1000);
   if (window.lucide) window.lucide.createIcons();
 })();
+
+
+/* === SNT Animated Pre-Wedding Slide Gallery Controller (v24) === */
+(function initSntSlideGallery() {
+  function mountGallery(sec) {
+    if (!sec || sec.dataset.sntSlideMounted === '1') return;
+    const rawBtns = Array.from(sec.querySelectorAll('.gallery-thumb'));
+    if (rawBtns.length < 2) return;
+    const items = rawBtns.map((btn, idx) => {
+      const img = btn.querySelector('img');
+      return {
+        src: btn.dataset.src || img?.getAttribute('src') || '',
+        alt: img?.getAttribute('alt') || ('Pre-Wedding အမှတ်တရ ' + (idx + 1)),
+        caption: btn.dataset.caption || img?.getAttribute('alt') || 'မင်္ဂလာအမှတ်တရ Pre-Wedding ပုံရိပ်'
+      };
+    }).filter(it => it.src);
+    if (items.length < 2) return;
+
+    const container = rawBtns[0].parentElement;
+    if (!container) return;
+    sec.dataset.sntSlideMounted = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'snt-slide-gallery';
+    wrap.innerHTML = `
+      <div class="snt-sg-stage" role="region" aria-label="Pre-Wedding Animation Slide Gallery">
+        <div class="snt-sg-progress"><div class="snt-sg-progress-fill"></div></div>
+        <div class="snt-sg-topbar">
+          <span class="snt-sg-pill snt-sg-counter">01 / ${String(items.length).padStart(2, '0')}</span>
+          <button type="button" class="snt-sg-pill snt-sg-playbtn" aria-label="Slide ဖွင့်/ရပ်">⏸ Auto</button>
+        </div>
+        ${items.map((it, i) => `
+          <div class="snt-sg-slide${i === 0 ? ' is-active' : ''}" data-idx="${i}">
+            <img src="${it.src}" alt="${it.alt.replace(/"/g, '&quot;')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+          </div>
+        `).join('')}
+        <div class="snt-sg-scrim"></div>
+        <button type="button" class="snt-sg-nav snt-sg-prev" aria-label="ရှေ့ပုံ">‹</button>
+        <button type="button" class="snt-sg-nav snt-sg-next" aria-label="နောက်ပုံ">›</button>
+        <div class="snt-sg-caption">
+          <div class="snt-sg-caption-sub">✦ PRE-WEDDING MEMORIES ✦</div>
+          <div class="snt-sg-caption-txt"></div>
+        </div>
+      </div>
+      <div class="snt-sg-strip" role="tablist" aria-label="ဓာတ်ပုံရွေးချယ်ရန်">
+        ${items.map((it, i) => `
+          <button type="button" class="snt-sg-thumb${i === 0 ? ' is-active' : ''}" data-idx="${i}" aria-label="ပုံ ${i + 1}">
+            <img src="${it.src}" alt="${it.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">
+          </button>
+        `).join('')}
+      </div>
+    `;
+    container.replaceWith(wrap);
+
+    const slides = Array.from(wrap.querySelectorAll('.snt-sg-slide'));
+    const thumbs = Array.from(wrap.querySelectorAll('.snt-sg-thumb'));
+    const counter = wrap.querySelector('.snt-sg-counter');
+    const captionTxt = wrap.querySelector('.snt-sg-caption-txt');
+    const progFill = wrap.querySelector('.snt-sg-progress-fill');
+    const playBtn = wrap.querySelector('.snt-sg-playbtn');
+    const stageEl = wrap.querySelector('.snt-sg-stage');
+    const stripEl = wrap.querySelector('.snt-sg-strip');
+
+    let cur = 0, playing = true, elapsed = 0;
+    const DURATION = 4500, TICK = 80;
+    let timer = null;
+
+    function show(nextIdx) {
+      const prev = cur;
+      cur = (nextIdx + items.length) % items.length;
+      slides.forEach((s, i) => {
+        s.classList.remove('is-active', 'is-prev');
+        if (i === cur) s.classList.add('is-active');
+        else if (i === prev && prev !== cur) s.classList.add('is-prev');
+      });
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === cur));
+      if (thumbs[cur] && stripEl) {
+        const left = thumbs[cur].offsetLeft - (stripEl.clientWidth / 2) + (thumbs[cur].clientWidth / 2);
+        stripEl.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      captionTxt.textContent = items[cur].caption;
+      elapsed = 0;
+      progFill.style.width = '0%';
+    }
+
+    function startLoop() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!playing || document.hidden) return;
+        elapsed += TICK;
+        progFill.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+        if (elapsed >= DURATION) show(cur + 1);
+      }, TICK);
+    }
+
+    wrap.querySelector('.snt-sg-prev').addEventListener('click', (e) => { e.stopPropagation(); show(cur - 1); });
+    wrap.querySelector('.snt-sg-next').addEventListener('click', (e) => { e.stopPropagation(); show(cur + 1); });
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ Auto' : '▶ Play';
+    });
+    thumbs.forEach(t => t.addEventListener('click', () => show(Number(t.dataset.idx))));
+
+    // Touch swipe support
+    let sx = 0, sy = 0;
+    stageEl.addEventListener('touchstart', (e) => {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        show(dx < 0 ? cur + 1 : cur - 1);
+      }
+    }, { passive: true });
+
+    // Click stage to open Lightbox if present
+    stageEl.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const lb = document.getElementById('lightboxModal');
+      const lbImg = document.getElementById('lightboxImg');
+      if (lb && lbImg) {
+        lbImg.src = items[cur].src;
+        lbImg.alt = items[cur].alt;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+    });
+
+    show(0);
+    startLoop();
+  }
+
+  function run() {
+    document.querySelectorAll('#sec-gallery').forEach(mountGallery);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();

@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="assets/css/utilities.css" />
   <script defer src="assets/js/icons.js"></script>
-  <link rel="stylesheet" href="assets/css/core.css?v=20" />
+  <link rel="stylesheet" href="assets/css/core.css?v=21" />
   <style>
     :root {
       --inv-bg: #E6D8C0;
@@ -55,7 +55,7 @@
     <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w04/open.webp" /><img src="assets/wedding-refresh/w04/open.webp" width="810" height="1080" alt="" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none" /></picture>
     <!-- Centered Portrait Invitation Card: Full-screen on mobile, refined 420px card on desktop so faces are NEVER cropped or covered! -->
     <div class="relative w-full h-full sm:max-w-[420px] sm:h-[94vh] sm:max-h-[800px] sm:rounded-[28px] flex flex-col justify-between p-4 sm:p-5 text-center text-[#FFF9EE] overflow-hidden bg-black shadow-2xl sm:border sm:border-[#DFC07D]/40">
-      <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w04/open.webp" /><img src="assets/wedding-refresh/w04/open.webp" width="810" height="1080" alt="မင်္ဂလာဖိတ်စာ စာအိတ်" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[50%_18%] animate-kenburns" /></picture>
+      <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w04/open.webp" /><img src="assets/wedding-refresh/w04/open.webp" width="810" height="1080" alt="မင်္ဂလာဖိတ်စာ စာအိတ်" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[50%_10%] animate-kenburns" /></picture>
       <!-- Tight bottom-only gradient scrim: keeps faces 100% bright and unobstructed in upper 62% -->
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.42) 0%, rgba(16,4,7,0.0) 18%, rgba(16,4,7,0.0) 54%, rgba(16,4,7,0.78) 75%, rgba(12,3,6,0.96) 100%);"></div>
       <div class="absolute inset-3 rounded-2xl border border-[#DFC07D]/45 pointer-events-none"></div>
@@ -130,10 +130,10 @@
   <!-- Main Invitation Content -->
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
     <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
-    <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <video id="heroVideo" src="assets/wedding-refresh/w04/hero.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_22%]" muted loop playsinline preload="auto" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
-      <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w04/hero.webp" /><img id="heroFallbackImg" src="assets/wedding-refresh/w04/hero.webp" width="810" height="1080" alt="ဆင်စွယ်နှင့် ရှန်ပိန်" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" /></picture>
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
+    <header class="sticky top-0 z-30 h-[43vh] min-h-[295px] max-h-[400px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
+      <video id="heroVideo" src="assets/wedding-refresh/w04/hero.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_10%]" muted loop playsinline preload="auto" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
+      <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w04/hero.webp" /><img id="heroFallbackImg" src="assets/wedding-refresh/w04/hero.webp" width="810" height="1080" alt="ဆင်စွယ်နှင့် ရှန်ပိန်" class="w-full h-full object-cover object-[50%_10%] animate-kenburns" /></picture>
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.12) 0%, rgba(16,4,7,0.03) 48%, rgba(16,4,7,0.72) 80%, rgba(16,4,7,0.95) 100%);"></div>
 
       <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
@@ -332,11 +332,16 @@
           <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အမှတ်တရ ဓာတ်ပုံများ</h3>
         </div>
         <div class="wedding-media-board">
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/hero.webp"><img src="assets/wedding-refresh/w04/hero.webp" alt="ဖိတ်စာ၏ အဓိကပုံ" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/open.webp"><img src="assets/wedding-refresh/w04/open.webp" alt="စာအိတ်" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/venue.webp"><img src="assets/wedding-refresh/w04/venue.webp" alt="ပွဲနေရာ အပြင်အဆင်" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/detail.webp"><img src="assets/wedding-refresh/w04/detail.webp" alt="အနီးကပ် အပြင်အဆင်" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/outro.webp"><img src="assets/wedding-refresh/w04/outro.webp" alt="အဆုံးသတ် ဖိတ်စာကတ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/hero.webp" data-caption="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်"><img src="assets/wedding-refresh/w04/hero.webp" alt="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w07/hero.webp" data-caption="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့"><img src="assets/wedding-refresh/w07/hero.webp" alt="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w08/hero.webp" data-caption="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ"><img src="assets/wedding-refresh/w08/hero.webp" alt="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w09/hero.webp" data-caption="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး"><img src="assets/wedding-refresh/w09/hero.webp" alt="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w14/hero.webp" data-caption="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး"><img src="assets/wedding-refresh/w14/hero.webp" alt="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w12/hero.webp" data-caption="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်"><img src="assets/wedding-refresh/w12/hero.webp" alt="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w11/hero.webp" data-caption="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း"><img src="assets/wedding-refresh/w11/hero.webp" alt="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/venue.webp" data-caption="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ"><img src="assets/wedding-refresh/w04/venue.webp" alt="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/detail.webp" data-caption="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု"><img src="assets/wedding-refresh/w04/detail.webp" alt="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/outro.webp" data-caption="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်"><img src="assets/wedding-refresh/w04/outro.webp" alt="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်" loading="lazy" decoding="async"></button>
         </div>
         <details class="wedding-reel">
           <summary>ဒီဇိုင်းဗီဒီယို ကြည့်ရန်</summary>

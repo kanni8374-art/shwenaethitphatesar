@@ -245,7 +245,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 24%;
+      object-position: 50% 10%;
     }
     #heroVideo {
       opacity: 0;
@@ -978,6 +978,196 @@
       0%, 62% { left: -75%; }
       100% { left: 135%; }
     }
+  
+
+/* === SNT Animated Pre-Wedding Slide Gallery (v21) === */
+.snt-slide-gallery {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--inv-card, rgba(255,255,255,0.92));
+  border: 1.5px solid var(--inv-accent-soft, rgba(212,175,55,0.45));
+  box-shadow: 0 18px 42px -16px rgba(20,10,8,0.32);
+  padding: 12px;
+}
+.snt-sg-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 460px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #140c0a;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.snt-sg-progress {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3.5px;
+  background: rgba(255,255,255,0.22);
+  z-index: 12;
+  overflow: hidden;
+}
+.snt-sg-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--inv-accent-soft, #F5D78E), var(--inv-accent, #C89632));
+  transition: width 0.1s linear;
+}
+.snt-sg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06) translateX(18px);
+  transition: opacity 0.75s cubic-bezier(.22,.61,.36,1), transform 0.85s cubic-bezier(.22,.61,.36,1);
+  pointer-events: none;
+  z-index: 1;
+}
+.snt-sg-slide.is-active {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  pointer-events: auto;
+  z-index: 3;
+}
+.snt-sg-slide.is-prev {
+  opacity: 0;
+  transform: scale(0.97) translateX(-18px);
+  z-index: 2;
+}
+.snt-sg-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+  will-change: transform;
+}
+.snt-sg-slide.is-active img {
+  animation: sntSgKenBurns 6.5s ease-out forwards;
+}
+@keyframes sntSgKenBurns {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.08); }
+}
+.snt-sg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12,6,4,0.28) 0%, rgba(12,6,4,0) 26%, rgba(12,6,4,0) 62%, rgba(12,6,4,0.82) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+.snt-sg-topbar {
+  position: absolute;
+  top: 12px; left: 12px; right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+.snt-sg-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(15,8,6,0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,235,190,0.32);
+  color: #FFF7E6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.snt-sg-playbtn {
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.snt-sg-playbtn:hover { background: rgba(15,8,6,0.78); transform: scale(1.04); }
+.snt-sg-caption {
+  position: absolute;
+  left: 14px; right: 14px; bottom: 13px;
+  z-index: 10;
+  color: #FFF9EE;
+  text-align: center;
+  pointer-events: none;
+}
+.snt-sg-caption-sub {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #F6DC9E;
+  margin-bottom: 2px;
+}
+.snt-sg-caption-txt {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.75);
+}
+.snt-sg-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 36px; height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,235,190,0.42);
+  background: rgba(15,8,6,0.48);
+  backdrop-filter: blur(6px);
+  color: #FFF8E7;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.snt-sg-nav:hover { background: rgba(15,8,6,0.78); transform: translateY(-50%) scale(1.08); }
+.snt-sg-prev { left: 10px; }
+.snt-sg-next { right: 10px; }
+.snt-sg-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 11px 2px 3px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.snt-sg-strip::-webkit-scrollbar { display: none; }
+.snt-sg-thumb {
+  flex: 0 0 60px;
+  height: 74px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.58;
+  transform: scale(0.95);
+  transition: all 0.28s cubic-bezier(.22,.61,.36,1);
+  padding: 0;
+  background: #1a1210;
+  cursor: pointer;
+}
+.snt-sg-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.snt-sg-thumb.is-active {
+  opacity: 1;
+  transform: scale(1.04);
+  border-color: var(--inv-accent, #C89632);
+  box-shadow: 0 6px 16px -4px rgba(182,139,53,0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .snt-sg-slide.is-active img { animation: none; }
+}
+
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
   <link rel="stylesheet" href="assets/css/wedding-media-refresh.css">
@@ -1207,7 +1397,20 @@
             <source src="assets/wedding-refresh/w18/preview.mp4" type="video/mp4">
           </video>
         </details>
-      </section>
+      
+        <div class="wedding-media-board">
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w18/hero.webp" data-caption="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်"><img src="assets/wedding-refresh/w18/hero.webp" alt="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w03/hero.webp" data-caption="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့"><img src="assets/wedding-refresh/w03/hero.webp" alt="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w19/hero.webp" data-caption="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ"><img src="assets/wedding-refresh/w19/hero.webp" alt="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/hero.webp" data-caption="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး"><img src="assets/wedding-refresh/w04/hero.webp" alt="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w15/hero.webp" data-caption="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး"><img src="assets/wedding-refresh/w15/hero.webp" alt="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w16/hero.webp" data-caption="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်"><img src="assets/wedding-refresh/w16/hero.webp" alt="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w05/hero.webp" data-caption="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း"><img src="assets/wedding-refresh/w05/hero.webp" alt="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w18/venue.webp" data-caption="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ"><img src="assets/wedding-refresh/w18/venue.webp" alt="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w18/detail.webp" data-caption="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု"><img src="assets/wedding-refresh/w18/detail.webp" alt="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w18/outro.webp" data-caption="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်"><img src="assets/wedding-refresh/w18/outro.webp" alt="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်" loading="lazy" decoding="async"></button>
+        </div>
+</section>
 
       <!-- INTERACTIVE APPLAUSE + VIP GUIDE -->
       <section class="lux-card card-royal reveal-up" style="text-align:center;">
@@ -1588,5 +1791,147 @@
       if (!event.currentTarget.open) event.currentTarget.querySelector('video').pause();
     });
   </script>
+
+  <script>
+/* === SNT Animated Pre-Wedding Slide Gallery Controller (v24) === */
+(function initSntSlideGallery() {
+  function mountGallery(sec) {
+    if (!sec || sec.dataset.sntSlideMounted === '1') return;
+    const rawBtns = Array.from(sec.querySelectorAll('.gallery-thumb'));
+    if (rawBtns.length < 2) return;
+    const items = rawBtns.map((btn, idx) => {
+      const img = btn.querySelector('img');
+      return {
+        src: btn.dataset.src || img?.getAttribute('src') || '',
+        alt: img?.getAttribute('alt') || ('Pre-Wedding အမှတ်တရ ' + (idx + 1)),
+        caption: btn.dataset.caption || img?.getAttribute('alt') || 'မင်္ဂလာအမှတ်တရ Pre-Wedding ပုံရိပ်'
+      };
+    }).filter(it => it.src);
+    if (items.length < 2) return;
+
+    const container = rawBtns[0].parentElement;
+    if (!container) return;
+    sec.dataset.sntSlideMounted = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'snt-slide-gallery';
+    wrap.innerHTML = `
+      <div class="snt-sg-stage" role="region" aria-label="Pre-Wedding Animation Slide Gallery">
+        <div class="snt-sg-progress"><div class="snt-sg-progress-fill"></div></div>
+        <div class="snt-sg-topbar">
+          <span class="snt-sg-pill snt-sg-counter">01 / ${String(items.length).padStart(2, '0')}</span>
+          <button type="button" class="snt-sg-pill snt-sg-playbtn" aria-label="Slide ဖွင့်/ရပ်">⏸ Auto</button>
+        </div>
+        ${items.map((it, i) => `
+          <div class="snt-sg-slide${i === 0 ? ' is-active' : ''}" data-idx="${i}">
+            <img src="${it.src}" alt="${it.alt.replace(/"/g, '&quot;')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+          </div>
+        `).join('')}
+        <div class="snt-sg-scrim"></div>
+        <button type="button" class="snt-sg-nav snt-sg-prev" aria-label="ရှေ့ပုံ">‹</button>
+        <button type="button" class="snt-sg-nav snt-sg-next" aria-label="နောက်ပုံ">›</button>
+        <div class="snt-sg-caption">
+          <div class="snt-sg-caption-sub">✦ PRE-WEDDING MEMORIES ✦</div>
+          <div class="snt-sg-caption-txt"></div>
+        </div>
+      </div>
+      <div class="snt-sg-strip" role="tablist" aria-label="ဓာတ်ပုံရွေးချယ်ရန်">
+        ${items.map((it, i) => `
+          <button type="button" class="snt-sg-thumb${i === 0 ? ' is-active' : ''}" data-idx="${i}" aria-label="ပုံ ${i + 1}">
+            <img src="${it.src}" alt="${it.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">
+          </button>
+        `).join('')}
+      </div>
+    `;
+    container.replaceWith(wrap);
+
+    const slides = Array.from(wrap.querySelectorAll('.snt-sg-slide'));
+    const thumbs = Array.from(wrap.querySelectorAll('.snt-sg-thumb'));
+    const counter = wrap.querySelector('.snt-sg-counter');
+    const captionTxt = wrap.querySelector('.snt-sg-caption-txt');
+    const progFill = wrap.querySelector('.snt-sg-progress-fill');
+    const playBtn = wrap.querySelector('.snt-sg-playbtn');
+    const stageEl = wrap.querySelector('.snt-sg-stage');
+    const stripEl = wrap.querySelector('.snt-sg-strip');
+
+    let cur = 0, playing = true, elapsed = 0;
+    const DURATION = 4500, TICK = 80;
+    let timer = null;
+
+    function show(nextIdx) {
+      const prev = cur;
+      cur = (nextIdx + items.length) % items.length;
+      slides.forEach((s, i) => {
+        s.classList.remove('is-active', 'is-prev');
+        if (i === cur) s.classList.add('is-active');
+        else if (i === prev && prev !== cur) s.classList.add('is-prev');
+      });
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === cur));
+      if (thumbs[cur] && stripEl) {
+        const left = thumbs[cur].offsetLeft - (stripEl.clientWidth / 2) + (thumbs[cur].clientWidth / 2);
+        stripEl.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      captionTxt.textContent = items[cur].caption;
+      elapsed = 0;
+      progFill.style.width = '0%';
+    }
+
+    function startLoop() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!playing || document.hidden) return;
+        elapsed += TICK;
+        progFill.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+        if (elapsed >= DURATION) show(cur + 1);
+      }, TICK);
+    }
+
+    wrap.querySelector('.snt-sg-prev').addEventListener('click', (e) => { e.stopPropagation(); show(cur - 1); });
+    wrap.querySelector('.snt-sg-next').addEventListener('click', (e) => { e.stopPropagation(); show(cur + 1); });
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ Auto' : '▶ Play';
+    });
+    thumbs.forEach(t => t.addEventListener('click', () => show(Number(t.dataset.idx))));
+
+    // Touch swipe support
+    let sx = 0, sy = 0;
+    stageEl.addEventListener('touchstart', (e) => {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        show(dx < 0 ? cur + 1 : cur - 1);
+      }
+    }, { passive: true });
+
+    // Click stage to open Lightbox if present
+    stageEl.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const lb = document.getElementById('lightboxModal');
+      const lbImg = document.getElementById('lightboxImg');
+      if (lb && lbImg) {
+        lbImg.src = items[cur].src;
+        lbImg.alt = items[cur].alt;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+    });
+
+    show(0);
+    startLoop();
+  }
+
+  function run() {
+    document.querySelectorAll('#sec-gallery').forEach(mountGallery);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+</script>
 </body>
 </html>
