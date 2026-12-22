@@ -7,7 +7,7 @@
   <title>မောင်နေဟိန်း နှင့် မလရောင် · ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</title>
   <meta property="og:title" content="✦ မောင်နေဟိန်း &amp; မလရောင် · မင်္ဂလာဖိတ်စာ" />
   <meta property="og:description" content="၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီ ၂၂ ရက် · ရန်ကုန်မြို့ (နမူနာ)" />
-  <meta property="og:image" content="https://www.shwenaethit.com/assets/img/editions/w20-og.jpg" />
+  <meta property="og:image" content="https://www.shwenaethit.com/assets/wedding-refresh/w20/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
@@ -131,13 +131,14 @@
     .kanote-body-prose { font-family: var(--inv-font-body) !important; font-size: var(--inv-body-size) !important; line-height: var(--inv-line-height) !important; text-align: var(--inv-text-align) !important; }
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
+  <link rel="stylesheet" href="assets/css/wedding-media-refresh.css">
 </head>
 <body class="min-h-screen edition edition-botanical">
   <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-[35] overflow-hidden"></div>
 
   <section id="invEnvelopeOverlay" class="envelope-overlay edition-cover" aria-label="မင်္ဂလာဖိတ်စာ မျက်နှာဖုံး">
     <div class="edition-card">
-      <img class="edition-cover-image" src="assets/img/editions/w20.webp" alt="စိမ်းနုရောင် အရွက်များကြားမှ သစ်ခွဖြူ" width="800" height="1000" fetchpriority="high">
+      <img class="edition-cover-image" src="assets/wedding-refresh/w20/open.webp" alt="မင်္ဂလာဖိတ်စာ စာအိတ်" width="800" height="1000" fetchpriority="high">
       <div class="edition-copy">
         <p class="edition-eyebrow">Wedding Invitation</p>
         <h1 class="edition-title">မောင်နေဟိန်း နှင့် မလရောင်</h1>
@@ -156,7 +157,8 @@
 
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color:var(--inv-bg);">
     <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color:var(--inv-accent-soft);">
-      <img src="assets/img/editions/w20.webp" alt="မောင်နေဟိန်း နှင့် မလရောင်" class="w-full h-full object-cover object-center animate-kenburns" />
+      <video id="heroVideo" src="assets/wedding-refresh/w20/hero.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_26%]" muted loop playsinline preload="metadata" aria-label="မင်္ဂလာဖိတ်စာ အဓိက ဗီဒီယို"></video>
+      <img id="heroFallbackImg" src="assets/wedding-refresh/w20/hero.webp" alt="မောင်နေဟိန်း နှင့် မလရောင်" class="w-full h-full object-cover object-[50%_26%] animate-kenburns" />
       <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(20,6,4,0.22) 0%,rgba(20,6,4,0.1) 42%,rgba(20,6,4,0.82) 82%,rgba(16,4,4,0.96) 100%);"></div>
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
         <h2 class="mm-name-crisp text-[18px] leading-[1.45] text-[#F9E3A6]">မောင်နေဟိန်း နှင့် မလရောင်</h2>
@@ -166,6 +168,7 @@
           <a href="#sec-schedule" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE]">အစီအစဉ်</a>
           
           
+          <a href="#sec-gallery" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE]">ဓာတ်ပုံ</a>
           <a href="#sec-rsvp" class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md border border-[#DFC07D]/40 text-[10.5px] font-bold text-[#FFF9EE]">RSVP</a>
         </nav>
       </div>
@@ -209,6 +212,22 @@
 
       
 
+      <section id="sec-gallery" class="wedding-media-gallery" style="scroll-margin-top:38vh">
+        <h3 class="font-mm-kanote">အမှတ်တရ ဓာတ်ပုံများ</h3>
+        <div class="wedding-media-board">
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w20/hero.webp"><img src="assets/wedding-refresh/w20/hero.webp" alt="ဖိတ်စာ၏ အဓိကပုံ" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w20/open.webp"><img src="assets/wedding-refresh/w20/open.webp" alt="စာအိတ်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w20/venue.webp"><img src="assets/wedding-refresh/w20/venue.webp" alt="ပွဲနေရာ အပြင်အဆင်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w20/detail.webp"><img src="assets/wedding-refresh/w20/detail.webp" alt="အနီးကပ် အပြင်အဆင်" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w20/outro.webp"><img src="assets/wedding-refresh/w20/outro.webp" alt="အဆုံးသတ် ဖိတ်စာကတ်" loading="lazy" decoding="async"></button>
+        </div>
+        <details class="wedding-reel">
+          <summary>ဒီဇိုင်းဗီဒီယို ကြည့်ရန်</summary>
+          <video controls playsinline preload="none" poster="assets/wedding-refresh/w20/open.webp" width="432" height="768" aria-label="မင်္ဂလာဖိတ်စာ ဒီဇိုင်းဗီဒီယို">
+            <source src="assets/wedding-refresh/w20/preview.mp4" type="video/mp4">
+          </video>
+        </details>
+      </section>
       <section id="sec-rsvp" class="rounded-2xl p-5 border space-y-4" style="scroll-margin-top:38vh;background-color:var(--inv-card);border-color:var(--hairline);">
         <div class="text-center space-y-1">
           <p class="font-en-serif text-[11px] tracking-[0.22em] uppercase" style="color:var(--inv-accent);">RSVP &amp; Wishes</p>
@@ -243,7 +262,7 @@
   <script>
     window.INV_CONFIG = {"id":"w20","particles":"emerald","dateIso":"2027-02-22T09:00:00+06:30","rsvpEmail":"","demo":true};
   </script>
-  <script src="assets/js/invitation.js?v=23"></script>
+  <script src="assets/js/invitation.js?v=24"></script>
   <script>
     (function(){
       const rsvpStatus = document.getElementById('rsvpStatus');
@@ -296,6 +315,11 @@
         else doCopy(getMsg());
       });
     })();
+  </script>
+  <script>
+    document.querySelector('.wedding-reel').addEventListener('toggle', event => {
+      if (!event.currentTarget.open) event.currentTarget.querySelector('video').pause();
+    });
   </script>
 </body>
 </html>

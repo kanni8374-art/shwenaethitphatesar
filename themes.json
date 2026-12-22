@@ -1,6 +1,6 @@
 {
   "studio": "ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "themes": [
     {
       "key": "w01",
@@ -15,19 +15,18 @@
       "soft": "#DFC07D",
       "ink": "#231915",
       "muted": "#6D5D53",
-      "hero": "assets/img/hero/w01_royal_gold_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w01_royal_gold_og.jpg",
+      "hero": "assets/wedding-refresh/w01/hero.webp",
+      "gal1": "assets/wedding-refresh/w01/hero.webp",
+      "gal2": "assets/wedding-refresh/w01/open.webp",
+      "og": "assets/wedding-refresh/w01/share.jpg",
       "gallery": [
-        "assets/img/gallery/w01_royal_gold_gal1.webp",
-        "assets/img/gallery/w01_royal_gold_gal2.webp",
-        "assets/img/hero/w01_royal_gold_hero.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+        "assets/wedding-refresh/w01/hero.webp",
+        "assets/wedding-refresh/w01/open.webp",
+        "assets/wedding-refresh/w01/venue.webp",
+        "assets/wedding-refresh/w01/detail.webp",
+        "assets/wedding-refresh/w01/outro.webp"
       ],
-      "video": "assets/videos/mobile/w01_royal_gold_video.mp4"
+      "video": "assets/wedding-refresh/w01/hero.mp4"
     },
     {
       "key": "w02",
@@ -42,19 +41,18 @@
       "soft": "#DEC589",
       "ink": "#1A241E",
       "muted": "#54655B",
-      "hero": "assets/img/hero/w02_emerald_twilight_hero.webp",
-      "gal1": "assets/img/gallery/w02_emerald_twilight_gal1.webp",
-      "gal2": "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-      "og": "assets/img/og/w02_emerald_twilight_og.jpg",
+      "hero": "assets/wedding-refresh/w02/hero.webp",
+      "gal1": "assets/wedding-refresh/w02/hero.webp",
+      "gal2": "assets/wedding-refresh/w02/open.webp",
+      "og": "assets/wedding-refresh/w02/share.jpg",
       "gallery": [
-        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-        "assets/img/hero/w02_emerald_twilight_hero.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+        "assets/wedding-refresh/w02/hero.webp",
+        "assets/wedding-refresh/w02/open.webp",
+        "assets/wedding-refresh/w02/venue.webp",
+        "assets/wedding-refresh/w02/detail.webp",
+        "assets/wedding-refresh/w02/outro.webp"
       ],
-      "video": "assets/videos/mobile/w02_emerald_twilight_video.mp4"
+      "video": "assets/wedding-refresh/w02/hero.mp4"
     },
     {
       "key": "w03",
@@ -69,19 +67,18 @@
       "soft": "#8EA4C8",
       "ink": "#F3F6FB",
       "muted": "#A7B6D0",
-      "hero": "assets/img/hero/w03_midnight_silver_hero.webp",
-      "gal1": "assets/img/gallery/w03_midnight_silver_gal1.webp",
-      "gal2": "assets/img/gallery/w03_midnight_silver_gal2.webp",
-      "og": "assets/img/og/w03_midnight_silver_og.jpg",
+      "hero": "assets/wedding-refresh/w03/hero.webp",
+      "gal1": "assets/wedding-refresh/w03/hero.webp",
+      "gal2": "assets/wedding-refresh/w03/open.webp",
+      "og": "assets/wedding-refresh/w03/share.jpg",
       "gallery": [
-        "assets/img/gallery/w03_midnight_silver_gal1.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp",
-        "assets/img/hero/w03_midnight_silver_hero.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w03/hero.webp",
+        "assets/wedding-refresh/w03/open.webp",
+        "assets/wedding-refresh/w03/venue.webp",
+        "assets/wedding-refresh/w03/detail.webp",
+        "assets/wedding-refresh/w03/outro.webp"
       ],
-      "video": "assets/videos/mobile/w03_midnight_silver_video.mp4"
+      "video": "assets/wedding-refresh/w03/hero.mp4"
     },
     {
       "key": "w04",
@@ -96,19 +93,18 @@
       "soft": "#D6BD8D",
       "ink": "#2B211A",
       "muted": "#706052",
-      "hero": "assets/img/hero/w04_classic_ivory_hero.webp",
-      "gal1": "assets/img/gallery/w04_classic_ivory_gal1.webp",
-      "gal2": "assets/img/gallery/w04_classic_ivory_gal2.webp",
-      "og": "assets/img/og/w04_classic_ivory_og.jpg",
+      "hero": "assets/wedding-refresh/w04/hero.webp",
+      "gal1": "assets/wedding-refresh/w04/hero.webp",
+      "gal2": "assets/wedding-refresh/w04/open.webp",
+      "og": "assets/wedding-refresh/w04/share.jpg",
       "gallery": [
-        "assets/img/gallery/w04_classic_ivory_gal1.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/hero/w04_classic_ivory_hero.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp"
+        "assets/wedding-refresh/w04/hero.webp",
+        "assets/wedding-refresh/w04/open.webp",
+        "assets/wedding-refresh/w04/venue.webp",
+        "assets/wedding-refresh/w04/detail.webp",
+        "assets/wedding-refresh/w04/outro.webp"
       ],
-      "video": "assets/videos/mobile/w04_classic_ivory_video.mp4"
+      "video": "assets/wedding-refresh/w04/hero.mp4"
     },
     {
       "key": "w05",
@@ -123,19 +119,18 @@
       "soft": "#E3C57E",
       "ink": "#261515",
       "muted": "#6E5353",
-      "hero": "assets/img/hero/w05_crimson_lacquer_hero.webp",
-      "gal1": "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
-      "gal2": "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-      "og": "assets/img/og/w05_crimson_lacquer_og.jpg",
+      "hero": "assets/wedding-refresh/w05/hero.webp",
+      "gal1": "assets/wedding-refresh/w05/hero.webp",
+      "gal2": "assets/wedding-refresh/w05/open.webp",
+      "og": "assets/wedding-refresh/w05/share.jpg",
       "gallery": [
-        "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/hero/w05_crimson_lacquer_hero.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w06_bagan_sunset_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+        "assets/wedding-refresh/w05/hero.webp",
+        "assets/wedding-refresh/w05/open.webp",
+        "assets/wedding-refresh/w05/venue.webp",
+        "assets/wedding-refresh/w05/detail.webp",
+        "assets/wedding-refresh/w05/outro.webp"
       ],
-      "video": "assets/videos/mobile/w05_crimson_lacquer_video.mp4"
+      "video": "assets/wedding-refresh/w05/hero.mp4"
     },
     {
       "key": "w06",
@@ -150,19 +145,18 @@
       "soft": "#E6BE86",
       "ink": "#291B16",
       "muted": "#735B50",
-      "hero": "assets/img/hero/w06_bagan_sunset_hero.webp",
-      "gal1": "assets/img/gallery/w06_bagan_sunset_gal1.webp",
-      "gal2": "assets/img/gallery/w06_bagan_sunset_gal2.webp",
-      "og": "assets/img/og/w06_bagan_sunset_og.jpg",
+      "hero": "assets/wedding-refresh/w06/hero.webp",
+      "gal1": "assets/wedding-refresh/w06/hero.webp",
+      "gal2": "assets/wedding-refresh/w06/open.webp",
+      "og": "assets/wedding-refresh/w06/share.jpg",
       "gallery": [
-        "assets/img/gallery/w06_bagan_sunset_gal1.webp",
-        "assets/img/gallery/w06_bagan_sunset_gal2.webp",
-        "assets/img/hero/w06_bagan_sunset_hero.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w06/hero.webp",
+        "assets/wedding-refresh/w06/open.webp",
+        "assets/wedding-refresh/w06/venue.webp",
+        "assets/wedding-refresh/w06/detail.webp",
+        "assets/wedding-refresh/w06/outro.webp"
       ],
-      "video": "assets/videos/mobile/w06_bagan_sunset_video.mp4"
+      "video": "assets/wedding-refresh/w06/hero.mp4"
     },
     {
       "key": "w07",
@@ -177,19 +171,18 @@
       "soft": "#E4BEBE",
       "ink": "#2B1D20",
       "muted": "#75595E",
-      "hero": "assets/img/hero/w07_dusty_rose_hero.webp",
-      "gal1": "assets/img/gallery/w07_dusty_rose_gal1.webp",
-      "gal2": "assets/img/gallery/w07_dusty_rose_gal2.webp",
-      "og": "assets/img/og/w07_dusty_rose_og.jpg",
+      "hero": "assets/wedding-refresh/w07/hero.webp",
+      "gal1": "assets/wedding-refresh/w07/hero.webp",
+      "gal2": "assets/wedding-refresh/w07/open.webp",
+      "og": "assets/wedding-refresh/w07/share.jpg",
       "gallery": [
-        "assets/img/gallery/w07_dusty_rose_gal1.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/hero/w07_dusty_rose_hero.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w07/hero.webp",
+        "assets/wedding-refresh/w07/open.webp",
+        "assets/wedding-refresh/w07/venue.webp",
+        "assets/wedding-refresh/w07/detail.webp",
+        "assets/wedding-refresh/w07/outro.webp"
       ],
-      "video": "assets/videos/mobile/w07_dusty_rose_video.mp4"
+      "video": "assets/wedding-refresh/w07/hero.mp4"
     },
     {
       "key": "w08",
@@ -204,19 +197,18 @@
       "soft": "#CDBCE0",
       "ink": "#241C2B",
       "muted": "#6B5C78",
-      "hero": "assets/img/hero/w08_pastel_lavender_hero.webp",
-      "gal1": "assets/img/gallery/w08_pastel_lavender_gal1.webp",
-      "gal2": "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-      "og": "assets/img/og/w08_pastel_lavender_og.jpg",
+      "hero": "assets/wedding-refresh/w08/hero.webp",
+      "gal1": "assets/wedding-refresh/w08/hero.webp",
+      "gal2": "assets/wedding-refresh/w08/open.webp",
+      "og": "assets/wedding-refresh/w08/share.jpg",
       "gallery": [
-        "assets/img/gallery/w08_pastel_lavender_gal1.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/hero/w08_pastel_lavender_hero.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp"
+        "assets/wedding-refresh/w08/hero.webp",
+        "assets/wedding-refresh/w08/open.webp",
+        "assets/wedding-refresh/w08/venue.webp",
+        "assets/wedding-refresh/w08/detail.webp",
+        "assets/wedding-refresh/w08/outro.webp"
       ],
-      "video": "assets/videos/mobile/w08_pastel_lavender_video.mp4"
+      "video": "assets/wedding-refresh/w08/hero.mp4"
     },
     {
       "key": "a02",
@@ -357,19 +349,18 @@
       "soft": "#ECC5D0",
       "ink": "#2B1D22",
       "muted": "#755A62",
-      "hero": "assets/img/hero/w09_blush_peony_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w09_blush_peony_og.jpg",
+      "hero": "assets/wedding-refresh/w09/hero.webp",
+      "gal1": "assets/wedding-refresh/w09/hero.webp",
+      "gal2": "assets/wedding-refresh/w09/open.webp",
+      "og": "assets/wedding-refresh/w09/share.jpg",
       "gallery": [
-        "assets/img/hero/w09_blush_peony_hero.webp",
-        "assets/img/gallery/w07_dusty_rose_gal1.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w09/hero.webp",
+        "assets/wedding-refresh/w09/open.webp",
+        "assets/wedding-refresh/w09/venue.webp",
+        "assets/wedding-refresh/w09/detail.webp",
+        "assets/wedding-refresh/w09/outro.webp"
       ],
-      "video": "assets/videos/mobile/w09_blush_peony_video.mp4"
+      "video": "assets/wedding-refresh/w09/hero.mp4"
     },
     {
       "key": "w10",
@@ -384,19 +375,18 @@
       "soft": "#F2C4D3",
       "ink": "#2C1B22",
       "muted": "#775663",
-      "hero": "assets/img/hero/w10_sakura_blossom_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w10_sakura_blossom_og.jpg",
+      "hero": "assets/wedding-refresh/w10/hero.webp",
+      "gal1": "assets/wedding-refresh/w10/hero.webp",
+      "gal2": "assets/wedding-refresh/w10/open.webp",
+      "og": "assets/wedding-refresh/w10/share.jpg",
       "gallery": [
-        "assets/img/hero/w10_sakura_blossom_hero.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal1.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w10/hero.webp",
+        "assets/wedding-refresh/w10/open.webp",
+        "assets/wedding-refresh/w10/venue.webp",
+        "assets/wedding-refresh/w10/detail.webp",
+        "assets/wedding-refresh/w10/outro.webp"
       ],
-      "video": "assets/videos/mobile/w10_sakura_blossom_video.mp4"
+      "video": "assets/wedding-refresh/w10/hero.mp4"
     },
     {
       "key": "w11",
@@ -411,19 +401,18 @@
       "soft": "#E3C884",
       "ink": "#182420",
       "muted": "#4F655D",
-      "hero": "assets/img/hero/w11_emerald_gold_floral_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w11_emerald_gold_floral_og.jpg",
+      "hero": "assets/wedding-refresh/w11/hero.webp",
+      "gal1": "assets/wedding-refresh/w11/hero.webp",
+      "gal2": "assets/wedding-refresh/w11/open.webp",
+      "og": "assets/wedding-refresh/w11/share.jpg",
       "gallery": [
-        "assets/img/hero/w11_emerald_gold_floral_hero.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp"
+        "assets/wedding-refresh/w11/hero.webp",
+        "assets/wedding-refresh/w11/open.webp",
+        "assets/wedding-refresh/w11/venue.webp",
+        "assets/wedding-refresh/w11/detail.webp",
+        "assets/wedding-refresh/w11/outro.webp"
       ],
-      "video": "assets/videos/mobile/w11_emerald_gold_floral_video.mp4"
+      "video": "assets/wedding-refresh/w11/hero.mp4"
     },
     {
       "key": "w12",
@@ -438,19 +427,18 @@
       "soft": "#ECC2C8",
       "ink": "#2B181C",
       "muted": "#755259",
-      "hero": "assets/img/hero/w12_crimson_lace_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w12_crimson_lace_og.jpg",
+      "hero": "assets/wedding-refresh/w12/hero.webp",
+      "gal1": "assets/wedding-refresh/w12/hero.webp",
+      "gal2": "assets/wedding-refresh/w12/open.webp",
+      "og": "assets/wedding-refresh/w12/share.jpg",
       "gallery": [
-        "assets/img/hero/w12_crimson_lace_hero.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp"
+        "assets/wedding-refresh/w12/hero.webp",
+        "assets/wedding-refresh/w12/open.webp",
+        "assets/wedding-refresh/w12/venue.webp",
+        "assets/wedding-refresh/w12/detail.webp",
+        "assets/wedding-refresh/w12/outro.webp"
       ],
-      "video": "assets/videos/mobile/w12_crimson_lace_video.mp4"
+      "video": "assets/wedding-refresh/w12/hero.mp4"
     },
     {
       "key": "w13",
@@ -465,19 +453,18 @@
       "soft": "#C3D4A6",
       "ink": "#20281E",
       "muted": "#5C6858",
-      "hero": "assets/img/hero/w13_sage_chibi_couple_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w13_sage_chibi_couple_og.jpg",
+      "hero": "assets/wedding-refresh/w13/hero.webp",
+      "gal1": "assets/wedding-refresh/w13/hero.webp",
+      "gal2": "assets/wedding-refresh/w13/open.webp",
+      "og": "assets/wedding-refresh/w13/share.jpg",
       "gallery": [
-        "assets/img/hero/w13_sage_chibi_couple_hero.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+        "assets/wedding-refresh/w13/hero.webp",
+        "assets/wedding-refresh/w13/open.webp",
+        "assets/wedding-refresh/w13/venue.webp",
+        "assets/wedding-refresh/w13/detail.webp",
+        "assets/wedding-refresh/w13/outro.webp"
       ],
-      "video": "assets/videos/mobile/w13_sage_chibi_couple_video.mp4"
+      "video": "assets/wedding-refresh/w13/hero.mp4"
     },
     {
       "key": "w14",
@@ -492,19 +479,18 @@
       "soft": "#F0B6CE",
       "ink": "#281920",
       "muted": "#6E5560",
-      "hero": "assets/img/hero/w14_pink_rose_daisy_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w14_pink_rose_daisy_og.jpg",
+      "hero": "assets/wedding-refresh/w14/hero.webp",
+      "gal1": "assets/wedding-refresh/w14/hero.webp",
+      "gal2": "assets/wedding-refresh/w14/open.webp",
+      "og": "assets/wedding-refresh/w14/share.jpg",
       "gallery": [
-        "assets/img/hero/w14_pink_rose_daisy_hero.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp"
+        "assets/wedding-refresh/w14/hero.webp",
+        "assets/wedding-refresh/w14/open.webp",
+        "assets/wedding-refresh/w14/venue.webp",
+        "assets/wedding-refresh/w14/detail.webp",
+        "assets/wedding-refresh/w14/outro.webp"
       ],
-      "video": "assets/videos/mobile/w14_pink_rose_daisy_video.mp4"
+      "video": "assets/wedding-refresh/w14/hero.mp4"
     },
     {
       "key": "w15",
@@ -519,19 +505,18 @@
       "soft": "#E5C982",
       "ink": "#281517",
       "muted": "#6E5356",
-      "hero": "assets/img/hero/w15_royal_velvet_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
-      "og": "assets/img/og/w15_royal_velvet_og.jpg",
+      "hero": "assets/wedding-refresh/w15/hero.webp",
+      "gal1": "assets/wedding-refresh/w15/hero.webp",
+      "gal2": "assets/wedding-refresh/w15/open.webp",
+      "og": "assets/wedding-refresh/w15/share.jpg",
       "gallery": [
-        "assets/img/hero/w15_royal_velvet_hero.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp",
-        "assets/img/gallery/w06_bagan_sunset_gal2.webp"
+        "assets/wedding-refresh/w15/hero.webp",
+        "assets/wedding-refresh/w15/open.webp",
+        "assets/wedding-refresh/w15/venue.webp",
+        "assets/wedding-refresh/w15/detail.webp",
+        "assets/wedding-refresh/w15/outro.webp"
       ],
-      "video": "assets/videos/mobile/w15_royal_velvet_video.mp4"
+      "video": "assets/wedding-refresh/w15/hero.mp4"
     },
     {
       "key": "g01",
@@ -654,19 +639,18 @@
       "soft": "#E9CE8A",
       "ink": "#241614",
       "muted": "#6E5854",
-      "hero": "w16_vvip_burgundy.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
-      "og": "w16_vvip_burgundy.webp",
+      "hero": "assets/wedding-refresh/w16/hero.webp",
+      "gal1": "assets/wedding-refresh/w16/hero.webp",
+      "gal2": "assets/wedding-refresh/w16/open.webp",
+      "og": "assets/wedding-refresh/w16/share.jpg",
       "gallery": [
-        "w16_vvip_burgundy.webp",
-        "assets/img/gallery/w01_royal_gold_gal1.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal1.webp",
-        "assets/img/gallery/w05_crimson_lacquer_gal2.webp",
-        "assets/img/gallery/w01_royal_gold_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp"
+        "assets/wedding-refresh/w16/hero.webp",
+        "assets/wedding-refresh/w16/open.webp",
+        "assets/wedding-refresh/w16/venue.webp",
+        "assets/wedding-refresh/w16/detail.webp",
+        "assets/wedding-refresh/w16/outro.webp"
       ],
-      "video": "w16_vvip_burgundy_video.mp4"
+      "video": "assets/wedding-refresh/w16/hero.mp4"
     },
     {
       "key": "w17",
@@ -681,19 +665,18 @@
       "soft": "#E6CE8F",
       "ink": "#16241E",
       "muted": "#53695F",
-      "hero": "w17_vvip_emerald.webp",
-      "gal1": "assets/img/gallery/w02_emerald_twilight_gal1.webp",
-      "gal2": "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-      "og": "w17_vvip_emerald.webp",
+      "hero": "assets/wedding-refresh/w17/hero.webp",
+      "gal1": "assets/wedding-refresh/w17/hero.webp",
+      "gal2": "assets/wedding-refresh/w17/open.webp",
+      "og": "assets/wedding-refresh/w17/share.jpg",
       "gallery": [
-        "w17_vvip_emerald.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal1.webp",
-        "assets/img/gallery/w02_emerald_twilight_gal2.webp",
-        "assets/img/gallery/w04_classic_ivory_gal1.webp",
-        "assets/img/gallery/w04_classic_ivory_gal2.webp",
-        "assets/img/gallery/w01_royal_gold_gal2.webp"
+        "assets/wedding-refresh/w17/hero.webp",
+        "assets/wedding-refresh/w17/open.webp",
+        "assets/wedding-refresh/w17/venue.webp",
+        "assets/wedding-refresh/w17/detail.webp",
+        "assets/wedding-refresh/w17/outro.webp"
       ],
-      "video": "w17_vvip_emerald_video.mp4"
+      "video": "assets/wedding-refresh/w17/hero.mp4"
     },
     {
       "key": "w18",
@@ -708,28 +691,229 @@
       "soft": "#E9C3B4",
       "ink": "#182032",
       "muted": "#5C6478",
-      "hero": "w18_vvip_sapphire.webp",
-      "gal1": "assets/img/gallery/w03_midnight_silver_gal1.webp",
-      "gal2": "assets/img/gallery/w03_midnight_silver_gal2.webp",
-      "og": "w18_vvip_sapphire.webp",
+      "hero": "assets/wedding-refresh/w18/hero.webp",
+      "gal1": "assets/wedding-refresh/w18/hero.webp",
+      "gal2": "assets/wedding-refresh/w18/open.webp",
+      "og": "assets/wedding-refresh/w18/share.jpg",
       "gallery": [
-        "w18_vvip_sapphire.webp",
-        "assets/img/gallery/w03_midnight_silver_gal1.webp",
-        "assets/img/gallery/w03_midnight_silver_gal2.webp",
-        "assets/img/gallery/w07_dusty_rose_gal1.webp",
-        "assets/img/gallery/w07_dusty_rose_gal2.webp",
-        "assets/img/gallery/w08_pastel_lavender_gal2.webp"
+        "assets/wedding-refresh/w18/hero.webp",
+        "assets/wedding-refresh/w18/open.webp",
+        "assets/wedding-refresh/w18/venue.webp",
+        "assets/wedding-refresh/w18/detail.webp",
+        "assets/wedding-refresh/w18/outro.webp"
       ],
-      "video": "w18_vvip_sapphire_video.mp4"
+      "video": "assets/wedding-refresh/w18/hero.mp4"
     },
-    {"key":"w19","bg":"#e9e5dc","card":"#fdfaf3","primary":"#22211e","accent":"#655644","soft":"#b8ad9a","ink":"#2d2924","muted":"#5f584e","particles":"ivory","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w19 — ဆင်စွယ် ခေတ်မီဟန် (Ivory Editorial)","hero":"assets/img/editions/w19.webp","og":"assets/img/editions/w19-og.jpg","gallery":[]},
-    {"key":"w20","bg":"#e8eee1","card":"#f9fbf2","primary":"#28432e","accent":"#465e3c","soft":"#9faf91","ink":"#26332a","muted":"#4f614c","particles":"emerald","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w20 — သစ်ခွစိမ်း ဥယျာဉ် (Tropical Orchid)","hero":"assets/img/editions/w20.webp","og":"assets/img/editions/w20-og.jpg","gallery":[]},
-    {"key":"w21","bg":"#eee8d8","card":"#fff9eb","primary":"#264332","accent":"#765622","soft":"#b99c62","ink":"#25362b","muted":"#535d50","particles":"royal","group":"မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်","cat":"wedding","label":"w21 — နန်းတံခါး ဥယျာဉ် (Grand Garden)","hero":"assets/img/editions/w21-grand-lawn.webp","og":"assets/img/editions/w21-grand-og.jpg","gallery":[]},
-    {"key":"w22a","group":"မင်္ဂလာဆောင် · ပန်းဖဲကြိုး","label":"w22a — ပန်းဖဲကြိုး · စံပယ်စိမ်း","cat":"wedding","particles":"ivory","bg":"#F7F4E8","card":"#fffdf8","primary":"#344B31","accent":"#77632F","soft":"#9CAA80","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w22a-hero.webp","gal1":"assets/img/wedding-colors/w22a-hero.webp","gal2":"assets/img/wedding-colors/w22a-open.webp","gallery":["assets/img/wedding-colors/w22a-hero.webp","assets/img/wedding-colors/w22a-open.webp"],"og":"assets/img/wedding-colors/w22a-open.webp"},
-    {"key":"w22b","group":"မင်္ဂလာဆောင် · ပန်းဖဲကြိုး","label":"w22b — ပန်းဖဲကြိုး · နှင်းဆီနု","cat":"wedding","particles":"ivory","bg":"#FAEFE9","card":"#fffdf8","primary":"#623845","accent":"#884D44","soft":"#C48896","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w22b-hero.webp","gal1":"assets/img/wedding-colors/w22b-hero.webp","gal2":"assets/img/wedding-colors/w22b-open.webp","gallery":["assets/img/wedding-colors/w22b-hero.webp","assets/img/wedding-colors/w22b-open.webp"],"og":"assets/img/wedding-colors/w22b-open.webp"},
-    {"key":"w22c","group":"မင်္ဂလာဆောင် · ပန်းဖဲကြိုး","label":"w22c — ပန်းဖဲကြိုး · ခရမ်းသစ်ခွ","cat":"wedding","particles":"ivory","bg":"#F4EFF8","card":"#fffdf8","primary":"#4F4168","accent":"#61507F","soft":"#A799C7","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w22c-hero.webp","gal1":"assets/img/wedding-colors/w22c-hero.webp","gal2":"assets/img/wedding-colors/w22c-open.webp","gallery":["assets/img/wedding-colors/w22c-hero.webp","assets/img/wedding-colors/w22c-open.webp"],"og":"assets/img/wedding-colors/w22c-open.webp"},
-    {"key":"w23a","group":"မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်","label":"w23a — ပန်းကနုတ်တံဆိပ် · ဆင်စွယ်ရွှေ","cat":"wedding","particles":"royal","bg":"#F4EADC","card":"#fffdf8","primary":"#654624","accent":"#84551F","soft":"#D8B98B","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w23a-hero.webp","gal1":"assets/img/wedding-colors/w23a-hero.webp","gal2":"assets/img/wedding-colors/w23a-open.webp","gallery":["assets/img/wedding-colors/w23a-hero.webp","assets/img/wedding-colors/w23a-open.webp"],"og":"assets/img/wedding-colors/w23a-open.webp"},
-    {"key":"w23b","group":"မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်","label":"w23b — ပန်းကနုတ်တံဆိပ် · ပတ္တမြားရွှေ","cat":"wedding","particles":"royal","bg":"#F7EDE6","card":"#fffdf8","primary":"#612530","accent":"#79542D","soft":"#A65561","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w23b-hero.webp","gal1":"assets/img/wedding-colors/w23b-hero.webp","gal2":"assets/img/wedding-colors/w23b-open.webp","gallery":["assets/img/wedding-colors/w23b-hero.webp","assets/img/wedding-colors/w23b-open.webp"],"og":"assets/img/wedding-colors/w23b-open.webp"},
-    {"key":"w23c","group":"မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်","label":"w23c — ပန်းကနုတ်တံဆိပ် · နီလာငွေ","cat":"wedding","particles":"royal","bg":"#EDF0F7","card":"#fffdf8","primary":"#2C406A","accent":"#566989","soft":"#7285AE","ink":"#2d2423","muted":"#504642","hero":"assets/img/wedding-colors/w23c-hero.webp","gal1":"assets/img/wedding-colors/w23c-hero.webp","gal2":"assets/img/wedding-colors/w23c-open.webp","gallery":["assets/img/wedding-colors/w23c-hero.webp","assets/img/wedding-colors/w23c-open.webp"],"og":"assets/img/wedding-colors/w23c-open.webp"}
+    {
+      "key": "w19",
+      "bg": "#e9e5dc",
+      "card": "#fdfaf3",
+      "primary": "#22211e",
+      "accent": "#655644",
+      "soft": "#b8ad9a",
+      "ink": "#2d2924",
+      "muted": "#5f584e",
+      "particles": "ivory",
+      "group": "မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်",
+      "cat": "wedding",
+      "label": "w19 — ဆင်စွယ် ခေတ်မီဟန် (Ivory Editorial)",
+      "hero": "assets/wedding-refresh/w19/hero.webp",
+      "og": "assets/wedding-refresh/w19/share.jpg",
+      "gallery": [
+        "assets/wedding-refresh/w19/hero.webp",
+        "assets/wedding-refresh/w19/open.webp",
+        "assets/wedding-refresh/w19/venue.webp",
+        "assets/wedding-refresh/w19/detail.webp",
+        "assets/wedding-refresh/w19/outro.webp"
+      ],
+      "gal1": "assets/wedding-refresh/w19/hero.webp",
+      "gal2": "assets/wedding-refresh/w19/open.webp",
+      "video": "assets/wedding-refresh/w19/hero.mp4"
+    },
+    {
+      "key": "w20",
+      "bg": "#e8eee1",
+      "card": "#f9fbf2",
+      "primary": "#28432e",
+      "accent": "#465e3c",
+      "soft": "#9faf91",
+      "ink": "#26332a",
+      "muted": "#4f614c",
+      "particles": "emerald",
+      "group": "မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်",
+      "cat": "wedding",
+      "label": "w20 — သစ်ခွစိမ်း ဥယျာဉ် (Tropical Orchid)",
+      "hero": "assets/wedding-refresh/w20/hero.webp",
+      "og": "assets/wedding-refresh/w20/share.jpg",
+      "gallery": [
+        "assets/wedding-refresh/w20/hero.webp",
+        "assets/wedding-refresh/w20/open.webp",
+        "assets/wedding-refresh/w20/venue.webp",
+        "assets/wedding-refresh/w20/detail.webp",
+        "assets/wedding-refresh/w20/outro.webp"
+      ],
+      "gal1": "assets/wedding-refresh/w20/hero.webp",
+      "gal2": "assets/wedding-refresh/w20/open.webp",
+      "video": "assets/wedding-refresh/w20/hero.mp4"
+    },
+    {
+      "key": "w21",
+      "bg": "#eee8d8",
+      "card": "#fff9eb",
+      "primary": "#264332",
+      "accent": "#765622",
+      "soft": "#b99c62",
+      "ink": "#25362b",
+      "muted": "#535d50",
+      "particles": "royal",
+      "group": "မင်္ဂလာဆောင် · ဒီဇိုင်းအသစ်",
+      "cat": "wedding",
+      "label": "w21 — နန်းတံခါး ဥယျာဉ် (Grand Garden)",
+      "hero": "assets/wedding-refresh/w21/hero.webp",
+      "og": "assets/wedding-refresh/w21/share.jpg",
+      "gallery": [
+        "assets/wedding-refresh/w21/hero.webp",
+        "assets/wedding-refresh/w21/open.webp",
+        "assets/wedding-refresh/w21/gates.webp",
+        "assets/wedding-refresh/w21/venue.webp",
+        "assets/wedding-refresh/w21/detail.webp",
+        "assets/wedding-refresh/w21/outro.webp"
+      ],
+      "gal1": "assets/wedding-refresh/w21/hero.webp",
+      "gal2": "assets/wedding-refresh/w21/open.webp",
+      "video": "assets/wedding-refresh/w21/hero.mp4"
+    },
+    {
+      "key": "w22a",
+      "group": "မင်္ဂလာဆောင် · ပန်းဖဲကြိုး",
+      "label": "w22a — ပန်းဖဲကြိုး · စံပယ်စိမ်း",
+      "cat": "wedding",
+      "particles": "ivory",
+      "bg": "#F7F4E8",
+      "card": "#fffdf8",
+      "primary": "#344B31",
+      "accent": "#77632F",
+      "soft": "#9CAA80",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w22a-hero.webp",
+      "gal1": "assets/img/wedding-colors/w22a-hero.webp",
+      "gal2": "assets/img/wedding-colors/w22a-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w22a-hero.webp",
+        "assets/img/wedding-colors/w22a-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w22a-open.webp"
+    },
+    {
+      "key": "w22b",
+      "group": "မင်္ဂလာဆောင် · ပန်းဖဲကြိုး",
+      "label": "w22b — ပန်းဖဲကြိုး · နှင်းဆီနု",
+      "cat": "wedding",
+      "particles": "ivory",
+      "bg": "#FAEFE9",
+      "card": "#fffdf8",
+      "primary": "#623845",
+      "accent": "#884D44",
+      "soft": "#C48896",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w22b-hero.webp",
+      "gal1": "assets/img/wedding-colors/w22b-hero.webp",
+      "gal2": "assets/img/wedding-colors/w22b-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w22b-hero.webp",
+        "assets/img/wedding-colors/w22b-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w22b-open.webp"
+    },
+    {
+      "key": "w22c",
+      "group": "မင်္ဂလာဆောင် · ပန်းဖဲကြိုး",
+      "label": "w22c — ပန်းဖဲကြိုး · ခရမ်းသစ်ခွ",
+      "cat": "wedding",
+      "particles": "ivory",
+      "bg": "#F4EFF8",
+      "card": "#fffdf8",
+      "primary": "#4F4168",
+      "accent": "#61507F",
+      "soft": "#A799C7",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w22c-hero.webp",
+      "gal1": "assets/img/wedding-colors/w22c-hero.webp",
+      "gal2": "assets/img/wedding-colors/w22c-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w22c-hero.webp",
+        "assets/img/wedding-colors/w22c-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w22c-open.webp"
+    },
+    {
+      "key": "w23a",
+      "group": "မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်",
+      "label": "w23a — ပန်းကနုတ်တံဆိပ် · ဆင်စွယ်ရွှေ",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#F4EADC",
+      "card": "#fffdf8",
+      "primary": "#654624",
+      "accent": "#84551F",
+      "soft": "#D8B98B",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w23a-hero.webp",
+      "gal1": "assets/img/wedding-colors/w23a-hero.webp",
+      "gal2": "assets/img/wedding-colors/w23a-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w23a-hero.webp",
+        "assets/img/wedding-colors/w23a-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w23a-open.webp"
+    },
+    {
+      "key": "w23b",
+      "group": "မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်",
+      "label": "w23b — ပန်းကနုတ်တံဆိပ် · ပတ္တမြားရွှေ",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#F7EDE6",
+      "card": "#fffdf8",
+      "primary": "#612530",
+      "accent": "#79542D",
+      "soft": "#A65561",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w23b-hero.webp",
+      "gal1": "assets/img/wedding-colors/w23b-hero.webp",
+      "gal2": "assets/img/wedding-colors/w23b-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w23b-hero.webp",
+        "assets/img/wedding-colors/w23b-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w23b-open.webp"
+    },
+    {
+      "key": "w23c",
+      "group": "မင်္ဂလာဆောင် · ပန်းကနုတ်တံဆိပ်",
+      "label": "w23c — ပန်းကနုတ်တံဆိပ် · နီလာငွေ",
+      "cat": "wedding",
+      "particles": "royal",
+      "bg": "#EDF0F7",
+      "card": "#fffdf8",
+      "primary": "#2C406A",
+      "accent": "#566989",
+      "soft": "#7285AE",
+      "ink": "#2d2423",
+      "muted": "#504642",
+      "hero": "assets/img/wedding-colors/w23c-hero.webp",
+      "gal1": "assets/img/wedding-colors/w23c-hero.webp",
+      "gal2": "assets/img/wedding-colors/w23c-open.webp",
+      "gallery": [
+        "assets/img/wedding-colors/w23c-hero.webp",
+        "assets/img/wedding-colors/w23c-open.webp"
+      ],
+      "og": "assets/img/wedding-colors/w23c-open.webp"
+    }
   ]
 }

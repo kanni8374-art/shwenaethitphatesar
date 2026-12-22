@@ -237,7 +237,7 @@
   function isWeddingScrollBlocked() {
     const a = document.activeElement;
     const lb = document.getElementById('lightboxModal');
-    return document.hidden || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) || (lb && !lb.classList.contains('hidden'));
+    return document.hidden || Boolean(document.querySelector('.wedding-reel[open]')) || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) || (lb && !lb.classList.contains('hidden'));
   }
   function scheduleWeddingAutoScrollResume() {
     if (!isAutoExperience || !weddingEnvelopeOpened) return;
