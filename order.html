@@ -337,7 +337,12 @@
       "w22c — ပန်းဖဲကြိုး · ခရမ်းသစ်ခွ",
       "w23a — ပန်းကနုတ်တံဆိပ် · ဆင်စွယ်ရွှေ",
       "w23b — ပန်းကနုတ်တံဆိပ် · ပတ္တမြားရွှေ",
-      "w23c — ပန်းကနုတ်တံဆိပ် · နီလာငွေ"
+      "w23c — ပန်းကနုတ်တံဆိပ် · နီလာငွေ",
+      "w24a — ရွှေကြာပန်း · မြစိမ်းရွှေ",
+      "w24b — ရွှေကြာပန်း · နှင်းဆီပန်းနု",
+      "w24c — ရွှေကြာပန်း · ညသန်းခေါင်ပြာ",
+      "w24d — ရွှေကြာပန်း · ကြက်သွေးနီ",
+      "w24e — ရွှေကြာပန်း · ပျားရည်ရွှေ"
     ];
 
     let selectedPkg = 'royal';
@@ -391,7 +396,7 @@
     async function loadThemes() {
       const sel = document.getElementById('themeSelect');
       try {
-        const res = await fetch('themes.json');
+        const res = await fetch('themes.json?v=24lotus');
         const data = await res.json();
         if (data && Array.isArray(data.themes) && data.themes.length) {
           sel.innerHTML = data.themes.map(t => `<option value="${t.label}">${t.label}</option>`).join('');

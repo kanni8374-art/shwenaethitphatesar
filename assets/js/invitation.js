@@ -2,7 +2,7 @@
   const cfg = window.INV_CONFIG || {};
   const isWedding = /^w\d/i.test(cfg.code || cfg.id || '') || /\/wedding-/i.test(location.pathname);
   const isBirthday = /^b\d/i.test(cfg.code || cfg.id || '') || /\/birthday-/i.test(location.pathname);
-  const isAutoExperience = true;
+  const isAutoExperience = cfg.manualScroll !== true;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
@@ -471,7 +471,7 @@
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
-    }, reduceMotion.matches ? 0 : 440);
+    }, reduceMotion.matches ? 0 : (cfg.envelopeMs || 440));
   }
 
   function downloadCalendar() {
