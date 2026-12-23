@@ -1325,14 +1325,158 @@ module.exports = QRCode;
 </script>
   <link rel="stylesheet" href="assets/css/core.css?v=20" />
   <style>
-    body.studio-navy { background-color: #06261B; color: #F6F0E4; }
+    /* Shwe Nae Thit · Ivory (ဆင်စွယ်ရောင်) Luxury Theme */
+    body.studio-ivory {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF5EA 48%, #F3E8D2 100%) fixed;
+      color: #231915;
+    }
+    header.sticky {
+      background: rgba(255, 253, 248, 0.94) !important;
+      border-bottom: 1px solid rgba(182, 139, 53, 0.35) !important;
+      box-shadow: 0 2px 14px rgba(84, 16, 28, 0.05);
+    }
+    header a span.text-\[\#F8DFA0\] { color: #54101C !important; }
+    header a span.text-\[\#D6AE5A\] { color: #9A7225 !important; }
+    #openQrBtn {
+      background: #54101C !important;
+      border-color: #C89632 !important;
+      color: #FFF9EE !important;
+    }
+    #openQrBtn:hover { background: #6E1727 !important; }
+    #refreshWallBtn {
+      background: #FFFDF8 !important;
+      border-color: #DFC07D !important;
+      color: #54101C !important;
+    }
+    #refreshWallBtn:hover { background: #F6EFE2 !important; }
+
+    /* Admin Bar */
+    #adminSetupBar {
+      background: #F6EFE2 !important;
+      border-bottom: 1px solid #C89632 !important;
+    }
+    #adminSetupBar p { color: #54101C !important; }
+    #adminCloudStatus { color: #6D5D53 !important; }
+    #adminSetupBar input {
+      background: #FFFFFF !important;
+      border-color: #DFC07D !important;
+      color: #231915 !important;
+    }
+    #adminCopyUrlBtn {
+      background: #54101C !important;
+      color: #FFF9EE !important;
+      border-color: #54101C !important;
+    }
+
+    /* Hero Bokeh Banner in Warm Ivory */
     .bokeh-banner {
       background-image:
-        linear-gradient(180deg, rgba(6, 38, 27, 0.28) 0%, rgba(6, 38, 27, 0.72) 65%, #06261B 100%),
+        linear-gradient(180deg, rgba(255, 253, 248, 0.78) 0%, rgba(250, 245, 234, 0.88) 65%, #FAF5EA 100%),
         url('assets/img/brand/golden_bokeh_bg.webp');
       background-size: cover;
       background-position: top center;
+      border-bottom: 1px solid rgba(182, 139, 53, 0.30) !important;
     }
+    #liveModeBadge {
+      background: rgba(255, 255, 255, 0.90) !important;
+      border-color: #C89632 !important;
+      color: #54101C !important;
+      box-shadow: 0 2px 10px rgba(154, 114, 37, 0.12);
+    }
+    #coupleHeadline {
+      color: #54101C !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    #coupleHeadline span { color: #9A7225 !important; }
+    .bokeh-banner p { color: #4A3B32 !important; }
+    #photoCountLabel { color: #54101C !important; }
+    #syncTimeLabel { color: #6D5D53 !important; }
+    #startSlideshowBtn {
+      background: #FFFDF8 !important;
+      color: #54101C !important;
+      border: 1.5px solid #C89632 !important;
+      box-shadow: 0 4px 14px rgba(84, 16, 28, 0.08);
+    }
+    #startSlideshowBtn:hover { background: #F3E8D2 !important; }
+
+    /* Photo Wall Cards */
+    #photoWallGrid article {
+      background: #FFFDF8 !important;
+      border: 1px solid #DFC07D !important;
+      box-shadow: 0 10px 28px rgba(84, 16, 28, 0.08) !important;
+    }
+    #photoWallGrid article > button {
+      background: #F3E8D2 !important;
+    }
+    #photoWallGrid article h3 { color: #54101C !important; }
+    #photoWallGrid article p { color: #4A3B32 !important; }
+    #photoWallGrid article span.absolute {
+      background: rgba(255, 253, 248, 0.90) !important;
+      color: #54101C !important;
+      border-color: #C89632 !important;
+    }
+    #photoWallGrid article button[data-del-id] {
+      color: #B42318 !important;
+    }
+    #photoWallGrid article .border-t {
+      border-color: rgba(182, 139, 53, 0.25) !important;
+    }
+
+    /* Upload Modal */
+    #uploadModal > div {
+      background: #FFFDF8 !important;
+      border: 2px solid #C89632 !important;
+      color: #231915 !important;
+    }
+    #uploadModal h2 { color: #54101C !important; }
+    #closeUploadBtn {
+      background: #FFFFFF !important;
+      border-color: #DFC07D !important;
+      color: #54101C !important;
+    }
+    #photoPicker {
+      background: #FAF5EA !important;
+      border-color: #C89632 !important;
+    }
+    #photoPicker span.font-bold { color: #54101C !important; }
+    #photoPicker span.text-xs { color: #6D5D53 !important; }
+    #uploadPhotoCount { color: #54101C !important; }
+    #uploadModal label[for="guestNameInput"],
+    #uploadModal label[for="guestWishInput"] { color: #4A3B32 !important; }
+    #guestNameInput, #guestWishInput {
+      background: #FFFFFF !important;
+      border-color: #DFC07D !important;
+      color: #231915 !important;
+    }
+    #guestNameInput:focus, #guestWishInput:focus {
+      border-color: #54101C !important;
+    }
+
+    /* Slideshow Modal (Warm Royal Ivory Frame) */
+    #slideshowModal {
+      background: #1B1512 !important;
+      color: #FFF9EE !important;
+    }
+    #slideshowModal > div:first-child {
+      background: rgba(27, 21, 18, 0.94) !important;
+      border-bottom-color: rgba(200, 150, 50, 0.35) !important;
+    }
+    #slideMusicBtn, #slidePlayPauseBtn {
+      background: #54101C !important;
+      border-color: #C89632 !important;
+      color: #FFF9EE !important;
+    }
+    #slideshowModal > div:last-child {
+      background: linear-gradient(to top, #1B1512, transparent) !important;
+    }
+
+    /* Toast */
+    #toast {
+      background: #54101C !important;
+      color: #FFF9EE !important;
+      border: 1px solid #C89632;
+    }
+
     @keyframes slideFadeIn {
       from { opacity: 0; transform: scale(1.03); }
       to { opacity: 1; transform: scale(1); }
@@ -1345,22 +1489,23 @@ module.exports = QRCode;
       height: 1px;
       overflow: hidden;
     }
-    #photoPicker:focus-within { outline: 2px solid #f3d28b; outline-offset: 3px; }
+    #photoPicker:focus-within { outline: 2px solid #C89632; outline-offset: 3px; }
     #uploadPreviewWrap { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
     #uploadPreviewWrap[hidden] { display: none; }
-    .queued-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #052118; }
+    .queued-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #F3E8D2; border: 1px solid #DFC07D; }
     .queued-photo img { width: 100%; height: 100%; object-fit: cover; }
     .queued-photo button {
       position: absolute; inset: 3px 3px auto auto; width: 28px; height: 28px;
-      border-radius: 20px; color: #fff; background: #13251df0; border: 1px solid #fff9e3; font-size: 20px; line-height: 1;
+      border-radius: 20px; color: #54101C; background: rgba(255,253,248,0.95); border: 1px solid #C89632; font-size: 20px; line-height: 1;
     }
-    #uploadPhotoStatus { min-height: 1.25em; color: #fff6e0; }
+    #uploadPhotoStatus { min-height: 1.25em; color: #54101C; font-weight: 600; }
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
+  <meta name="theme-color" content="#FAF5EA" />
 </head>
-<body class="studio-navy min-h-screen">
+<body class="studio-ivory min-h-screen">
   <!-- Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#041C14]/90 border-b border-[#E5B85B]/25">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFFDF8]/95 border-b border-[#E5B85B]/25">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
         <img src="assets/img/brand/studio-mark.webp" alt="ရွှေနေ့သစ်" class="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(246,211,121,0.45)]" />
@@ -1370,10 +1515,10 @@ module.exports = QRCode;
         </div>
       </a>
       <div class="flex items-center gap-2">
-        <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#0B3D2C] hover:bg-[#11533C] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
+        <button id="openQrBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#54101C] hover:bg-[#6E1727] border border-[#E5B85B]/45 text-[#F8DFA0] text-xs font-bold transition-colors">
           📱 စားပွဲတင် QR
         </button>
-        <button id="refreshWallBtn" type="button" class="px-3 py-2 rounded-full bg-[#052118] border border-[#E5B85B]/30 text-[#DCF0E6] hover:text-[#F8DFA0] text-xs font-bold" title="Refresh">
+        <button id="refreshWallBtn" type="button" class="px-3 py-2 rounded-full bg-[#FFFFFF] border border-[#E5B85B]/30 text-[#4A3B32] hover:text-[#F8DFA0] text-xs font-bold" title="Refresh">
           🔄
         </button>
       </div>
@@ -1382,27 +1527,27 @@ module.exports = QRCode;
 
   <main>
     <!-- Optional Admin Bar (?admin=1) for creating per-wedding QR links & testing Cloud URL -->
-    <section id="adminSetupBar" class="hidden bg-[#0A3828] border-b border-[#F5D27A]/45">
+    <section id="adminSetupBar" class="hidden bg-[#FAF5EA] border-b border-[#F5D27A]/45">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="font-mm-serif text-sm font-bold text-[#F5D27A]">🛠️ Admin · ပွဲအသစ် Photo Wall လင့်ခ် နှင့် Cloud ချိတ်ဆက်ရန်</p>
-          <span id="adminCloudStatus" class="text-[11px] text-[#9BC2B2]"></span>
+          <p class="font-mm-serif text-sm font-bold text-[#54101C]">🛠️ Admin · ပွဲအသစ် Photo Wall လင့်ခ် နှင့် Cloud ချိတ်ဆက်ရန်</p>
+          <span id="adminCloudStatus" class="text-[11px] text-[#6D5D53]"></span>
         </div>
         <div class="grid sm:grid-cols-3 gap-2.5">
           <input id="adminApiUrlInput" type="url" placeholder="Google Apps Script Web App URL (https://script.google.com/.../exec)"
-                 class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/40 text-xs text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+                 class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5B85B]/40 text-xs text-[#231915] focus:outline-none focus:border-[#F5D27A]" />
           <input id="adminEventSlugInput" type="text" placeholder="Event Code (ဥပမာ — mg-kyaw-ma-su)"
-                 class="px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+                 class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5B85B]/35 text-xs text-[#231915]" />
           <input id="adminCoupleNameInput" type="text" placeholder="ပွဲရှင်အမည် (ဥပမာ — မောင်ကျော် & မဆု)"
-                 class="px-3.5 py-2 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-xs text-[#FFF9EC]" />
+                 class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5B85B]/35 text-xs text-[#231915]" />
           <button id="adminGenerateLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">
             ✦ ပွဲလင့်ခ် နှင့် QR ထုတ်မယ်
           </button>
         </div>
         <div id="adminResultRow" class="hidden flex gap-2 items-center">
-          <input id="adminGeneratedUrl" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#052118] border border-[#34D399]/50 text-xs text-[#34D399]" />
-          <button id="adminCopyUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#1A3363] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]">📋 Copy</button>
-          <a id="adminOpenUrlBtn" href="#" class="px-3.5 py-2 rounded-xl bg-[#34D399] text-[#052118] text-xs font-bold">ဖွင့်မယ်</a>
+          <input id="adminGeneratedUrl" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#C89632]/50 text-xs text-[#54101C]" />
+          <button id="adminCopyUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#54101C] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0]">📋 Copy</button>
+          <a id="adminOpenUrlBtn" href="#" class="px-3.5 py-2 rounded-xl bg-[#54101C] text-[#FFF9EE] text-xs font-bold">ဖွင့်မယ်</a>
         </div>
       </div>
     </section>
@@ -1410,14 +1555,14 @@ module.exports = QRCode;
     <!-- Hero Stage -->
     <section class="bokeh-banner border-b border-[#E5B85B]/20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center space-y-4">
-        <div id="liveModeBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B36]/80 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
-          <span id="liveModeDot" class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+        <div id="liveModeBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFFFF]/90 border border-[#E5B85B]/45 text-[11px] font-bold text-[#F8DFA0]">
+          <span id="liveModeDot" class="w-2 h-2 rounded-full bg-[#C89632] animate-pulse"></span>
           <span id="liveModeText">LIVE WEDDING PHOTO WALL · DEMO</span>
         </div>
-        <h1 id="coupleHeadline" class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#FFF9EC] leading-relaxed" style="text-shadow: 0 3px 18px rgba(3,24,17,0.85);">
-          မောင်အေးချမ်းမင်း <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> မအိသန္တာကို
+        <h1 id="coupleHeadline" class="font-mm-serif text-2xl sm:text-4xl font-bold text-[#54101C] leading-relaxed" style="text-shadow: 0 1px 0 rgba(255,255,255,0.85);">
+          မောင်အေးချမ်းမင်း <span style="color:#9A7225" class="font-en-serif italic">&amp;</span> မအိသန္တာကို
         </h1>
-        <p class="text-sm text-[#DCF0E6] max-w-xl mx-auto leading-relaxed">
+        <p class="text-sm text-[#4A3B32] max-w-xl mx-auto leading-relaxed">
           မင်္ဂလာပွဲအမှတ်တရ ဓာတ်ပုံနှင့် ဆုတောင်းစာများကို App မလိုဘဲ ဖုန်းမှ ချက်ချင်းတင်နိုင်ပြီး ခန်းမ TV / Projector ပေါ် Instant Slideshow တိုက်ရိုက်ဖွင့်ပြနိုင်ပါတယ်။
         </p>
 
@@ -1425,14 +1570,14 @@ module.exports = QRCode;
           <button id="openUploadBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] hover:brightness-110 text-[#1B1105] text-sm font-bold shadow-[0_8px_26px_rgba(235,186,84,0.35)]">
             📸 ဓာတ်ပုံ နှင့် ဆုတောင်း တင်မယ်
           </button>
-          <button id="startSlideshowBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B3D2C]/90 hover:bg-[#1A3059] text-[#F8DFA0] border border-[#E5B85B]/50 text-sm font-bold backdrop-blur-md">
+          <button id="startSlideshowBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFFDF8] hover:bg-[#F3E8D2] text-[#F8DFA0] border border-[#E5B85B]/50 text-sm font-bold backdrop-blur-md">
             ▶ Instant Slideshow ဖွင့်ကြည့်မယ်
           </button>
         </div>
 
-        <p class="text-[11.5px] text-[#9BC2B2] pt-1">
-          စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#F5D27A]">၀</strong> ပုံ
-          <span id="syncTimeLabel" class="ml-2 text-[#7F94B8]"></span>
+        <p class="text-[11.5px] text-[#6D5D53] pt-1">
+          စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#54101C]">၀</strong> ပုံ
+          <span id="syncTimeLabel" class="ml-2 text-[#6D5D53]"></span>
         </p>
       </div>
     </section>
@@ -1445,32 +1590,32 @@ module.exports = QRCode;
 
   <!-- Upload Photo Modal -->
   <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-[#0A3828] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#FFF9EC] max-h-[92vh] overflow-y-auto">
+    <div class="bg-[#FAF5EA] border border-[#E5B85B]/45 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-[#231915] max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h2 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">📸 အမှတ်တရ ဓာတ်ပုံတင်ရန်</h2>
-        <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
+        <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#DFC07D] text-[#54101C]">✕</button>
       </div>
 
       <form id="uploadForm" class="space-y-3.5">
-        <label id="photoPicker" for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#052118] p-4 text-center">
+        <label id="photoPicker" for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#FFFFFF] p-4 text-center">
           <input id="photoFileInput" type="file" accept="image/*" multiple />
           <span class="block text-sm font-bold text-[#F8DFA0]">ဓာတ်ပုံများ ရွေးရန်</span>
-          <span class="block text-xs text-[#DCF0E6]">တစ်ကြိမ် ၁ ပုံမှ ၅ ပုံအထိ ရွေးနိုင်ပါသည်။</span>
+          <span class="block text-xs text-[#4A3B32]">တစ်ကြိမ် ၁ ပုံမှ ၅ ပုံအထိ ရွေးနိုင်ပါသည်။</span>
         </label>
         <p id="uploadPhotoCount" class="text-xs text-[#FFF9EC]" aria-live="polite"></p>
         <div id="uploadPreviewWrap" hidden></div>
         <p id="uploadPhotoStatus" class="text-xs" role="status"></p>
 
         <div>
-          <label for="guestNameInput" class="block text-xs font-bold text-[#DCF0E6] mb-1">ဧည့်သည်အမည်</label>
+          <label for="guestNameInput" class="block text-xs font-bold text-[#4A3B32] mb-1">ဧည့်သည်အမည်</label>
           <input id="guestNameInput" type="text" autocomplete="name" maxlength="100" required placeholder="ဥပမာ — ကိုကျော်ဇင် နှင့် မသီတာ"
-                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]" />
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E5B85B]/35 text-sm text-[#231915] focus:outline-none focus:border-[#F5D27A]" />
         </div>
 
         <div>
-          <label for="guestWishInput" class="block text-xs font-bold text-[#DCF0E6] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
+          <label for="guestWishInput" class="block text-xs font-bold text-[#4A3B32] mb-1">မင်္ဂလာဆုတောင်းစာ</label>
           <textarea id="guestWishInput" rows="2" maxlength="450" placeholder="သတို့သားနှင့် သတို့သမီးအတွက် ဆုမွန်ကောင်း ရေးပေးပါ..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#052118] border border-[#E5B85B]/35 text-sm text-[#FFF9EC] focus:outline-none focus:border-[#F5D27A]"></textarea>
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E5B85B]/35 text-sm text-[#231915] focus:outline-none focus:border-[#F5D27A]"></textarea>
         </div>
 
         <button id="submitPhotoBtn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#C89632] via-[#F3D27C] to-[#C89632] text-[#1B1105] text-sm font-bold shadow-lg disabled:opacity-60">
@@ -1505,16 +1650,16 @@ module.exports = QRCode;
   </div>
 
   <!-- Fullscreen Instant Slideshow Modal -->
-  <div id="slideshowModal" class="fixed inset-0 z-[60] hidden flex-col bg-[#060D1C] text-white">
-    <div class="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#E5B85B]/20 bg-[#041C14]/90">
+  <div id="slideshowModal" class="fixed inset-0 z-[60] hidden flex-col bg-[#1B1512] text-white">
+    <div class="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#E5B85B]/20 bg-[#FFFDF8]/95">
       <div class="flex items-center gap-2">
-        <span class="text-[#F5D27A] text-sm">✦</span>
+        <span class="text-[#54101C] text-sm">✦</span>
         <span class="font-mm-serif text-sm font-bold text-[#F8DFA0]">Instant Wedding Slideshow</span>
-        <span id="slideIndexLabel" class="text-xs text-[#9BC2B2] ml-2">1 / 4</span>
+        <span id="slideIndexLabel" class="text-xs text-[#6D5D53] ml-2">1 / 4</span>
       </div>
       <div class="flex items-center gap-2">
-        <button id="slideMusicBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">♫ တေးဂီတ ဖွင့်</button>
-        <button id="slidePlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0B3D2C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">⏸ ခဏရပ်</button>
+        <button id="slideMusicBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#54101C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">♫ တေးဂီတ ဖွင့်</button>
+        <button id="slidePlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#54101C] border border-[#E5B85B]/40 text-xs font-bold text-[#F8DFA0]">⏸ ခဏရပ်</button>
         <button id="closeSlideshowBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold">✕</button>
       </div>
     </div>
@@ -1525,9 +1670,9 @@ module.exports = QRCode;
       <button id="nextSlideBtn" type="button" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-black/55 border border-[#E5B85B]/40 text-[#F8DFA0] text-lg">›</button>
     </div>
 
-    <div class="px-6 py-4 text-center bg-gradient-to-t from-[#041C14] to-transparent space-y-1">
+    <div class="px-6 py-4 text-center bg-gradient-to-t from-[#1B1512] to-transparent space-y-1">
       <p id="slideGuestName" class="font-mm-serif text-base font-bold text-[#F8DFA0]"></p>
-      <p id="slideGuestWish" class="text-sm text-[#DCF0E6] max-w-xl mx-auto"></p>
+      <p id="slideGuestWish" class="text-sm text-[#4A3B32] max-w-xl mx-auto"></p>
     </div>
   </div>
 
@@ -1537,7 +1682,7 @@ module.exports = QRCode;
       <img id="lightboxImg" src="" alt="Photo Preview" class="w-full max-h-[75vh] object-contain rounded-2xl border border-[#E5B85B]/40" />
       <div class="space-y-1">
         <p id="lightboxName" class="font-mm-serif text-sm font-bold text-[#F8DFA0]"></p>
-        <p id="lightboxWish" class="text-xs text-[#DCF0E6]"></p>
+        <p id="lightboxWish" class="text-xs text-[#4A3B32]"></p>
       </div>
       <button id="closeLightboxBtn" type="button" class="px-5 py-2 rounded-full bg-white/15 text-white text-xs font-bold border border-white/25">ပိတ်မယ်</button>
     </div>
@@ -1586,7 +1731,7 @@ module.exports = QRCode;
       const parts = COUPLE_NAME.split('&');
       const h1 = document.getElementById('coupleHeadline');
       if (parts.length === 2) {
-        h1.innerHTML = `${escHtml(parts[0].trim())} <span class="text-[#F5D27A] font-en-serif italic">&amp;</span> ${escHtml(parts[1].trim())}`;
+        h1.innerHTML = `${escHtml(parts[0].trim())} <span style="color:#9A7225" class="font-en-serif italic">&amp;</span> ${escHtml(parts[1].trim())}`;
       } else {
         h1.textContent = COUPLE_NAME;
       }
@@ -1597,7 +1742,7 @@ module.exports = QRCode;
       const modeDot = document.getElementById('liveModeDot');
       if (CLOUD_API_URL) {
         modeText.textContent = `LIVE CLOUD SYNC · ${EVENT_ID.toUpperCase()}`;
-        modeDot.style.backgroundColor = '#34D399';
+        modeDot.style.backgroundColor = '#C89632';
       } else {
         modeText.textContent = 'LIVE WEDDING PHOTO WALL · DEMO';
         modeDot.style.backgroundColor = '#F5D27A';
@@ -1650,17 +1795,17 @@ module.exports = QRCode;
       grid.innerHTML = all.map((p, idx) => {
         const canDelete = !p.isSample && (!CLOUD_API_URL || IS_ADMIN);
         return `
-        <article class="bg-[#0B3D2C]/90 rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
-          <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#052118] text-left">
+        <article class="bg-[#FFFDF8] rounded-3xl border border-[#E5B85B]/30 overflow-hidden flex flex-col shadow-xl group">
+          <button type="button" data-open-idx="${idx}" class="block relative aspect-[4/5] overflow-hidden bg-[#FFFFFF] text-left">
             <img src="${escHtml(p.src)}" alt="${escHtml(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#052118]/75 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${escHtml(p.time || 'ယခု')}</span>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFFDF8]/90 backdrop-blur-md text-[10.5px] font-bold text-[#F8DFA0] border border-[#E5B85B]/40">${escHtml(p.time || 'ယခု')}</span>
           </button>
           <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
             <div>
               <h3 class="font-mm-serif text-[14.5px] font-bold text-[#F8DFA0]">${escHtml(p.name)}</h3>
               <p class="text-xs text-[#CBD6EB] leading-relaxed mt-1">${escHtml(p.wish)}</p>
             </div>
-            ${canDelete ? `<div class="pt-2 border-t border-[#E5B85B]/15 text-right"><button type="button" data-del-id="${escHtml(p.id)}" class="text-[11px] text-[#FCA5A5] hover:underline">🗑️ ဖျက်မယ်</button></div>` : ''}
+            ${canDelete ? `<div class="pt-2 border-t border-[#E5B85B]/15 text-right"><button type="button" data-del-id="${escHtml(p.id)}" class="text-[11px] text-[#B42318] hover:underline">🗑️ ဖျက်မယ်</button></div>` : ''}
           </div>
         </article>`;
       }).join('');
