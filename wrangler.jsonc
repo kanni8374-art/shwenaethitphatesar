@@ -1,0 +1,13 @@
+{
+  "name": "shwenaethitphatesar",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/booking", "/", "/index.html", "/order", "/support",
+      "/weddings", "/ahlu", "/shwe_nae_thit", "/greeting-01-birthday-card"
+    ]
+  }
+}
