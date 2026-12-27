@@ -8,7 +8,9 @@
   for(const a of document.querySelectorAll('.swatches a')) {
     const url = new URL(a.href);
     const params = new URLSearchParams(location.search);
-    for (const key of ['to','guest','host']) if (params.has(key)) url.searchParams.set(key,params.get(key));
+    if (params.has('host')) url.searchParams.set('host',params.get('host'));
+    const guest = params.get('to') || params.get('guest') || new URLSearchParams(location.hash.slice(1)).get('to');
+    if (guest) url.hash = 'to=' + encodeURIComponent(guest);
     a.href=url.href;
   }
   function scatter(x,y,n) {

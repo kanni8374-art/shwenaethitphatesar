@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2BLDWN81N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-L2BLDWN81N');
-</script>
   <meta charset="UTF-8" />
+  <link rel="canonical" href="https://www.shwenaethit.com/ahlu">
+  <meta property="og:url" content="https://www.shwenaethit.com/ahlu">
+  <script defer src="assets/js/public-metrics.js"></script>
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ နမူနာ (၆) မျိုး · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
   <meta name="description" content="ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို၏ ရဟန်းခံ ရှင်ပြု အလှူတော်မင်္ဂလာ ဒစ်ဂျစ်တယ်ဖိတ်ကြားလွှာ ဒီဇိုင်း (၆) မျိုးကို စိတ်ကြိုက်ရွေးချယ် စမ်းဖွင့်ကြည့်ရှုနိုင်ပါသည်။" />
@@ -32,7 +28,12 @@
       background-position: top center;
     }
   </style>
-</head>
+<style>
+#orderMsgBox{background:#fffaf1!important;color:#17372c!important;font-size:16px!important;line-height:1.9!important}
+#orderModal>div{background:#10352a!important;max-height:94dvh;overflow:auto}
+#orderModal nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#orderModal nav a{padding:10px 4px;color:#ffdf96;text-decoration:underline;font-size:15px}
+</style></head>
 <body class="studio-navy min-h-screen">
   <header class="sticky top-0 z-50 backdrop-blur-md bg-[#041C14]/88 border-b border-[#E5B85B]/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -46,7 +47,7 @@
       </a>
       <nav class="hidden md:flex items-center gap-6">
         <a href="index.html" class="text-[13.5px] font-bold text-[#DCF0E6] hover:text-[#F8DFA0]">ပင်မစာမျက်နှာ</a>
-        <a href="weddings.html" class="text-[13.5px] font-bold text-[#DCF0E6] hover:text-[#F8DFA0]">မင်္ဂလာဆောင် (၁၅)</a>
+        <a href="weddings.html" class="text-[13.5px] font-bold text-[#DCF0E6] hover:text-[#F8DFA0]">မင်္ဂလာဆောင် (၃၂)</a>
         <a href="ahlu.html" class="text-[13.5px] font-bold text-[#F8DFA0] border-b-2 border-[#E5B85B] pb-0.5">အလှူ / ရှင်ပြု (၆)</a>
         <a href="birthday-01-candlelit.html" class="text-[13.5px] font-bold text-[#DCF0E6] hover:text-[#F8DFA0]">မွေးနေ့ပွဲ</a>
         <a href="photo-wall.html" class="text-[13.5px] font-bold text-[#F2CE74] hover:text-white">Live Photo Wall</a>
@@ -84,7 +85,7 @@
           <h2 class="font-mm-serif text-lg sm:text-xl font-bold text-[#FFF9EC]">အခြား ဖိတ်စာဝန်ဆောင်မှုများ ကြည့်ရန်</h2>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <a href="weddings.html" class="px-4 py-2.5 rounded-full bg-[#06261B] hover:bg-[#104F39] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] transition-colors">မင်္ဂလာဆောင် (၁၅) မျိုး →</a>
+          <a href="weddings.html" class="px-4 py-2.5 rounded-full bg-[#06261B] hover:bg-[#104F39] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] transition-colors">မင်္ဂလာဆောင် (၃၂) မျိုး →</a>
           <a href="birthday-01-candlelit.html" class="px-4 py-2.5 rounded-full bg-[#06261B] hover:bg-[#104F39] border border-[#E5B85B]/45 text-xs font-bold text-[#F8DFA0] transition-colors">မွေးနေ့မင်္ဂလာ ဖိတ်စာ →</a>
           <a href="index.html" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#EFC96E] text-[#1B1105] text-xs font-bold">← ပင်မစာမျက်နှာ</a>
         </div>
@@ -108,8 +109,8 @@
         <h3 class="font-mm-serif text-lg font-bold text-[#F8DFA0]">ဖိတ်စာ အော်ဒါမှာယူရန်</h3>
         <button id="closeOrderBtn" type="button" class="w-8 h-8 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[#F8DFA0]">✕</button>
       </div>
-      <textarea id="orderMsgBox" rows="6" class="w-full p-3.5 rounded-2xl bg-[#052118] border border-[#E5B85B]/35 text-[#FFF9EC] text-xs leading-relaxed"></textarea>
-      <button id="copyOrderBtn" type="button" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">📋 စာသား Copy ကူးမယ်</button>
+      <label for="orderMsgBox" style="color:#fffaf1">စုံစမ်းစာကို ပြင်ပြီး ကူးယူပါ။ Viber သို့မဟုတ် Telegram မှ ပို့ပေးပါ။</label><textarea id="orderMsgBox" rows="6" class="w-full p-3.5 rounded-2xl bg-[#052118] border border-[#E5B85B]/35 text-[#FFF9EC] text-xs leading-relaxed"></textarea>
+      <button id="copyOrderBtn" type="button" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F3D27C] text-[#1B1105] text-xs font-bold">📋 စာသား Copy ကူးမယ်</button><nav><a id="ahluBooking" href="order.html?event=ahlu">ဖောင်ဖြည့်ရန်</a><a href="viber://chat?number=%2B959259906902">Viber</a><a href="https://t.me/shwenaethit_bot">Telegram</a><a href="tel:+959259906902">ဖုန်းဆက်ရန်</a></nav>
     </div>
   </div>
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
@@ -131,6 +132,8 @@
     }
 
     function openOrder(item) {
+      const selected = AHLU_DESIGNS.find(d => d.title === item);
+      document.getElementById('ahluBooking').href = selected ? 'order.html?theme=a'+selected.file.slice(5,7) : 'order.html?event=ahlu';
       document.getElementById('orderMsgBox').value = `မင်္ဂလာပါ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို ✦\n\nရွေးချယ်ထားသည် — ${item}\nပွဲရက် — [ရက်စွဲထည့်ရန်]\n\nဖိတ်စာပြုလုပ်ရန် အသေးစိတ် ဆွေးနွေးလိုပါသည်။`;
       const m = document.getElementById('orderModal');
       m.classList.remove('hidden'); m.classList.add('flex');
@@ -163,7 +166,10 @@
     document.getElementById('topOrderBtn').addEventListener('click', () => openOrder('အလှူတော် နှင့် ရှင်ပြု ဖိတ်စာ (Premium Package)'));
     document.getElementById('closeOrderBtn').addEventListener('click', () => { document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex'); });
     document.getElementById('copyOrderBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('orderMsgBox').value).then(() => showToast('✓ Copy ကူးပြီးပါပြီ'));
+      const box = document.getElementById('orderMsgBox');
+      Promise.resolve().then(() => navigator.clipboard.writeText(box.value))
+        .then(() => showToast('စာကူးပြီးပါပြီ။ Viber သို့မဟုတ် Telegram ကို ဖွင့်ပါ။'))
+        .catch(() => { box.select(); showToast('ရွေးထားတဲ့စာကို ကူးယူပါ။'); });
     });
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc41227f4a06467da1d7c04554dbc04a","r":1,"spa":2}' crossorigin="anonymous"></script>

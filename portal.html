@@ -2,6 +2,8 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ရွှေနေ့သစ် · Couple Wedding Suite (1-Year Portal)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -724,7 +726,7 @@
       function getPersonalizedInviteUrl() {
         const g = ($('guestInviteNameInput').value || '').trim();
         const base = `${LIVE_DOMAIN}${encodeURIComponent(state.eventSlug)}.html`;
-        return g ? `${base}?to=${encodeURIComponent(g)}` : base;
+        return g ? `${base}#to=${encodeURIComponent(g)}` : base;
       }
 
       function buildInviteMessage() {

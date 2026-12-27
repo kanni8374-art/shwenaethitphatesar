@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L2BLDWN81N"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L2BLDWN81N');</script>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>မောင်အေးချမ်းမောင် နှင့် မနှင်းယုလှိုင် · ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</title>
@@ -182,7 +180,7 @@
   <script>
     window.INV_CONFIG = { id: "w18", particles: "royal", dateIso: "2027-02-04T09:00:00+06:30" };
   </script>
-  <script src="assets/js/invitation.js?v=23"></script>
+  <script src="assets/js/invitation.js?v=27"></script>
   <script>
     (function(){
       var p = new URLSearchParams(window.location.search);
@@ -204,7 +202,7 @@
       document.body.appendChild(pill); document.body.appendChild(modal);
       var inp = modal.querySelector('#hostGuestInput');
       var getG = function(){ return inp.value.trim() || 'ဧည့်သည်တော် နှင့် မိသားစု'; };
-      var getUrl = function(){ return base + '?to=' + encodeURIComponent(getG()); };
+      var getUrl = function(){ return base + '#to=' + encodeURIComponent(getG()); };
       var getMsg = function(){ return 'မင်္ဂလာပါ ' + getG() + ' ခင်ဗျာ — ဖိတ်ကြားလွှာလေး လေးစားစွာ ပေးပို့အပ်ပါသည် ✦' + String.fromCharCode(10) + getUrl(); };
       var sync = function(){
         var g = getG(), suf = g.endsWith('ထံသို့') ? g : g + 'ထံသို့';

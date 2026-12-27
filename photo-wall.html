@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2BLDWN81N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-L2BLDWN81N');
-</script>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Wedding Photo Wall · ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</title>
   <meta name="description" content="ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ App မလိုဘဲ ဓာတ်ပုံနှင့် ဆုတောင်းစာ ချက်ချင်းတင်နိုင်သော Live Wedding Photo Wall နှင့် Instant Slideshow စနစ်။" />
@@ -1575,7 +1569,12 @@ module.exports = QRCode;
           </button>
         </div>
 
-        <p class="text-[11.5px] text-[#6D5D53] pt-1">
+        <div style="margin:14px auto;max-width:35rem;font-size:16px;color:#4a3524;line-height:1.95">
+          <p id="wallStatus" role="status">ပုံများ ရယူနေပါတယ်…</p>
+          <button type="button" id="retryWall" style="text-decoration:underline" hidden>ပြန်စမ်းမယ်</button>
+          <a style="text-decoration:underline" href="support.html#privacy" target="_blank" rel="noopener">ဓာတ်ပုံမျှဝေမှု စည်းကမ်းများ</a>
+        </div>
+        <p id="wallCount" hidden class="text-[11.5px] text-[#6D5D53] pt-1">
           စုစုပေါင်း အမှတ်တရ ဓာတ်ပုံ — <strong id="photoCountLabel" class="text-[#54101C]">၀</strong> ပုံ
           <span id="syncTimeLabel" class="ml-2 text-[#6D5D53]"></span>
         </p>
@@ -1596,6 +1595,7 @@ module.exports = QRCode;
         <button id="closeUploadBtn" type="button" class="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#DFC07D] text-[#54101C]">✕</button>
       </div>
 
+      <p id="sharingNotice" style="color:#4a3524;font-size:15px;line-height:1.9;margin-bottom:10px">အမည်၊ ဆုတောင်းစာနဲ့ ပုံကို ပွဲလင့်ခ်ရှိသူနဲ့ ခန်းမရှိသူများ မြင်နိုင်ပါတယ်။ ခွင့်ပြုချက်ရတဲ့ ပုံကိုသာ တင်ပါ။</p>
       <form id="uploadForm" class="space-y-3.5">
         <label id="photoPicker" for="photoFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-[#E5B85B]/45 bg-[#FFFFFF] p-4 text-center">
           <input id="photoFileInput" type="file" accept="image/*" multiple />
@@ -1700,13 +1700,14 @@ module.exports = QRCode;
 
     const params = new URLSearchParams(window.location.search);
     const EVENT_ID = (params.get('event') || 'demo-wedding').replace(/[^a-zA-Z0-9_-]/g, '') || 'demo-wedding';
+    const isDemo = EVENT_ID === 'demo-wedding' && !params.has('admin');
     const COUPLE_NAME = (params.get('couple') || 'မောင်အေးချမ်းမင်း & မအိသန္တာကို').trim();
     const IS_ADMIN = params.get('admin') === '1';
 
     const API_STORAGE_KEY = 'shwenaethit_photowall_api_v1';
     const DEMO_STORAGE_KEY = 'shwenaethit_photowall_demo_' + EVENT_ID;
 
-    let CLOUD_API_URL = (params.get('api') || DEFAULT_CLOUD_API_URL || localStorage.getItem(API_STORAGE_KEY) || '').trim();
+    let CLOUD_API_URL = isDemo ? '' : (params.get('api') || DEFAULT_CLOUD_API_URL || localStorage.getItem(API_STORAGE_KEY) || '').trim();
 
     const myanmarDigits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
     const toMM = (n) => String(n).replace(/\d/g, d => myanmarDigits[Number(d)]);
@@ -1744,51 +1745,66 @@ module.exports = QRCode;
         modeText.textContent = `LIVE CLOUD SYNC · ${EVENT_ID.toUpperCase()}`;
         modeDot.style.backgroundColor = '#C89632';
       } else {
-        modeText.textContent = 'LIVE WEDDING PHOTO WALL · DEMO';
+        modeText.textContent = 'PHOTO WALL · DEMO';
         modeDot.style.backgroundColor = '#F5D27A';
       }
     }
 
     function loadDemoPhotos() {
-      try { return JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '[]'); } catch (e) { return []; }
+      try { return JSON.parse((isDemo ? sessionStorage : localStorage).getItem(DEMO_STORAGE_KEY) || '[]'); } catch (e) { return []; }
     }
     function saveDemoPhotos(arr) {
       try {
-        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(arr));
+        (isDemo ? sessionStorage : localStorage).setItem(DEMO_STORAGE_KEY, JSON.stringify(arr));
         return true;
       } catch {
         return false;
       }
     }
 
+    const wallStatus = document.getElementById('wallStatus');
+    const retryWall = document.getElementById('retryWall');
+    retryWall.onclick=()=>fetchCloudPhotos(false);
+    const demoText='နမူနာ • သင်တင်တဲ့ပုံကို ဒီတဘ်ထဲမှာပဲ ခဏသိမ်းပါတယ်။ ကိုယ်ရေးကိုယ်တာပုံ မတင်ပါနဲ့။';
+    if(isDemo) document.getElementById('sharingNotice').textContent=demoText;
     function getAllPhotos() {
       if (CLOUD_API_URL) {
-        return livePhotos.length > 0 ? livePhotos : SAMPLE_PHOTOS;
+        return livePhotos;
       }
-      return [...loadDemoPhotos(), ...SAMPLE_PHOTOS];
+      return [...loadDemoPhotos(), ...(isDemo ? SAMPLE_PHOTOS : [])];
     }
 
+    let loadingWall=false;
     async function fetchCloudPhotos(silent) {
       if (!CLOUD_API_URL) {
         renderWall();
+        wallStatus.textContent=isDemo?demoText:'ဒီစက်မှာသာ သိမ်းထားတဲ့ပုံများ';
         return;
       }
+      if(loadingWall)return;
+      loadingWall=true;
+      if(!silent) wallStatus.textContent='ပုံများ ရယူနေပါတယ်…';
+      retryWall.hidden=true;
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),9000);
       try {
-        const res = await fetch(`${CLOUD_API_URL}?event=${encodeURIComponent(EVENT_ID)}&t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.photos)) {
-          livePhotos = data.photos;
-          const now = new Date();
-          document.getElementById('syncTimeLabel').textContent = `· Live Synced ${toMM(now.getHours())}:${toMM(String(now.getMinutes()).padStart(2,'0'))}`;
-          renderWall();
-          if (!silent) showToast('✓ နောက်ဆုံးပုံများ Update ဆွဲပြီးပါပြီ');
-        }
-      } catch (err) {
-        if (!silent) showToast('Cloud ချိတ်ဆက်မှု မအောင်မြင်ပါ — URL ပြန်စစ်ပေးပါ');
-      }
+        const res=await fetch(CLOUD_API_URL+'?event='+encodeURIComponent(EVENT_ID)+'&t='+Date.now(),{cache:'no-store',signal:controller.signal});
+        const data=await res.json();
+        if (!res.ok || !data?.ok || !Array.isArray(data.photos)) throw Error();
+        livePhotos=data.photos;
+        wallStatus.textContent=livePhotos.length?'':'ပထမဆုံး အမှတ်တရဓာတ်ပုံကို တင်နိုင်ပါပြီ။';
+        const now=new Date();
+        document.getElementById('syncTimeLabel').textContent=' · Live Synced '+toMM(now.getHours())+':'+toMM(String(now.getMinutes()).padStart(2,'0'));
+        renderWall();
+      } catch {
+        wallStatus.textContent='ပုံအသစ်များ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။';
+        retryWall.hidden=false;
+      } finally {clearTimeout(timeout); loadingWall=false;}
     }
 
     function renderWall() {
+      document.getElementById('wallCount').hidden=false;
+      document.getElementById('startSlideshowBtn').disabled=!getAllPhotos().length;
       const all = getAllPhotos();
       document.getElementById('photoCountLabel').textContent = toMM(all.length);
       const grid = document.getElementById('photoWallGrid');
@@ -2089,7 +2105,11 @@ module.exports = QRCode;
 
     function showSlide(i) {
       const all = getAllPhotos();
-      if (!all.length) return;
+      if (!all.length) {
+        document.getElementById('slideImg').removeAttribute('src');
+        for (const id of ['slideGuestName','slideGuestWish','slideIndexLabel']) document.getElementById(id).textContent='';
+        return;
+      }
       slideIdx = (i + all.length) % all.length;
       const item = all[slideIdx];
       const img = document.getElementById('slideImg');
@@ -2157,6 +2177,7 @@ module.exports = QRCode;
 
     // Init + Auto-poll every 10s when Cloud Sync is active (ideal for Hall Projector / TV!)
     applyEventHeader();
+    document.getElementById('startSlideshowBtn').disabled=true;
     fetchCloudPhotos(true);
     setInterval(() => {
       if (CLOUD_API_URL) fetchCloudPhotos(true);

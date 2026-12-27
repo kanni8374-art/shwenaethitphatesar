@@ -1,4 +1,13 @@
 (function () {
+  // New guest links use a fragment, never sent to the server. Keep old links readable.
+  let privateGuest = new URLSearchParams(location.hash.slice(1)).get('to') || '';
+  if (location.hash === '#sample' && /wedding-01-royal-gold/.test(location.pathname)) {
+    try {
+      privateGuest = sessionStorage.getItem('snt-demo-name') || '';
+      sessionStorage.removeItem('snt-demo-name');
+    } catch {}
+    history.replaceState(null, '', location.pathname);
+  }
   const cfg = window.INV_CONFIG || {};
   const isWedding = /^w\d/i.test(cfg.code || cfg.id || '') || /\/wedding-/i.test(location.pathname);
   const isBirthday = /^b\d/i.test(cfg.code || cfg.id || '') || /\/birthday-/i.test(location.pathname);
@@ -68,7 +77,7 @@
   // Personalize guest name from ?to= URL parameter
   function applyGuestFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const raw = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
+    const raw = (params.get('to') || params.get('guest') || privateGuest).replace(/_/g, ' ').trim();
     if (!raw) return; // Keep the custom default guest name already rendered inside the HTML
     const withSuffix = raw.endsWith('ထံသို့') ? raw : raw + 'ထံသို့';
     const envEl = document.getElementById('invEnvelopeGuest');
@@ -649,7 +658,7 @@
     statusInput.replaceChildren(...statusOptions.map(([value,text]) => new Option(text,value)));
     statusInput.setAttribute('aria-label','တက်ရောက်မှု');
     countInput.setAttribute('aria-label','ဧည့်သည်အရေအတွက်');
-    const nameFromLink = (params.get('to') || params.get('guest') || '').replace(/_/g,' ').replace(/ထံသို့$/, '').trim();
+    const nameFromLink = (params.get('to') || params.get('guest') || privateGuest).replace(/_/g,' ').replace(/ထံသို့$/, '').trim();
     nameInput.value ||= nameFromLink.slice(0,100);
     nameInput.maxLength = 100;
     nameInput.autocomplete = 'name';
@@ -811,7 +820,7 @@
   }
   initRsvp();
 
-  // Built-in Host Mode (?host=1): lets the bride/groom/host type guest names directly inside their own invitation link and share clean ?to= links!
+  // Built-in Host Mode (?host=1): lets the bride/groom/host type guest names directly inside their own invitation link and share #to= links!
   function initHostMode() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('host') !== '1' || document.getElementById('hostModeToggleBtn')) return;
@@ -854,13 +863,13 @@
     document.body.appendChild(modal);
 
     const input = modal.querySelector('#hostGuestInput');
-    const initialGuest = (params.get('to') || params.get('guest') || '').replace(/_/g, ' ').trim();
+    const initialGuest = (params.get('to') || params.get('guest') || privateGuest).replace(/_/g, ' ').trim();
     if (initialGuest) input.value = initialGuest;
 
     const getGuestName = () => input.value.trim() || 'ဧည့်သည်တော်နှင့် မိသားစု';
     const buildGuestLink = () => {
       const cleanName = getGuestName().replace(/[&#=?]/g, '').replace(/\s+/g, '_');
-      return cleanBaseUrl + '?to=' + cleanName;
+      return cleanBaseUrl + '#to=' + encodeURIComponent(cleanName);
     };
 
     const syncLivePreview = () => {
@@ -887,6 +896,12 @@
     });
   }
 
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#to=')) {
+      privateGuest = new URLSearchParams(location.hash.slice(1)).get('to') || '';
+      applyGuestFromUrl();
+    }
+  });
   applyGuestFromUrl();
   initHostMode();
   if (!reduceMotion.matches) initParticles();
