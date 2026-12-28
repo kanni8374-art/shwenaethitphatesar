@@ -36,8 +36,9 @@
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
   <link rel="stylesheet" href="assets/css/wedding-media-refresh.css">
+  <link rel="stylesheet" href="assets/css/invitation-reading.css?v=1">
 </head>
-<body class="min-h-screen">
+<body data-invite="w05" class="min-h-screen">
 
   <!-- Ambient Theme Particles -->
   <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
@@ -122,13 +123,13 @@
 
   <!-- Main Invitation Content -->
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
-    <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
-    <header class="sticky top-0 z-30 h-[43vh] min-h-[295px] max-h-[400px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
+    <!-- 1. Video stage and separate reading controls -->
+    <header class="inv-stage w-full overflow-hidden shadow-xl border-b" style="--focus-y:10%; border-color: var(--inv-accent-soft);">
       <video id="heroVideo" src="assets/wedding-refresh/w05/hero.mp4" class="absolute inset-0 opacity-0 w-full h-full object-cover object-[50%_10%]" muted loop playsinline preload="auto" aria-label="မင်္ဂလာစုံတွဲ ဗီဒီယို"></video>
       <picture><source media="(max-width: 640px)" srcset="assets/wedding-refresh/w05/hero.webp" /><img id="heroFallbackImg" src="assets/wedding-refresh/w05/hero.webp" width="810" height="1080" alt="နန်းတွင်း ကြက်သွေးရွှေ" class="w-full h-full object-cover object-[50%_10%] animate-kenburns" /></picture>
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.12) 0%, rgba(16,4,7,0.03) 48%, rgba(16,4,7,0.72) 80%, rgba(16,4,7,0.95) 100%);"></div>
 
-      <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
+      <!-- Couple Name + Date + Quick-Jump Pills -->
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
         <h1 class="mm-name-crisp text-[18px] sm:text-[19px] leading-[1.45] text-white">မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို</h1>
         <p class="mm-crisp text-[11px] text-[#F4E6CE]">၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၂ ရက် (တနင်္လာနေ့)</p>
@@ -142,7 +143,7 @@
       </div>
     </header>
 
-    <!-- SCROLLING INVITATION SHEET (Glides gently upward underneath the pinned video) -->
+    <!-- Invitation details -->
     <div class="relative z-10 px-5 py-7 space-y-7" style="background-color: var(--inv-bg);">
       <!-- Circular Editorial Medallion Intro -->
       <div class="text-center space-y-3 pt-1">
@@ -326,12 +327,6 @@
         </div>
         <div class="wedding-media-board">
           <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w05/hero.webp" data-caption="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်"><img src="assets/wedding-refresh/w05/hero.webp" alt="မင်္ဂလာအမှတ်တရ · အဓိက Pre-Wedding ပုံရိပ်" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w01/hero.webp" data-caption="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့"><img src="assets/wedding-refresh/w01/hero.webp" alt="ချစ်ခြင်းမေတ္တာဖြင့် ထာဝရလက်တွဲမည့်နေ့" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w06/hero.webp" data-caption="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ"><img src="assets/wedding-refresh/w06/hero.webp" alt="ရိုးရာအလှနှင့် မင်္ဂလာအကြို အမှတ်တရ" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w16/hero.webp" data-caption="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး"><img src="assets/wedding-refresh/w16/hero.webp" alt="နှလုံးသားချင်း နီးကပ်စေမည့် အချိန်လေး" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w15/hero.webp" data-caption="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး"><img src="assets/wedding-refresh/w15/hero.webp" alt="ပန်းရနံ့များကြားမှ ချိုမြိန်သောအပြုံး" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w04/hero.webp" data-caption="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်"><img src="assets/wedding-refresh/w04/hero.webp" alt="အနာဂတ်ခရီးလမ်းကို အတူလျှောက်လှမ်းစဉ်" loading="lazy" decoding="async"></button>
-          <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w02/hero.webp" data-caption="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း"><img src="assets/wedding-refresh/w02/hero.webp" alt="မမေ့နိုင်စရာ Pre-Wedding မှတ်တမ်း" loading="lazy" decoding="async"></button>
           <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w05/venue.webp" data-caption="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ"><img src="assets/wedding-refresh/w05/venue.webp" alt="မင်္ဂလာဧည့်ခံပွဲ ခန်းမအလှ" loading="lazy" decoding="async"></button>
           <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w05/detail.webp" data-caption="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု"><img src="assets/wedding-refresh/w05/detail.webp" alt="မင်္ဂလာပွဲ အသေးစိတ် အလှဆင်မှု" loading="lazy" decoding="async"></button>
           <button type="button" class="gallery-thumb rounded-2xl border" data-src="assets/wedding-refresh/w05/outro.webp" data-caption="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်"><img src="assets/wedding-refresh/w05/outro.webp" alt="မင်္ဂလာနေ့ရက် အမှတ်တရ ပုံရိပ်" loading="lazy" decoding="async"></button>

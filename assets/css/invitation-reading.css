@@ -1,0 +1,127 @@
+/* Shared by the public invitation samples. Keep the reading area clear even
+   when the portrait poster is taller than the device. */
+body[data-invite] {
+  --stage-height: clamp(240px, 43vh, 400px);
+  --stage-height: clamp(240px, 43svh, 400px);
+}
+/* The portrait asset and the caption live in separate areas. The entire
+   header scrolls away, leaving all the space for the invitation and forms. */
+#invContent > header.inv-stage {
+  position: relative;
+  padding-top: var(--stage-height);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  background-color: #241a17;
+  background-color: color-mix(in srgb, var(--inv-primary) 48%, #100b0a);
+}
+#invContent > .inv-stage > :is(picture, #heroVideo, #heroFallbackImg, .inset-0) {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--stage-height);
+  width: 100%;
+}
+#invContent > .inv-stage picture { display: block; pointer-events: none; }
+#invContent > .inv-stage :is(#heroVideo, #heroFallbackImg) {
+  object-fit: cover;
+  object-position: 50% var(--focus-y, 20%);
+  animation: none;
+}
+#invContent > .inv-stage > div.inset-0 {
+  background: linear-gradient(transparent 78%, rgba(12, 8, 6, .36)) !important;
+  pointer-events: none;
+}
+#invContent > .inv-stage > div.bottom-0 {
+  position: relative;
+  padding: 13px 10px 16px;
+}
+#invContent section[id^="sec-"] { scroll-margin-top: 14px !important; }
+#invMain section[id^="sec-"] { scroll-margin-top: calc(var(--stage-height) + 12px) !important; }
+#invContent > header.inv-stage nav, .quick-nav {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#invContent > header.inv-stage nav a, .quick-nav a {
+  font-size: 13px;
+  padding: 4px 8px;
+  line-height: 1.6;
+  background: rgba(15, 11, 9, .74);
+}
+#invContent > header.inv-stage nav { margin-top: 6px; }
+.video-overlay-content {
+  background: linear-gradient(transparent, rgba(13, 8, 4, .44) 34%, rgba(13, 8, 4, .8));
+}
+#invContent > header.inv-stage p, .stage-date, .veil-date, .hero-date,
+.guest-box-label, .scroll-cue { font-size: 13px; line-height: 1.7; }
+#invContent #sec-schedule span.inline-flex {
+  font-size: 13px;
+  background-color: var(--inv-card) !important;
+  color: var(--inv-primary) !important;
+  font-weight: 700;
+}
+#rsvpForm button[type="submit"] { font-size: 14px; min-height: 46px; }
+:is([data-invite="w03"], [data-invite="gr01"], [data-invite="c01"]) #rsvpForm button[type="submit"] {
+  color: #112240 !important;
+}
+.sheet .parent-tag { font-size: 13px; color: #84434b; }
+.hero-nav { gap: 9px; }
+.hero-nav a { font-size: 13px; padding: 7px 12px; line-height: 1.75; }
+.novice-chip span { color: #734812; font-size: 13px; letter-spacing: normal; }
+[data-invite="a06"] .novice-chip span { color: #16395d; }
+/* The lettering and the border are part of the original 3:4 artwork. */
+[data-invite^="a"]:not([data-invite="a01"]) .hero-full {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+[data-invite^="a"]:not([data-invite="a01"]) #heroFallbackImg {
+  position: relative;
+  display: block;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  animation: none;
+}
+[data-invite^="a"]:not([data-invite="a01"]) .hero-scrim,
+[data-invite^="a"]:not([data-invite="a01"]) .hero-top-crest { display: none; }
+[data-invite^="a"]:not([data-invite="a01"]) .hero-bottom {
+  position: relative;
+  background: linear-gradient(165deg, var(--primary), var(--primary-deep));
+  padding: 18px 14px;
+}
+[data-invite^="a"]:not([data-invite="a01"]) .hero-lotus-ring { display: none; }
+#soundPill {
+  width: 44px;
+  height: 44px;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, calc(50% - 220px));
+}
+.ring-seal-btn span, .lotus-ring-btn span { font-size: 12px; }
+.ring-seal-btn, .lotus-ring-btn { width: 90px; height: 90px; }
+.video-stage { height: var(--stage-height); min-height: 0; max-height: 400px; }
+@media (max-height: 620px), (max-width: 350px) {
+  .video-stage {
+    position: relative;
+    height: 320px;
+  }
+  #invMain section[id^="sec-"] { scroll-margin-top: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #soundPill.playing { animation: none; }
+}
+
+:is([data-invite="w03"], [data-invite="c01"], [data-invite="gr01"]) #invContent > header.inv-stage {
+  background-color: #10203c;
+}
+[data-invite="b01"] #invParticleLayer {
+  /* Keep the balloons away from the portrait and the centre of the text. */
+  opacity: .55;
+  mask-image: linear-gradient(to right, #000, transparent 17% 83%, #000);
+}
+.stage-badge, .sheet .parent-names, .couple-highlight p, .cd-unit,
+.cd-lbl, .door-sub, .seal-tap, .room-tag, .host-box .host-sub,
+.video-caption p, .date-banner .mm-date,
+#invContent #sec-invite p[class~="text-[12px]"],
+#invContent #sec-schedule p[class~="text-[12px]"],
+#invContent [id^="cd"] + p, footer a, footer strong { font-size: 13px; }
+#saveCalendarBtn, #toggleGiftBtn { font-size: 14px; min-height: 44px; }

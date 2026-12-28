@@ -619,6 +619,17 @@
     #videoProgressWrap[hidden],#retryDownload[hidden]{display:none}
     @media(max-width:360px){.downloadRow button{font-size:12px}.downloadRow{gap:7px}}
   </style>
+  <style>
+    body:not(.bday-neon):not(.bday-candy) .stationery-card {
+      background: linear-gradient(155deg, rgba(16,36,36,.57), rgba(9,24,24,.69));
+    }
+    #mainStage .loop-scene .glass-text-shadow p { line-height: 1.8; }
+    #downloads #retryDownload { color: #183831; background: #fff6de; }
+    #downloads #webmFallback[hidden] { display:none; }
+    #videoProgressLabel { overflow-wrap: anywhere; }
+    #videoProgressLabel:lang(my) { line-height: 1.85; }
+  </style>
+  <link rel="icon" type="image/webp" href="assets/img/brand/studio-mark.webp">
 </head>
 <body class="choosing">
   <section id="collection" aria-labelledby="collectionTitle">
@@ -924,14 +935,14 @@
           </button>
           <button type="button" id="saveMp4Btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>
-            Download Video <small>MP4 · Viber / Messenger</small>
+            Download Video <small>MP4 / WebM</small>
           </button>
           <button type="button" id="savePhotoBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M4 18l5-5 3 3 4-5 5 6"/></svg>
             Download Photo <small>ကတ်ပုံ (JPG)</small>
           </button>
         </div>
-        <p>MP4 ကို Viber ရဲ့ ဓာတ်ပုံ/ဗီဒီယို အဖြစ် ရွေးပြီးပို့ပါ။ File/Document အဖြစ် ပို့လျှင် ချတ်ထဲမှာ ဗီဒီယိုပုံ မပေါ်နိုင်ပါ။</p>
+        <p>ဗီဒီယိုကို ဖုန်းထဲမှာ အရင်ဖွင့်ကြည့်ပါ။ Viber နဲ့ Messenger မှာ ဖွင့်မရရင် JPG ကတ်ပုံကို မျှဝေနိုင်ပါတယ်။</p>
         <button type="button" id="webmFallback" hidden class="liquid-pill px-4 py-2 rounded-full text-xs font-bold">Download WebM (အစားထိုး ဗီဒီယို)</button>
         <div id="videoProgressWrap" hidden class="rounded-xl p-3 bg-black/45 border border-white/35">
           <div class="flex items-center justify-between gap-2">
@@ -1714,7 +1725,7 @@
         dlPanel.scrollIntoView({block:'nearest'});
         return true;
       }
-      function saveFile(blob,ext,card){
+      function saveFile(blob,ext,card,notice=''){
         if(!blob?.size) throw Error('Empty media');
         fileURL=URL.createObjectURL(blob);
         savedBlob=blob;
@@ -1760,7 +1771,7 @@
           }
         }
         pPct.textContent='100%';pBar.style.width='100%';
-        pLbl.textContent='✓ '+ext.toUpperCase()+' ဖိုင် အသင့်ဖြစ်ပါပြီ။';
+        pLbl.textContent=notice || '✓ '+ext.toUpperCase()+' ဖိုင် အသင့်ဖြစ်ပါပြီ။';
         try { retry.click(); } catch {}
         showToast('✓ '+ext.toUpperCase()+' ဖိုင် အသင့်ဖြစ်ပါပြီ');
       }
@@ -2007,7 +2018,7 @@
       webmFallback.addEventListener('click',()=>exportBirthday(false,true));
       async function exportBirthday(retryMode,useWebm){
         if(!startFile('ဗီဒီယို ဖန်တီးနေပါတယ်။ ဒီစာမျက်နှာကို ဖွင့်ထားပေးပါ။'))return;
-        if(!useWebm)webmFallback.hidden=true;
+        webmFallback.hidden=true;
         if(retryMode)pLbl.textContent='ဆုတောင်းစာအဆုံးထိ ပါအောင် ထပ်မံဖန်တီးနေပါတယ်…';
         const card={...state};
         let retryNeeded=false;
@@ -2033,6 +2044,8 @@
             if(webmAlt){ chosenMime=webmAlt; useWebm=true; }
           }
           if(!chosenMime)throw Error(useWebm?'unsupported':'codec');
+          if(useWebm) pLbl.textContent='WebM ဗီဒီယို ဖန်တီးနေပါတယ်။ အက်ပ်အချို့မှာ ဖိုင်အဖြစ်သာ ပေါ်နိုင်ပါတယ်။';
+          else if(chosenMime==='video/mp4') pLbl.textContent='MP4 ဖန်တီးနေပါတယ်။ ဒီဘရောက်ဇာမှာ H.264/AAC ရမရ စစ်ပေးပါမယ်။';
 
           recAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
           await recAudioCtx.resume();
@@ -2211,7 +2224,10 @@
           }
           function renderFrameAt(sec) {
             const pct = Math.min(99, Math.round((sec / TOTAL_SEC) * 100));
-            pBar.style.width = pct + '%'; pPct.textContent = pct + '%';
+            if (pPct.textContent !== pct + '%') {
+              pBar.style.width = pct + '%';
+              pPct.textContent = pct + '%';
+            }
 
             // 1. Sharp Full-Bleed Real Flower Photograph Backdrop
             if (card.theme!=='glass') ctx.drawImage(blurCanvas,0,0);
@@ -2229,7 +2245,7 @@
             glassGrad.addColorStop(1, 'rgba(255,255,255,0.22)');
             ctx.fillStyle = glassGrad;
             ctx.fillRect(42, 42, W - 84, H - 84);
-            ctx.fillStyle = 'rgba(10, 14, 24, 0.22)';
+            ctx.fillStyle = card.theme==='glass' ? 'rgba(10, 14, 24, 0.48)' : 'rgba(10, 14, 24, 0.22)';
             ctx.fillRect(42, 42, W - 84, H - 84);
             ctx.restore();
             roundRectPath(ctx, 42, 42, W - 84, H - 84, 42);
@@ -2456,17 +2472,21 @@
           const recorded=new Blob(chunks,{type:mime});
           pLbl.textContent='ဗီဒီယိုဖိုင် စစ်ဆေးနေပါတယ်…';
           let blob=recorded;
+          let notice=useWebm?'WebM ဖိုင် အသင့်ဖြစ်ပါပြီ။ အက်ပ်အချို့မှာ ဖိုင်အဖြစ်သာ ပေါ်နိုင်ပါတယ်။':'';
           if(!useWebm){
-            try { blob=await normalizeChatMp4(recorded, TOTAL_SEC-1.5); }
-            catch(normErr) {
-              console.warn('MP4 normalize skipped, using recorded MP4:', normErr);
-              blob=recorded.size>8000 ? new Blob([recorded], { type: 'video/mp4' }) : recorded;
+            if(!/^video\/mp4(?:;|$)/i.test(mime) || recorded.size<8000)throw Error('record');
+            try {
+              blob=await normalizeChatMp4(recorded, TOTAL_SEC-1.5);
+              notice='✓ H.264 / AAC MP4 ဖိုင် အသင့်ဖြစ်ပါပြီ။';
+            } catch(normErr) {
+              if(normErr.message==='incomplete')throw normErr;
+              // Retain a playable browser-native recording, with no promise of
+              // H.264/AAC compatibility. Do not relabel another container.
+              notice='MP4 ဖိုင် ရပါပြီ။ H.264/AAC ကို အတည်မပြုနိုင်လို့ iPhone၊ Viber နဲ့ Messenger တချို့မှာ ဖွင့်မရနိုင်ပါ။ မျှဝေမီ စမ်းဖွင့်ပါ။';
             }
           }
-          try { await checkEnding(blob,canvas,TOTAL_SEC); }
-          catch(checkErr) { console.warn('Ending check warning (continuing save):', checkErr); }
-          saveFile(blob,useWebm?'webm':'mp4',card);
-          if(useWebm)pLbl.textContent='✓ WebM ဖိုင် အသင့်ဖြစ်ပါပြီ။ Viber တွင် ဖိုင်အဖြစ်သာ ပေါ်နိုင်ပါတယ်။';
+          await checkEnding(blob,canvas,TOTAL_SEC);
+          saveFile(blob,useWebm?'webm':'mp4',card,notice);
         }catch(err){
           const retryable=['incomplete','record'].includes(err.message) ||
             ['EncodingError','NotSupportedError'].includes(err.name);

@@ -679,8 +679,8 @@
       "ink": "#F4F7FC",
       "muted": "#B8C7E0",
       "hero": "assets/img/hero/gr01_graduation_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
+      "gal1": "assets/img/gallery/gr01_portrait.webp",
+      "gal2": "assets/img/gallery/gr01_diploma.webp",
       "og": "assets/img/og/gr01_graduation_og.jpg"
     },
     {
@@ -697,8 +697,8 @@
       "ink": "#F4F7FC",
       "muted": "#B6C5DE",
       "hero": "assets/img/hero/c01_corporate_gala_hero.webp",
-      "gal1": "assets/img/gallery/w01_royal_gold_gal1.webp",
-      "gal2": "assets/img/gallery/w01_royal_gold_gal2.webp",
+      "gal1": "assets/img/gallery/c01_hall.webp",
+      "gal2": "assets/img/gallery/c01_award.webp",
       "og": "assets/img/og/c01_corporate_gala_og.jpg"
     },
     {

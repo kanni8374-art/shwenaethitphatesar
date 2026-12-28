@@ -33,8 +33,9 @@
     body { background-color: var(--inv-bg); color: var(--inv-ink); }
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
+  <link rel="stylesheet" href="assets/css/invitation-reading.css?v=1">
 </head>
-<body class="min-h-screen">
+<body data-invite="gr01" class="min-h-screen">
 
   <!-- Ambient Theme Particles -->
   <div id="invParticleLayer" class="hidden pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
@@ -119,12 +120,12 @@
 
   <!-- Main Invitation Content -->
   <main id="invContent" class="hidden max-w-md mx-auto min-h-screen shadow-2xl" style="background-color: var(--inv-bg);">
-    <!-- 1. STICKY TOP VIDEO STAGE (Always stays pinned at top while content glides smoothly upward underneath) -->
-    <header class="sticky top-0 z-30 h-[36vh] min-h-[250px] max-h-[340px] w-full overflow-hidden bg-black shadow-xl border-b" style="border-color: var(--inv-accent-soft);">
-      <img id="heroFallbackImg" src="assets/img/hero/gr01_graduation_hero.webp" alt="ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
+    <!-- 1. Video stage and separate reading controls -->
+    <header class="inv-stage w-full overflow-hidden shadow-xl border-b" style="--focus-y:48%; border-color: var(--inv-accent-soft);">
+      <img id="heroFallbackImg" src="assets/img/gallery/gr01_diploma.webp" alt="ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ" class="w-full h-full object-cover object-[50%_22%] animate-kenburns" />
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,4,7,0.38) 0%, rgba(16,4,7,0.18) 38%, rgba(16,4,7,0.82) 82%, rgba(16,4,7,0.96) 100%);"></div>
 
-      <!-- Pinned Couple Name + Date + Quick-Jump Pills -->
+      <!-- Couple Name + Date + Quick-Jump Pills -->
       <div class="absolute inset-x-0 bottom-0 px-3.5 pb-2.5 pt-6 text-center text-white space-y-1.5">
         <h1 class="mm-name-crisp text-[18px] sm:text-[19px] leading-[1.45] text-white">မောင်ကောင်းမြတ်သူ · M.B.B.S</h1>
         <p class="mm-crisp text-[11px] text-[#F4E6CE]">၂၀၂၇ ခုနှစ်၊ မေလ ၁၈ ရက် (အင်္ဂါနေ့) · ညနေ ၆:၃၀ နာရီ</p>
@@ -138,12 +139,12 @@
       </div>
     </header>
 
-    <!-- SCROLLING INVITATION SHEET (Glides gently upward underneath the pinned video) -->
+    <!-- Invitation details -->
     <div class="relative z-10 px-5 py-7 space-y-7" style="background-color: var(--inv-bg);">
       <!-- Circular Editorial Medallion Intro -->
       <div class="text-center space-y-3 pt-1">
         <div class="mx-auto w-36 h-36 rounded-full p-1.5 border-2 shadow-lg" style="border-color: var(--inv-accent);">
-          <img src="assets/img/hero/gr01_graduation_hero.webp" alt="ဘွဲ့ယူ နှင့် ဂုဏ်ပြုညစာစားပွဲ ဖိတ်စာ" class="w-full h-full object-cover object-top rounded-full" />
+          <img src="assets/img/gallery/gr01_portrait.webp" alt="ဘွဲ့ရသူ အမှတ်တရပုံ" class="w-full h-full object-cover object-top rounded-full" />
         </div>
         <div class="gold-divider text-xs">✦</div>
       </div>
@@ -274,11 +275,11 @@
           <h3 class="font-mm-kanote text-[18px]" style="color: var(--inv-primary);">အမှတ်တရ ဓာတ်ပုံများ</h3>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal1.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal1.webp" alt="Gallery 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/gr01_portrait.webp">
+            <img src="assets/img/gallery/gr01_portrait.webp" alt="ဘွဲ့ရသူ အမှတ်တရပုံ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </button>
-          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/w01_royal_gold_gal2.webp">
-            <img src="assets/img/gallery/w01_royal_gold_gal2.webp" alt="Gallery 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <button type="button" class="gallery-thumb rounded-2xl overflow-hidden aspect-[4/5] border" style="border-color: var(--hairline);" data-src="assets/img/gallery/gr01_diploma.webp">
+            <img src="assets/img/gallery/gr01_diploma.webp" alt="ဘွဲ့ဦးထုပ်နှင့် ဘွဲ့လက်မှတ်" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </button>
         </div>
       </section>

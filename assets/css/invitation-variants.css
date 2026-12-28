@@ -91,10 +91,10 @@
   text-align: center;
 }
 .variant-ornament { color: var(--inv-accent); font-size: 1.15rem; letter-spacing: .15em; }
-.variant-ampersand { display: block; font-size: .5em; margin: .32rem; }
+.variant-ampersand { display: block; font-size: max(13px, .5em); margin: .32rem; }
 .variant-titlebar { padding: 1.45rem 1rem; text-align: center; background: var(--inv-bg); }
 .variant-timegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .36rem; margin: 1rem 0; }
-.variant-timegrid > div { padding: .65rem .2rem; border: 1px solid var(--hairline); background: var(--inv-bg); font-size: .75rem; }
+.variant-timegrid > div { padding: .65rem .2rem; border: 1px solid var(--hairline); background: var(--inv-bg); font-size: .84rem; }
 .variant-timegrid strong { display: block; font-size: 1.25rem; color: var(--inv-primary); }
 .variant-gallery {
   display: grid; grid-auto-flow: column; grid-auto-columns: min(76%, 280px); gap: .7rem;
@@ -113,7 +113,9 @@
 .variant-giftbox[open] p { animation: variant-gift .32s ease both; padding-top: .6rem; }
 @keyframes variant-gift { from { opacity: 0; transform: translateY(.4rem); } }
 .variant-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
-.variant-links a { color: var(--inv-primary); }
+.variant-links a:not(.variant-primary) { color: var(--inv-primary); }
+/* Override the generic footer link rule in core.css. */
+#invContent footer .variant-links a.variant-primary { color: #fff !important; }
 .variant-links a[aria-current] { text-decoration-thickness: 2px; font-weight: 700; }
 .variant-footer { padding: 1.75rem; text-align: center; background: var(--inv-bg); }
 .variant-lightbox {

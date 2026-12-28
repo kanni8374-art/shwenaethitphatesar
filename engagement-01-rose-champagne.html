@@ -1075,8 +1075,9 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
+  <link rel="stylesheet" href="assets/css/invitation-reading.css?v=1">
 </head>
-<body>
+<body data-invite="e01">
 
   <!-- Ambient Champagne Shimmer & Rose Petals -->
   <div id="shimmerLayer" aria-hidden="true"></div>
@@ -1123,6 +1124,7 @@
 
   <!-- 2. MAIN INVITATION CONTENT -->
   <main id="invMain">
+    <button type="button" id="soundPill" aria-pressed="false" aria-label="တေးဂီတ">♪</button>
     <!-- Sticky Romantic Video Stage -->
     <header class="video-stage">
       <img id="stageFallbackImg" src="e01_eng_ring.webp" onerror="this.onerror=null;this.src='assets/img/hero/e01_engagement_hero.webp';" alt="စေ့စပ်မင်္ဂလာ မြင်ကွင်း" class="fallback-img" />
@@ -1151,7 +1153,7 @@
       <!-- Medallion Intro -->
       <div class="medallion-wrap reveal">
         <div class="medallion-ring">
-          <img src="assets/img/hero/e01_engagement_hero.webp" alt="မောင်သုတအောင် နှင့် မမြတ်နိုးခင်" />
+          <img src="e01_eng_couple.webp" alt="မောင်သုတအောင် နှင့် မမြတ်နိုးခင်" />
         </div>
         <p class="quote-line">“Two hearts, one timeless promise.”</p>
       </div>
@@ -1396,6 +1398,14 @@
       // =====================================================
       var audioCtx = null;
       var musicPlaying = false;
+      var musicEnabled = true;
+      var soundPill = document.getElementById('soundPill');
+      function updateSoundButton() {
+        if (!soundPill) return;
+        soundPill.setAttribute('aria-pressed', String(musicPlaying));
+        soundPill.classList.toggle('playing', musicPlaying);
+        soundPill.textContent = musicPlaying ? '♫' : '🔇';
+      }
       var melodyTimer = null;
       
 
@@ -1451,6 +1461,7 @@
       }
 
       function startMusic() {
+        if (!musicEnabled) return;
         try {
           if (!audioCtx) {
             var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1460,8 +1471,7 @@
           if (audioCtx.state === 'suspended') { audioCtx.resume(); }
           if (!musicPlaying) {
             musicPlaying = true;
-            
-            
+            updateSoundButton();
             scheduleNextNote();
           }
         } catch (e) {}
@@ -1470,13 +1480,8 @@
       function stopMusic() {
         musicPlaying = false;
         clearTimeout(melodyTimer);
-        
-        
+        updateSoundButton();
       }
-
-      soundPill.addEventListener('click', function () {
-        if (musicPlaying) { stopMusic(); } else { startMusic(); }
-      });
 
       // =====================================================
       // CHAMPAGNE SHIMMER & BLUSH ROSE PETALS
@@ -1611,6 +1616,7 @@
         startMusic();
 
         if (engVideo) {
+          if (engVideo.readyState >= 2) engVideo.classList.add('ready');
           var playPromise = engVideo.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () {});
@@ -1626,6 +1632,14 @@
 
       document.getElementById('ringSealBtn').addEventListener('click', openInvitation);
       document.getElementById('openInviteBtn').addEventListener('click', openInvitation);
+      if (soundPill) {
+        soundPill.classList.add('show');
+        soundPill.addEventListener('click', function () {
+          musicEnabled = !musicPlaying;
+          if (musicEnabled) startMusic();
+          else stopMusic();
+        });
+      }
 
       // =====================================================
       // SCROLL REVEAL

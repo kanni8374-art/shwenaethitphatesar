@@ -1000,8 +1000,9 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/guest-forms.css?v=1" />
+  <link rel="stylesheet" href="assets/css/invitation-reading.css?v=1">
 </head>
-<body>
+<body data-invite="s01">
 
   <!-- Ambient Floating Lotus Petals & Golden Merit Sparkles -->
   <div id="lotusLayer" aria-hidden="true"></div>
@@ -1049,6 +1050,7 @@
 
   <!-- 2. MAIN INVITATION CONTENT -->
   <main id="invMain">
+    <button type="button" id="soundPill" aria-pressed="false" aria-label="တေးဂီတ">♪</button>
     <!-- Sticky Dawn Video Stage -->
     <header class="video-stage">
       <img id="stageFallbackImg" src="s01_soon_offering.webp" onerror="this.onerror=null;this.src='assets/img/hero/s01_soon_kyway_hero.webp';" alt="မင်္ဂလာဦးဆွမ်းကျွေး မြင်ကွင်း" class="fallback-img" />
@@ -1076,7 +1078,7 @@
       <!-- Medallion Intro -->
       <div class="medallion-wrap reveal">
         <div class="medallion-ring">
-          <img src="assets/img/hero/s01_soon_kyway_hero.webp" alt="မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို" />
+          <img src="s01_soon_offering.webp" alt="မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို" />
         </div>
         <p class="blessing-line">✦ မင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပါစေ ✦</p>
       </div>
@@ -1271,6 +1273,14 @@
       // =====================================================
       var audioCtx = null;
       var musicPlaying = false;
+      var musicEnabled = true;
+      var soundPill = document.getElementById('soundPill');
+      function updateSoundButton() {
+        if (!soundPill) return;
+        soundPill.setAttribute('aria-pressed', String(musicPlaying));
+        soundPill.classList.toggle('playing', musicPlaying);
+        soundPill.textContent = musicPlaying ? '♫' : '🔇';
+      }
       var melodyTimer = null;
       
 
@@ -1327,6 +1337,7 @@
       }
 
       function startMusic() {
+        if (!musicEnabled) return;
         try {
           if (!audioCtx) {
             var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1336,8 +1347,7 @@
           if (audioCtx.state === 'suspended') { audioCtx.resume(); }
           if (!musicPlaying) {
             musicPlaying = true;
-            
-            
+            updateSoundButton();
             scheduleNextNote();
           }
         } catch (e) {}
@@ -1346,13 +1356,8 @@
       function stopMusic() {
         musicPlaying = false;
         clearTimeout(melodyTimer);
-        
-        
+        updateSoundButton();
       }
-
-      soundPill.addEventListener('click', function () {
-        if (musicPlaying) { stopMusic(); } else { startMusic(); }
-      });
 
       // =====================================================
       // FLOATING LOTUS PETALS + GOLDEN MERIT SPARKLES
@@ -1492,6 +1497,7 @@
         startMusic();
 
         if (meritVideo) {
+          if (meritVideo.readyState >= 2) meritVideo.classList.add('ready');
           var playPromise = meritVideo.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () {});
@@ -1507,6 +1513,14 @@
 
       document.getElementById('lotusSealBtn').addEventListener('click', openInvitation);
       document.getElementById('openInviteBtn').addEventListener('click', openInvitation);
+      if (soundPill) {
+        soundPill.classList.add('show');
+        soundPill.addEventListener('click', function () {
+          musicEnabled = !musicPlaying;
+          if (musicEnabled) startMusic();
+          else stopMusic();
+        });
+      }
 
       // =====================================================
       // SCROLL REVEAL
