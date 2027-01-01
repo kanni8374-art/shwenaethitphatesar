@@ -96,7 +96,7 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
     #nyOrder { text-align: center; border-block: 1px solid #e5b85b66; margin: 1rem auto; padding: 1rem 0; color: #fff7df; }
     #nyOrder strong { font: bold 1.2rem/2 'Noto Serif Myanmar', serif; color: #ffdc90; }
     #nyOrder a { text-decoration: underline; text-underline-offset: .3em; }
-    .new-year #choices:not(.other-year) .normal-price, html:not(.new-year) .offer-price, .other-year .offer-price { display: none; }
+    .new-year #choices.wedding-offer .normal-price, html:not(.new-year) .offer-price, .other-year .offer-price { display: none; }
   </style>
 </head>
 <body class="studio-navy min-h-screen">
@@ -121,8 +121,8 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
       <p class="letter">SHWE NAE THIT &nbsp; / &nbsp; BOOKING</p>
       <h1 id="orderTitle" class="font-mm-serif">ဖိတ်စာ မှာယူရန်</h1>
       <div id="nyOrder" hidden>
-        <strong>နှစ်သစ်ကူး 50% OFF · ၇၅,၀၀၀ ကျပ်</strong>
-        <p>၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်မယ့် မင်္ဂလာဆောင်၊ အိမ်တက်မင်္ဂလာနဲ့ အလှူပွဲ ဖိတ်စာတွေအတွက်ပါ။</p>
+        <strong id="nyOrderTitle">နှစ်သစ်ကူး 50% OFF</strong>
+        <p>မင်္ဂလာဆောင်ဖိတ်စာ package ဘယ်လိုရွေးရွေး ၇၅,၀၀၀ ကျပ်ပါ။ အခြားပွဲဖိတ်စာများလည်း 50% လျှော့ဈေးဖြင့် စုံစမ်းနိုင်ပါတယ်။</p>
         <a href="index.html#promotion">ပါဝင်တဲ့ ဝန်ဆောင်မှုများ</a> · <a href="viber://chat?number=%2B959259906902">Viber မှာ စုံစမ်းမယ်</a>
       </div>
       <p class="intro" id="regularIntro">ဈေးနှုန်းညှိနှိုင်းရန် • ဒီဇိုင်း၊ ပွဲရက်နဲ့ လိုအပ်တဲ့ ဝန်ဆောင်မှုအလိုက် ဈေးနှုန်းကို ညှိနှိုင်းနိုင်ပါတယ်။</p>
@@ -142,17 +142,17 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
         <div id="pkgCardStandard" class="pkg-card bg-[#0B3D2C]/90 rounded-3xl border-2 border-[#E5B85B]/25 p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Standard Wedding</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[11px] font-bold text-[#DCF0E6]">ဓာတ်ပုံ QR မပါ</span>
+              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#E5B85B] font-bold">Live Photo Package</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#052118] border border-[#E5B85B]/35 text-[11px] font-bold text-[#DCF0E6]">Live Photo ပါဝင်</span>
             </div>
-            <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ သီးသန့်</h3>
+            <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">Live Photo Wall ပါ မင်္ဂလာဖိတ်စာ</h3>
             <div class="pt-1">
-              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]"><span class="normal-price">ဈေးနှုန်းညှိနှိုင်းရန်</span><span class="offer-price">၇၅,၀၀၀ ကျပ် · 50% OFF</span></p>
+              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]"><span class="normal-price">၁၀၀,၀၀၀ ကျပ်</span><span class="offer-price">၇၅,၀၀၀ ကျပ် · 50% OFF</span></p>
             </div>
             <ul class="space-y-1.5 text-xs text-[#DCF0E6] pt-2 border-t border-[#E5B85B]/20">
               <li>✓ မင်္ဂလာဒီဇိုင်း (၃၂) မျိုးမှ စိတ်ကြိုက်ရွေး</li>
               <li>✓ ပွဲရှင်ကိုယ်တိုင် ဧည့်သည်အမည် အကန့်အသတ်မရှိ ပြောင်းဖိတ်နိုင်</li>
-              <li>✓ ဓာတ်ပုံ Gallery (၁၀ ပုံအထိ) + တေးဂီတ + Maps + RSVP + KBZPay</li>
+              <li>✓ ဓာတ်ပုံ Gallery + တေးဂီတ + Maps + RSVP + KBZPay + Live Photo Wall</li>
               <li class="text-[#F8DFA0] font-bold">✦ စာသား/ဓာတ်ပုံ ပြင်ဆင်မှု အကန့်အသတ်မရှိ (Layout ပြောင်းလဲမှု ၂–၃ ကြိမ်)</li>
             </ul>
           </div>
@@ -164,19 +164,19 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
           <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#C89632] to-[#F5D27A] text-[#1B1105] text-[11px] font-bold shadow">✦ အရွေးအများဆုံး</span>
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#F5D27A] font-bold">Royal Complete</span>
+              <span class="font-en-serif text-xs uppercase tracking-[0.2em] text-[#F5D27A] font-bold">Video + Photo Package</span>
               <span class="px-2.5 py-0.5 rounded-full bg-[#34D399]/20 border border-[#34D399]/50 text-[11px] font-bold text-[#34D399]">📸 ဓာတ်ပုံ QR ပါ</span>
             </div>
-            <h3 class="font-mm-serif text-xl font-bold text-white">မင်္ဂလာဖိတ်စာ + Live ဓာတ်ပုံ QR</h3>
+            <h3 class="font-mm-serif text-xl font-bold text-white">Pre-wedding ဗီဒီယိုနှင့် ဓာတ်ပုံဖန်တီးမှုပါ မင်္ဂလာဖိတ်စာ</h3>
             <div class="pt-1">
-              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]">ဈေးနှုန်းညှိနှိုင်းရန်</p>
+              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]"><span class="normal-price">၁၅၀,၀၀၀ ကျပ်</span><span class="offer-price">၇၅,၀၀၀ ကျပ် · 50% OFF</span></p>
             </div>
             <ul class="space-y-1.5 text-xs text-[#EDF7F2] pt-2 border-t border-[#E5B85B]/25">
-              <li>✓ Standard Wedding ပါဝင်မှုအားလုံး</li>
-              <li>✓ ခန်းမစားပွဲတင် QR ဖြင့် ဧည့်သည်များ Live ဓာတ်ပုံတင်နိုင်</li>
-              <li>✓ ခန်းမ TV/Projector Instant Slideshow + ပွဲပြီး Google Drive ပုံအားလုံးပြန်ပေး</li>
-              <li>✓ ဓာတ်ပုံ၊ တင်သူအမည်နှင့် ဆုတောင်းစာများကို ကြည့်ရန် ပွဲသီးသန့် Album Link ၁ နှစ်စာ</li>
-              <li>✓ ပွဲပြီး (၇) ရက်အတွင်း Forever Keepsake Video အမှတ်တရ ဗီဒီယိုဖန်တီးပေး</li>
+              <li>✓ Live Photo Package ပါဝင်မှုအားလုံး</li>
+              <li>✓ ဓာတ်ပုံတင်နိုင်သော QR၊ ပွဲဓာတ်ပုံများအတွက် Album Link ၁ နှစ်စာ</li>
+              <li>✓ Pre-wedding မရိုက်ရသေးသူများအတွက် ဓာတ်ပုံမှ ၈ စက္ကန့်ဗီဒီယို ၁ ပုဒ် ဖန်တီးပေး</li>
+              <li>✓ စိတ်ကြိုက်ဝတ်စုံဒီဇိုင်းအတိုင်း ဓာတ်ပုံ ၁၀ ပုံ ထည့်သွင်းပေး</li>
+              <li>✓ မင်္ဂလာဖိတ်စာ၊ Maps၊ တေးဂီတ၊ Gallery နဲ့ လက်ဖွဲ့ QR</li>
               <li class="text-[#F8DFA0] font-bold">✦ စာသား/ဓာတ်ပုံ ပြင်ဆင်မှု အကန့်အသတ်မရှိ (Layout ပြောင်းလဲမှု ၂–၃ ကြိမ်)</li>
             </ul>
           </div>

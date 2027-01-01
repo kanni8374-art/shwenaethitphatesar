@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const PACKAGES = {standard:{name:'Standard Wedding (ဓာတ်ပုံ QR မပါ)'},royal:{name:'Royal Complete (+ Live ဓာတ်ပုံ QR)'}};
+const PACKAGES = {standard:{name:'Live Photo Wall ပါ မင်္ဂလာဖိတ်စာ'},royal:{name:'ဗီဒီယိုနှင့် ဓာတ်ပုံဖန်တီးမှုပါ မင်္ဂလာဖိတ်စာ'}};
 let selectedPkg = 'standard', booking = false, themes = [], slipDataUrl = '';
     function showToast(m) {
       const t = document.getElementById('toast');
@@ -50,19 +50,19 @@ const label = () => kind.value==='w' ? PACKAGES[selectedPkg].name : kinds[kind.v
 const hideDraft = () => { $('inquiry').hidden = true; $('error').textContent=''; };
 // Keep the agreed total and deposit under the studio's existing booking process.
 function offerApplies() {
-  return document.documentElement.classList.contains('new-year') &&
-    (!day.value || day.value.startsWith('2027-')) &&
-    (kind.value === 'a' || kind.value === 'h' || (kind.value === 'w' && selectedPkg === 'standard'));
+  return document.documentElement.classList.contains('new-year');
 }
 function updateOffer() {
   const offer = offerApplies();
   $('nyOrder').hidden = !offer;
   $('regularIntro').hidden = offer;
   $('choices').classList.toggle('other-year', !!day.value && !day.value.startsWith('2027-'));
+  $('choices').classList.toggle('wedding-offer', offer && kind.value === 'w');
+  $('nyOrderTitle').textContent = offer && kind.value === 'w' ? 'နှစ်သစ်ကူး 50% OFF · ၇၅,၀၀၀ ကျပ်' : 'အခြားဖိတ်စာများ 50% OFF';
   $('ask').textContent = offer ? 'အထူးဈေး စုံစမ်းမယ်' : 'ဈေးနှုန်းမေးမယ်';
   $('book').textContent = offer ? 'အတည်ပြုပြီး မှာမယ်' : 'ဈေးညှိပြီး မှာမယ်';
   if (!booking) send.textContent = offer ? 'စုံစမ်းစာ ပြင်ဆင်မယ်' : 'ဈေးမေးစာ ပြင်ဆင်မယ်';
-  $('total').placeholder = offer ? '၇၅,၀၀၀ ကျပ်' : 'ကျပ်';
+  $('total').placeholder = offer && kind.value === 'w' ? '၇၅,၀၀၀ ကျပ်' : 'ဈေးနှုန်းမေးမြန်းရန်';
 }
 document.addEventListener('snt-offer-change', () => { updateOffer(); hideDraft(); });
 day.addEventListener('input', updateOffer);
@@ -187,9 +187,9 @@ form.onsubmit=async e=>{
   if(!phone)return;
   const theme=design.selectedOptions[0].text, notes=$('notesInput').value.trim();
   if(!booking) {
-    const greeting = offerApplies()
-      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% OFF (၇၅,၀၀၀ ကျပ်) နဲ့ ကြိုတင်အပ်နှံချင်ပါတယ်။'
-      : 'မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။';
+    const greeting = offerApplies() && kind.value === 'w'
+      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး promotion အတွင်း မင်္ဂလာဆောင်ဖိတ်စာ ၇၅,၀၀၀ ကျပ် package ကို ကြိုတင်အပ်နှံချင်ပါတယ်။'
+      : offerApplies() ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% လျှော့ဈေးနဲ့ အခြားပွဲဖိတ်စာ ဈေးနှုန်းမေးလိုပါတယ်။' : 'မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။';
     $('message').value=[greeting, label(),theme,day.value||'ပွဲရက် မသတ်မှတ်ရသေးပါ။',phone,notes].filter(Boolean).join('\n');
     $('inquiry').hidden=false;
     $('message').focus();
