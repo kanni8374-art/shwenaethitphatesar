@@ -129,8 +129,6 @@ summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
 .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
 .package { border-radius: var(--radius); border: 1px solid var(--line); background: var(--light); padding: clamp(20px, 4vw, 39px); display: flex; align-items: flex-start; flex-direction: column; gap: .55rem; }
 .package.featured { background: #f0e8d6; border-color: #c0a477; }
-.package .price { color: var(--ink); margin-top: .2rem; font-size: 1.08rem; }
-.price strong { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.2; }
 .deposit { font-size: .95rem; }
 .package ul { margin: .45rem 0 .7rem; padding: 0 0 0 1.1rem; color: var(--muted); }
 .package li { margin: .22rem 0; }
@@ -479,9 +477,9 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
             <span class="ny-sale" lang="en">50% <span>OFF</span></span>
           </h1>
           <p class="ny-event">မင်္ဂလာဆောင်၊ အိမ်တက်မင်္ဂလာနဲ့ အလှူပွဲအတွက်<br>ရွှေနေ့သစ် ဒစ်ဂျစ်တယ်ဖိတ်စာ</p>
-          <p class="ny-price"><strong>မင်္ဂလာဆောင်ဖိတ်စာ အထူးပရိုမိုးရှင်း</strong></p>
+          <p class="ny-price"><strong>ဧည့်သည် ကြိုက်သလောက် ဖိတ်ပါ</strong></p>
           <div class="actions">
-            <a class="button ny-book" href="order.html?pkg=standard&amp;promo=ny2027">
+            <a class="button ny-book" href="order.html?pkg=royal&amp;promo=ny2027">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>ကြိုတင်အပ်နှံမယ်
             </a>
             <a class="button ny-view" href="#designs">
@@ -496,7 +494,7 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="33" rx="4"/><path d="M14 5v10M34 5v10M5 20h38m-19 4 2.3 5 5.7.7-4.2 3.7 1.2 5.5-5-2.8-5 2.8 1.2-5.5-4.2-3.7 5.7-.7z"/></svg>
         <div>
           <h2>၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အထိ <span>၃ ရက်တိတိ</span></h2>
-          <p>မင်္ဂလာဆောင်ဖိတ်စာ package အားလုံးကို 50% လျှော့ဈေးနဲ့ ကြိုတင်အပ်နှံနိုင်ပါတယ်။ အခြားပွဲဖိတ်စာတွေကိုလည်း 50% လျှော့ဈေးနဲ့ စုံစမ်းနိုင်ပါတယ်။ အသေးစိတ်ဈေးနှုန်းကို Viber သို့မဟုတ် အပ်နှံရန်စာမျက်နှာမှာ မေးမြန်းနိုင်ပါတယ်။</p>
+          <p>မင်္ဂလာဖိတ်စာအတွက် Live Photo Wall၊ ဗီဒီယိုနဲ့ ဓာတ်ပုံဖန်တီးမှုအပါအဝင် ဝန်ဆောင်မှုအားလုံး ရပါတယ်။ ပွဲရက်က နောက်လတွေမှာဖြစ်လည်း ဒီ ၃ ရက်အတွင်း ကြိုအပ်နိုင်ပါတယ်။ အခြားပွဲဖိတ်စာတွေလည်း 50% လျှော့ပေးပါတယ်။</p>
         </div>
         <div class="ny-count" role="timer" aria-label="လျှော့ဈေးရဖို့ ကျန်တဲ့အချိန်">
           <span><b id="nyDays"></b>ရက်</span><span><b id="nyHours"></b>နာရီ</span><span><b id="nyMinutes"></b>မိနစ်</span><span><b id="nySeconds"></b>စက္ကန့်</span>
@@ -748,31 +746,29 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
           <article class="package reveal">
             <p class="eyebrow">Live Photo Package</p>
             <h3>Live Photo Wall ပါ မင်္ဂလာဖိတ်စာ</h3>
-            <p class="price"><strong>ဈေးနှုန်းအသေးစိတ် မေးမြန်းရန်</strong></p>
             <p class="ny-only">၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်ရန်</p>
             <ul>
               <li>မင်္ဂလာဖိတ်စာ နမူနာ ၃၂ မျိုးမှ ရွေးချယ်နိုင်</li>
               <li>ပွဲရှင်ကိုယ်တိုင် ဧည့်သည်အမည်တပ်ပြီး ဖိတ်နိုင်</li>
               <li>Gallery၊ တေးဂီတ၊ Maps၊ RSVP၊ KBZPay နဲ့ Live Photo Wall</li>
             </ul>
-            <a class="button secondary" href="order.html?pkg=standard">Live Photo package မှာယူမယ် <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="order.html?pkg=standard">Live Photo ဈေးမေးမယ် <span aria-hidden="true">→</span></a>
           </article>
           <article class="package featured reveal">
             <p class="eyebrow">Pre-wedding Creation Package</p>
             <h3>ဗီဒီယိုနဲ့ ဓာတ်ပုံဖန်တီးမှုပါ မင်္ဂလာဖိတ်စာ</h3>
-            <p class="price"><strong>ဈေးနှုန်းအသေးစိတ် မေးမြန်းရန်</strong></p>
             <p class="ny-only">၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်ရန်</p>
             <ul>
               <li>Live Photo package ပါဝင်မှုအားလုံး</li>
               <li>Pre-wedding မရိုက်ရသေးသူများအတွက် ဓာတ်ပုံမှ ဗီဒီယို ၈ စက္ကန့် ၁ ပုဒ် ဖန်တီးပေးခြင်း</li>
               <li>စိတ်ကြိုက်ဝတ်စုံဒီဇိုင်းနဲ့ ဓာတ်ပုံ ၁၀ ပုံ ထည့်သွင်းပေးခြင်း</li>
             </ul>
-            <a class="button primary" href="order.html?pkg=royal">Video + Photo package မှာယူမယ် <span aria-hidden="true">→</span></a>
+            <a class="button primary" href="order.html?pkg=royal">Video + Photo ဈေးမေးမယ် <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <details class="other-pricing">
           <summary>အလှူ၊ မွေးနေ့နဲ့ အခြားပွဲဖိတ်စာ ဝန်ဆောင်မှုများ</summary>
-          <p class="ny-only">မင်္ဂလာဆောင်မဟုတ်တဲ့ အလှူ၊ အိမ်တက်နဲ့ အခြားဖိတ်စာများကိုလည်း ၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်ပါက 50% လျှော့ဈေးဖြင့် ရယူနိုင်ပါတယ်။ ဈေးနှုန်းသီးသန့် မသတ်မှတ်ရသေးသောကြောင့် ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်။</p>
+          <p class="ny-only">မင်္ဂလာဆောင်မဟုတ်တဲ့ အလှူ၊ အိမ်တက်နဲ့ အခြားဖိတ်စာများကိုလည်း ၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်ပါက 50% လျှော့ဈေးဖြင့် ရယူနိုင်ပါတယ်။ အသေးစိတ်ကို Viber မှာ မေးမြန်းနိုင်ပါတယ်။</p>
           <p class="ny-regular">ရှိပြီးသား နမူနာအတိုင်း သို့မဟုတ် ပုံထည့်ပြီး စိတ်ကြိုက်ဒီဇိုင်းပြင်ဆင်လိုပါက <strong>ဈေးနှုန်းညှိနှိုင်းရန်</strong> ဖိတ်ခေါ်အပ်ပါသည်။</p>
           <a class="text-link" href="order.html?event=ahlu">ပွဲအမျိုးအစားရွေးရန် →</a>
         </details>
@@ -954,7 +950,7 @@ document.querySelectorAll('[data-inquiry]').forEach(button => {
   button.addEventListener('click', () => {
     $('orderMsgBox').value = [
       'မင်္ဂလာပါ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို။',
-      document.documentElement.classList.contains('new-year') && /^[wah]\d/.test(button.dataset.design) ? 'နှစ်သစ်ကူး 50% OFF အကြောင်း စုံစမ်းချင်ပါတယ်။' : '',
+      document.documentElement.classList.contains('new-year') ? 'နှစ်သစ်ကူး 50% OFF အကြောင်း စုံစမ်းချင်ပါတယ်။' : '',
       'မေးမြန်းလိုသည့်ဖိတ်စာ — ' + button.dataset.inquiry,
       'ပွဲရက် — ',
       'ဆက်သွယ်ရန် — '

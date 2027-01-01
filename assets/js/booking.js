@@ -56,8 +56,6 @@ function updateOffer() {
   const offer = offerApplies();
   $('nyOrder').hidden = !offer;
   $('regularIntro').hidden = offer;
-  $('choices').classList.toggle('other-year', !!day.value && !day.value.startsWith('2027-'));
-  $('choices').classList.toggle('wedding-offer', offer && kind.value === 'w');
   $('nyOrderTitle').textContent = offer && kind.value === 'w' ? 'မင်္ဂလာဆောင်ဖိတ်စာ နှစ်သစ်ကူး 50% OFF' : 'အခြားဖိတ်စာများ 50% OFF';
   $('ask').textContent = offer ? 'အထူးဈေး စုံစမ်းမယ်' : 'ဈေးနှုန်းမေးမယ်';
   $('book').textContent = offer ? 'အတည်ပြုပြီး မှာမယ်' : 'ဈေးညှိပြီး မှာမယ်';
@@ -65,7 +63,6 @@ function updateOffer() {
   $('total').placeholder = 'သဘောတူထားသော ဈေးနှုန်းထည့်ရန်';
 }
 document.addEventListener('snt-offer-change', () => { updateOffer(); hideDraft(); });
-day.addEventListener('input', updateOffer);
 function loadDesigns(key) {
   const choices = themes.filter(t=>prefix(t.key)===kind.value);
   design.replaceChildren(...choices.map(t=>new Option(t.label,t.key)));
@@ -104,7 +101,8 @@ $('agreed').onchange=()=>{$('paymentAccount').hidden=!$('agreed').checked;};
 kind.onchange=()=>loadDesigns();
 day.min=today();
 form.oninput=hideDraft;
-selectPackage(params.get('pkg')==='royal'?'royal':'standard');
+const requestedPackage = params.get('pkg') || (offerApplies() ? 'royal' : 'standard');
+selectPackage(requestedPackage === 'royal' ? 'royal' : 'standard');
 mode(false);
 async function init() {
   try {
@@ -188,7 +186,7 @@ form.onsubmit=async e=>{
   const theme=design.selectedOptions[0].text, notes=$('notesInput').value.trim();
   if(!booking) {
     const greeting = offerApplies() && kind.value === 'w'
-      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး promotion အတွင်း မင်္ဂလာဆောင်ဖိတ်စာ package အတွက် ဈေးနှုန်းအသေးစိတ် စုံစမ်းလိုပါတယ်။'
+      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% လျှော့ဈေးနဲ့ မင်္ဂလာဆောင်ဖိတ်စာအတွက် ဈေးနှုန်းအသေးစိတ် စုံစမ်းလိုပါတယ်။'
       : offerApplies() ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% လျှော့ဈေးနဲ့ အခြားပွဲဖိတ်စာ ဈေးနှုန်းမေးလိုပါတယ်။' : 'မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။';
     $('message').value=[greeting, label(),theme,day.value||'ပွဲရက် မသတ်မှတ်ရသေးပါ။',phone,notes].filter(Boolean).join('\n');
     $('inquiry').hidden=false;
