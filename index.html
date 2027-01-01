@@ -353,7 +353,10 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
 .header-order,.menu-toggle{padding-inline:9px;font-size:15px}
 }
 @media(max-width:355px){.brand small{display:none}.brand img{width:28px}.header-order,.menu-toggle{padding-inline:7px;font-size:14px}}
-</style></head>
+</style>
+  <link rel="stylesheet" href="assets/css/new-year.css">
+  <script src="assets/js/new-year.js"></script>
+</head>
 <body>
 <svg class="post-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
  <defs>
@@ -455,6 +458,7 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
       </a>
       <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav">မီနူး</button>
       <nav id="siteNav" class="site-nav" aria-label="ပင်မမီနူး">
+        <a class="ny-only ny-nav" href="#promotion">50% OFF</a>
         <a href="#designs">ဖိတ်စာဒီဇိုင်း</a>
         <a href="greeting-01-birthday-card.html">အခမဲ့ မွေးနေ့ကတ်</a>
         <a href="#experience">Photo Wall</a>
@@ -467,6 +471,71 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
   </header>
 
   <main id="main">
+    <section class="ny-only ny-hero" aria-labelledby="nyTitle" id="new-year">
+      <div class="shell">
+        <div class="ny-copy">
+          <p class="ny-kicker" lang="en">New Year 2027</p>
+          <h1 id="nyTitle">နှစ်သစ်ကူး အထူးလျှော့ဈေး
+            <span class="ny-sale" lang="en">50% <span>OFF</span></span>
+          </h1>
+          <p class="ny-event">မင်္ဂလာဆောင်၊ အိမ်တက်မင်္ဂလာနဲ့ အလှူပွဲအတွက်<br>ရွှေနေ့သစ် ဒစ်ဂျစ်တယ်ဖိတ်စာ</p>
+          <p class="ny-price"><del>၁၅၀,၀၀၀ ကျပ်</del> <strong>၇၅,၀၀၀ ကျပ်</strong></p>
+          <div class="actions">
+            <a class="button ny-book" href="order.html?pkg=standard&amp;promo=ny2027">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>ကြိုတင်အပ်နှံမယ်
+            </a>
+            <a class="button ny-view" href="#designs">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>နမူနာကြည့်မယ်
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ny-only ny-period" aria-label="ပရိုမိုးရှင်းကာလ">
+      <div class="shell">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="33" rx="4"/><path d="M14 5v10M34 5v10M5 20h38m-19 4 2.3 5 5.7.7-4.2 3.7 1.2 5.5-5-2.8-5 2.8 1.2-5.5-4.2-3.7 5.7-.7z"/></svg>
+        <div>
+          <h2>၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အထိ <span>၃ ရက်တိတိ</span></h2>
+          <p>၂၀၂၇ ထဲမှာ ပွဲရက် ဘယ်လဖြစ်ဖြစ် ဒီ ၃ ရက်အတွင်း ကြိုအပ်ထားရင် တစ်ဝက်ဈေးနဲ့ ရပါမယ်။</p>
+        </div>
+        <div class="ny-count" role="timer" aria-label="လျှော့ဈေးရဖို့ ကျန်တဲ့အချိန်">
+          <span><b id="nyDays"></b>ရက်</span><span><b id="nyHours"></b>နာရီ</span><span><b id="nyMinutes"></b>မိနစ်</span><span><b id="nySeconds"></b>စက္ကန့်</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ny-only ny-details shell" id="promotion" aria-labelledby="nyFeatures">
+      <p class="ny-kicker" lang="en">Digital Invitation</p>
+      <h2 id="nyFeatures">ဖိတ်စာမှာ ဘာတွေပါဝင်လဲ</h2>
+      <div class="ny-features">
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18v22h38V18L24 32zM5 40l13-12m25 12L30 28M5 18l7-5m31 5-7-5M12 23V6h24v17"/><path d="M24 23c-2-2-8-6-6-9 1-3 5-3 6 0 1-3 5-3 6 0 2 3-4 7-6 9z"/></svg>
+          <h3>နာမည်တပ် ဖိတ်စာ</h3>
+          <p>ဖုန်းမှာ ဖတ်ရလွယ်တဲ့ မြန်မာ့ဟန်ဒီဇိုင်းကို ရွေးပါ။ ပြည်တွင်း၊ ပြည်ပက ဧည့်သည်တစ်ဦးချင်းစီရဲ့ နာမည်ထည့်ပြီး Viber၊ Messenger ကနေ ချက်ချင်း ဖိတ်နိုင်ပါတယ်။</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 35S11 23 11 16a13 13 0 0 1 26 0c0 7-13 19-13 19z"/><circle cx="24" cy="16" r="5"/><path d="M13 31C-5 36 6 43 24 43s29-7 11-12"/></svg>
+          <h3>မြေပုံ၊ ဓာတ်ပုံနဲ့ တေးသံ</h3>
+          <p>ခန်းမလိပ်စာကို တစ်ချက်နှိပ်ရုံနဲ့ Google Maps မှာ လမ်းကြောင်းကြည့်နိုင်ပါတယ်။ နောက်ခံတေးသံနဲ့အတူ အမှတ်တရပုံတွေကိုလည်း Gallery မှာ ကြည့်နိုင်ပါတယ်။</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 19h38v7H5zM9 26v16h30V26M21 19v23m6-23v23M24 19C11 19 8 13 12 8s11 2 12 11c13 0 16-6 12-11s-11 2-12 11Z"/></svg>
+          <h3>မင်္ဂလာလက်ဖွဲ့ QR</h3>
+          <p>အဝေးရောက်နေသူတွေနဲ့ ပွဲကို မလာနိုင်တဲ့ ဧည့်သည်တွေလည်း ဖိတ်စာထဲက KBZPay၊ WavePay ဒါမှမဟုတ် ဘဏ် QR ကနေ လက်ဖွဲ့ပို့နိုင်ပါတယ်။</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 17q0-4 4-4h7l4-6h10l4 6h7q4 0 4 4v20q0 4-4 4H8q-4 0-4-4z"/><circle cx="24" cy="26" r="9"/><path d="M36 19h3"/></svg>
+          <h3>Pre-wedding အထူးလက်ဆောင်</h3>
+          <p>ဓာတ်ပုံမရိုက်ရသေးရင် သတို့သားနဲ့ သတို့သမီးပုံတွေ ပေးရုံပါပဲ။ နှစ်သက်ရာဝတ်စုံနဲ့ <strong>၈ စက္ကန့် ဗီဒီယို ၁ ပုဒ်နဲ့ ဓာတ်ပုံ ၁၀ ပုံ</strong> ဖန်တီးပြီး ဖိတ်စာထဲ ထည့်ပေးပါမယ်။</p>
+        </article>
+      </div>
+      <div class="ny-contact">
+        <a href="tel:+959259906902">ဖုန်း / KBZPay <strong>09-259906902</strong></a>
+        <a href="viber://chat?number=%2B959259906902">Viber မှာ စုံစမ်းမယ်</a>
+        <a href="https://t.me/shwenaethit_bot" target="_blank" rel="noopener noreferrer">Telegram @shwenaethit_bot</a>
+      </div>
+    </section>
+
     <section class="hero shell" aria-labelledby="heroTitle">
       <div class="hero-copy">
 <span class="post-art post-archer" aria-hidden="true">
@@ -480,7 +549,10 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
   </svg>
 </span>
         <p class="eyebrow with-line">Digital Invitation Studio</p>
-        <h1 id="heroTitle">ဖိတ်စာကစတဲ့<br>အမှတ်တရများ</h1>
+        <div id="heroTitle">
+          <h1 class="ny-regular">ဖိတ်စာကစတဲ့<br>အမှတ်တရများ</h1>
+          <h2 class="ny-only">နာမည်ထည့်ပြီး<br>စမ်းကြည့်ပါ</h2>
+        </div>
         <p class="lede">မင်္ဂလာဆောင်၊ အလှူနဲ့ အခမ်းအနားတွေအတွက် စိတ်ကြိုက်ဖန်တီးပေးတဲ့ ဒစ်ဂျစ်တယ်ဖိတ်စာများ။ ဧည့်သည်တစ်ယောက်ချင်းစီကို နာမည်တပ်ပြီး ဖိတ်ကြားနိုင်ပါတယ်။</p>
         <div class="actions">
           <a class="button primary" href="#designs">ဖိတ်စာဒီဇိုင်းများ <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M5 19h14V5"/></svg></span></a>
@@ -676,7 +748,8 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
           <article class="package reveal">
             <p class="eyebrow">Standard Wedding</p>
             <h3>ဒစ်ဂျစ်တယ် မင်္ဂလာဖိတ်စာ</h3>
-            <p class="price"><strong>ဈေးနှုန်းညှိနှိုင်းရန်</strong></p>
+            <p class="price"><strong class="ny-regular">ဈေးနှုန်းညှိနှိုင်းရန်</strong><strong class="ny-only">၇၅,၀၀၀ ကျပ် · 50% OFF</strong></p>
+            <p class="ny-only">၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်သူများအတွက်</p>
             <ul>
               <li>မင်္ဂလာဖိတ်စာ နမူနာ ၃၂ မျိုးမှ ရွေးချယ်နိုင်</li>
               <li>ပွဲရှင်ကိုယ်တိုင် ဧည့်သည်အမည်တပ်ပြီး ဖိတ်နိုင်</li>
@@ -698,7 +771,8 @@ dialog video { width: 100%; max-height: 72vh; background: #142519; }
         </div>
         <details class="other-pricing">
           <summary>အလှူ၊ မွေးနေ့နဲ့ အခြားပွဲဖိတ်စာ ဝန်ဆောင်မှုများ</summary>
-          <p>ရှိပြီးသား နမူနာအတိုင်း သို့မဟုတ် ပုံထည့်ပြီး စိတ်ကြိုက်ဒီဇိုင်းပြင်ဆင်လိုပါက <strong>ဈေးနှုန်းညှိနှိုင်းရန်</strong> ဖိတ်ခေါ်အပ်ပါသည်။</p>
+          <p class="ny-only">၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း အလှူနဲ့ အိမ်တက်မင်္ဂလာ ဖိတ်စာတွေကို ၇၅,၀၀၀ ကျပ်နဲ့ ကြိုအပ်နိုင်ပါတယ်။ အခြားပွဲတွေအတွက် ဈေးနှုန်းမေးမြန်းနိုင်ပါတယ်။</p>
+          <p class="ny-regular">ရှိပြီးသား နမူနာအတိုင်း သို့မဟုတ် ပုံထည့်ပြီး စိတ်ကြိုက်ဒီဇိုင်းပြင်ဆင်လိုပါက <strong>ဈေးနှုန်းညှိနှိုင်းရန်</strong> ဖိတ်ခေါ်အပ်ပါသည်။</p>
           <a class="text-link" href="order.html?event=ahlu">ပွဲအမျိုးအစားရွေးရန် →</a>
         </details>
       </div>
@@ -879,10 +953,11 @@ document.querySelectorAll('[data-inquiry]').forEach(button => {
   button.addEventListener('click', () => {
     $('orderMsgBox').value = [
       'မင်္ဂလာပါ ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို။',
+      document.documentElement.classList.contains('new-year') && /^[wah]\d/.test(button.dataset.design) ? 'နှစ်သစ်ကူး 50% OFF အကြောင်း စုံစမ်းချင်ပါတယ်။' : '',
       'မေးမြန်းလိုသည့်ဖိတ်စာ — ' + button.dataset.inquiry,
       'ပွဲရက် — ',
       'ဆက်သွယ်ရန် — '
-    ].join('\n');
+    ].filter(Boolean).join('\n');
     $('eventOrder').href = 'order.html?theme=' + button.dataset.design;
     orderDialog.showModal();
   });

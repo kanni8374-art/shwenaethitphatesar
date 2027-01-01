@@ -32,6 +32,7 @@ let selectedPkg = 'standard', booking = false, themes = [], slipDataUrl = '';
 
       stdCard.setAttribute('aria-pressed',key==='standard');
       royCard.setAttribute('aria-pressed',key==='royal');
+      updateOffer();
     }
 const kinds = {
   w:'မင်္ဂလာဆောင်',a:'အလှူ / ရှင်ပြု',b:'မွေးနေ့ဖိတ်စာ',g:'VIP မွေးနေ့ဆုတောင်းကတ်',
@@ -47,6 +48,24 @@ const digits = v => v.replace(/[၀-၉]/g,d=>String(d.charCodeAt(0)-4160));
 const mm = n => n.toLocaleString('en-US').replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]);
 const label = () => kind.value==='w' ? PACKAGES[selectedPkg].name : kinds[kind.value];
 const hideDraft = () => { $('inquiry').hidden = true; $('error').textContent=''; };
+// Keep the agreed total and deposit under the studio's existing booking process.
+function offerApplies() {
+  return document.documentElement.classList.contains('new-year') &&
+    (!day.value || day.value.startsWith('2027-')) &&
+    (kind.value === 'a' || kind.value === 'h' || (kind.value === 'w' && selectedPkg === 'standard'));
+}
+function updateOffer() {
+  const offer = offerApplies();
+  $('nyOrder').hidden = !offer;
+  $('regularIntro').hidden = offer;
+  $('choices').classList.toggle('other-year', !!day.value && !day.value.startsWith('2027-'));
+  $('ask').textContent = offer ? 'အထူးဈေး စုံစမ်းမယ်' : 'ဈေးနှုန်းမေးမယ်';
+  $('book').textContent = offer ? 'အတည်ပြုပြီး မှာမယ်' : 'ဈေးညှိပြီး မှာမယ်';
+  if (!booking) send.textContent = offer ? 'စုံစမ်းစာ ပြင်ဆင်မယ်' : 'ဈေးမေးစာ ပြင်ဆင်မယ်';
+  $('total').placeholder = offer ? '၇၅,၀၀၀ ကျပ်' : 'ကျပ်';
+}
+document.addEventListener('snt-offer-change', () => { updateOffer(); hideDraft(); });
+day.addEventListener('input', updateOffer);
 function loadDesigns(key) {
   const choices = themes.filter(t=>prefix(t.key)===kind.value);
   design.replaceChildren(...choices.map(t=>new Option(t.label,t.key)));
@@ -54,6 +73,7 @@ function loadDesigns(key) {
   $('weddingOnly').hidden = kind.value!=='w';
   $('orderTitle').textContent=kinds[kind.value]+' အတွက်';
   send.disabled = !choices.length;
+  updateOffer();
   hideDraft();
 }
 function mode(isBooking) {
@@ -68,7 +88,8 @@ function mode(isBooking) {
   day.required=booking;
   $('pay').hidden=!booking;
   $('paymentAccount').hidden=!booking||!$('agreed').checked;
-  send.textContent=booking?'အော်ဒါ ပေးပို့မယ်':'ဈေးမေးစာ ပြင်ဆင်မယ်';
+  if (booking) send.textContent='အော်ဒါ ပေးပို့မယ်';
+  updateOffer();
   hideDraft();
 }
 for (const key of ['standard','royal']) {
@@ -166,7 +187,10 @@ form.onsubmit=async e=>{
   if(!phone)return;
   const theme=design.selectedOptions[0].text, notes=$('notesInput').value.trim();
   if(!booking) {
-    $('message').value=['မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။', label(),theme,day.value||'ပွဲရက် မသတ်မှတ်ရသေးပါ။',phone,notes].filter(Boolean).join('\n');
+    const greeting = offerApplies()
+      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% OFF (၇၅,၀၀၀ ကျပ်) နဲ့ ကြိုတင်အပ်နှံချင်ပါတယ်။'
+      : 'မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။';
+    $('message').value=[greeting, label(),theme,day.value||'ပွဲရက် မသတ်မှတ်ရသေးပါ။',phone,notes].filter(Boolean).join('\n');
     $('inquiry').hidden=false;
     $('message').focus();
     return;
@@ -179,7 +203,7 @@ form.onsubmit=async e=>{
   const customerEmail=$('customerEmailInput').value.trim();
   const payload={customerName:$('customerNameInput').value.trim(), phone,customerEmail,
     packageName:label(),themeLabel:theme,eventDate:day.value,totalPrice:price.total,depositAmount:price.deposit,
-    notes:['RSVP Email: '+customerEmail,notes].filter(Boolean).join('\n'),slipImage:slipDataUrl};
+    notes:['RSVP Email: '+customerEmail,offerApplies() && price.total === 75000 ? 'New Year 2027 · 50% OFF' : '',notes].filter(Boolean).join('\n'),slipImage:slipDataUrl};
   form.inert=true;$('choices').inert=true;send.disabled=true;send.textContent='ပို့နေပါတယ်…';
   try{
     // Some deployments serve only static files. Use the existing Apps Script on those hosts.

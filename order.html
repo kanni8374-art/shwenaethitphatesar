@@ -90,7 +90,15 @@
 #paymentAccount>*,#paymentAccount label{display:block;margin-block:14px}
 #orderSuccessBox{scroll-margin-top:95px}
 header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{scroll-margin-top:96px}
-</style></head>
+</style>
+  <script src="assets/js/new-year.js"></script>
+  <style>
+    #nyOrder { text-align: center; border-block: 1px solid #e5b85b66; margin: 1rem auto; padding: 1rem 0; color: #fff7df; }
+    #nyOrder strong { font: bold 1.2rem/2 'Noto Serif Myanmar', serif; color: #ffdc90; }
+    #nyOrder a { text-decoration: underline; text-underline-offset: .3em; }
+    .new-year #choices:not(.other-year) .normal-price, html:not(.new-year) .offer-price, .other-year .offer-price { display: none; }
+  </style>
+</head>
 <body class="studio-navy min-h-screen">
   <!-- Header -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#041C14]/90 border-b border-[#E5B85B]/25">
@@ -112,7 +120,12 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
     <div id="choices">
       <p class="letter">SHWE NAE THIT &nbsp; / &nbsp; BOOKING</p>
       <h1 id="orderTitle" class="font-mm-serif">ဖိတ်စာ မှာယူရန်</h1>
-      <p class="intro">ဈေးနှုန်းညှိနှိုင်းရန် • ဒီဇိုင်း၊ ပွဲရက်နဲ့ လိုအပ်တဲ့ ဝန်ဆောင်မှုအလိုက် ဈေးနှုန်းကို ညှိနှိုင်းနိုင်ပါတယ်။</p>
+      <div id="nyOrder" hidden>
+        <strong>နှစ်သစ်ကူး 50% OFF · ၇၅,၀၀၀ ကျပ်</strong>
+        <p>၂၀၂၇ ဇန်နဝါရီ ၁ ရက်မှ ၃ ရက်အတွင်း ကြိုအပ်မယ့် မင်္ဂလာဆောင်၊ အိမ်တက်မင်္ဂလာနဲ့ အလှူပွဲ ဖိတ်စာတွေအတွက်ပါ။</p>
+        <a href="index.html#promotion">ပါဝင်တဲ့ ဝန်ဆောင်မှုများ</a> · <a href="viber://chat?number=%2B959259906902">Viber မှာ စုံစမ်းမယ်</a>
+      </div>
+      <p class="intro" id="regularIntro">ဈေးနှုန်းညှိနှိုင်းရန် • ဒီဇိုင်း၊ ပွဲရက်နဲ့ လိုအပ်တဲ့ ဝန်ဆောင်မှုအလိုက် ဈေးနှုန်းကို ညှိနှိုင်းနိုင်ပါတယ်။</p>
       <div class="mode">
         <button type="button" id="ask">ဈေးနှုန်းမေးမယ်</button>
         <button type="button" id="book">ဈေးညှိပြီး မှာမယ်</button>
@@ -134,7 +147,7 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
             </div>
             <h3 class="font-mm-serif text-xl font-bold text-[#FFF9EC]">မင်္ဂလာဖိတ်စာ သီးသန့်</h3>
             <div class="pt-1">
-              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]">ဈေးနှုန်းညှိနှိုင်းရန်</p>
+              <p class="font-mm-serif text-lg font-bold text-[#F5D27A]"><span class="normal-price">ဈေးနှုန်းညှိနှိုင်းရန်</span><span class="offer-price">၇၅,၀၀၀ ကျပ် · 50% OFF</span></p>
             </div>
             <ul class="space-y-1.5 text-xs text-[#DCF0E6] pt-2 border-t border-[#E5B85B]/20">
               <li>✓ မင်္ဂလာဒီဇိုင်း (၃၂) မျိုးမှ စိတ်ကြိုက်ရွေး</li>
@@ -290,7 +303,7 @@ header.sticky{background:#082a20!important}#orderForm input,#orderForm textarea{
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-[#F3D27C] text-[#1B1105] text-xs font-bold shadow-xl"></div>
 
-  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/booking.js?v=ny2027"></script>
 
 
   <footer class="border-t border-[#E5B85B]/20 bg-[#031811] py-8 mt-10">
