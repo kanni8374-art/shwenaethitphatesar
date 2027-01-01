@@ -58,11 +58,11 @@ function updateOffer() {
   $('regularIntro').hidden = offer;
   $('choices').classList.toggle('other-year', !!day.value && !day.value.startsWith('2027-'));
   $('choices').classList.toggle('wedding-offer', offer && kind.value === 'w');
-  $('nyOrderTitle').textContent = offer && kind.value === 'w' ? 'နှစ်သစ်ကူး 50% OFF · ၇၅,၀၀၀ ကျပ်' : 'အခြားဖိတ်စာများ 50% OFF';
+  $('nyOrderTitle').textContent = offer && kind.value === 'w' ? 'မင်္ဂလာဆောင်ဖိတ်စာ နှစ်သစ်ကူး 50% OFF' : 'အခြားဖိတ်စာများ 50% OFF';
   $('ask').textContent = offer ? 'အထူးဈေး စုံစမ်းမယ်' : 'ဈေးနှုန်းမေးမယ်';
   $('book').textContent = offer ? 'အတည်ပြုပြီး မှာမယ်' : 'ဈေးညှိပြီး မှာမယ်';
   if (!booking) send.textContent = offer ? 'စုံစမ်းစာ ပြင်ဆင်မယ်' : 'ဈေးမေးစာ ပြင်ဆင်မယ်';
-  $('total').placeholder = offer && kind.value === 'w' ? '၇၅,၀၀၀ ကျပ်' : 'ဈေးနှုန်းမေးမြန်းရန်';
+  $('total').placeholder = 'သဘောတူထားသော ဈေးနှုန်းထည့်ရန်';
 }
 document.addEventListener('snt-offer-change', () => { updateOffer(); hideDraft(); });
 day.addEventListener('input', updateOffer);
@@ -188,7 +188,7 @@ form.onsubmit=async e=>{
   const theme=design.selectedOptions[0].text, notes=$('notesInput').value.trim();
   if(!booking) {
     const greeting = offerApplies() && kind.value === 'w'
-      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး promotion အတွင်း မင်္ဂလာဆောင်ဖိတ်စာ ၇၅,၀၀၀ ကျပ် package ကို ကြိုတင်အပ်နှံချင်ပါတယ်။'
+      ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး promotion အတွင်း မင်္ဂလာဆောင်ဖိတ်စာ package အတွက် ဈေးနှုန်းအသေးစိတ် စုံစမ်းလိုပါတယ်။'
       : offerApplies() ? 'မင်္ဂလာပါ ရွှေနေ့သစ်။ နှစ်သစ်ကူး 50% လျှော့ဈေးနဲ့ အခြားပွဲဖိတ်စာ ဈေးနှုန်းမေးလိုပါတယ်။' : 'မင်္ဂလာပါ ရွှေနေ့သစ်။ ဈေးနှုန်းမေးလိုပါတယ်။';
     $('message').value=[greeting, label(),theme,day.value||'ပွဲရက် မသတ်မှတ်ရသေးပါ။',phone,notes].filter(Boolean).join('\n');
     $('inquiry').hidden=false;
@@ -203,7 +203,7 @@ form.onsubmit=async e=>{
   const customerEmail=$('customerEmailInput').value.trim();
   const payload={customerName:$('customerNameInput').value.trim(), phone,customerEmail,
     packageName:label(),themeLabel:theme,eventDate:day.value,totalPrice:price.total,depositAmount:price.deposit,
-    notes:['RSVP Email: '+customerEmail,offerApplies() && price.total === 75000 ? 'New Year 2027 · 50% OFF' : '',notes].filter(Boolean).join('\n'),slipImage:slipDataUrl};
+    notes:['RSVP Email: '+customerEmail,offerApplies() ? 'New Year 2027 promotion' : '',notes].filter(Boolean).join('\n'),slipImage:slipDataUrl};
   form.inert=true;$('choices').inert=true;send.disabled=true;send.textContent='ပို့နေပါတယ်…';
   try{
     // Some deployments serve only static files. Use the existing Apps Script on those hosts.
